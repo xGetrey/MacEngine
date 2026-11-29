@@ -9,6 +9,8 @@
 
 #include "KeyCodes.h"
 #include "../Vector2/Vector2.h"
+#include <string>
+#include <cstdint>
 
 namespace Engine {
 
@@ -32,6 +34,11 @@ Engine::Vector2 GetMousePos();
 float GetScrollX();
 float GetScrollY();
 
+bool IsKeyPressedRepeat(Key key);
+
+uint32_t GetCharPressed();
+std::string GetTextPressed();
+
 namespace Internal {
 void Input_BeginFrame();
 void Input_SetKey(Key key, bool down);
@@ -41,6 +48,8 @@ void Input_SetMousePosition(float x, float y);
 void Input_AddMouseDelta(float dx, float dy);
 void Input_AddScroll(float x, float y);
 void Input_ClearAll();
+void Input_AddChar(uint32_t codepoint);
+void Input_SetKeyRepeated(Key key);
 
 }
 }
