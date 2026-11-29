@@ -114,6 +114,18 @@ bool Window::ShouldClose() const {
     return m_Impl ? m_Impl->shouldClose : true;
 }
 
+static void AddTypedCharacters(NSString* text) {
+    NSData* data = [text dataUsingEncoding:NSUTF32LittleEndianStringEncoding];
+    const uint32_t* chars = static_cast<const uint32_t*>(data.bytes);
+    NSUInteger count = data.length / sizeof(uint32_t);
+    for (NSUInteger i = 0; i < count; i++) {
+        uint32_t c = chars[i];
+        if (c < 32 || c == 127) continue;
+        if (c >= 0xF700 && c <= 0xF8FF) continue;
+        Internal::Input_AddChar(c);
+    }
+}
+
 void Window::PollEvents() {
     Internal::Time_BeginFrame();
     Internal::Input_BeginFrame();
@@ -128,8 +140,11 @@ void Window::PollEvents() {
             Internal::Input_SetKey(key, down);
             Internal::Input_SetPhysicalKey(TranslateKey(event.keyCode), down);
             bool cmd = (event.modifierFlags & NSEventModifierFlagCommand) != 0;
+            if (down) {
+                Internal::Input_SetKeyRepeated(key);
+                if (!cmd) AddTypedCharacters(event.characters);
+            }
             if (!cmd) continue;
-
         }
         
         if (type == NSEventTypeFlagsChanged) {

@@ -12,6 +12,7 @@
 #include "Platform/Mac/Display/DisplayMetrics.h"
 #include "Platform/Mac/WindowManager/Menubar/MenubarAPI.h"
 #include "Core/Input/Input.h"
+#include "Core/Utf8/Utf8.h"
 #include "Core/Vector2/Vector2.h"
 #include "Core/Time/Time.h"
 #include "Core/Camera2D/Camera2D.h"

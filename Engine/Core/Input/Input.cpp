@@ -6,6 +6,7 @@
 //
 
 #include "Input.h"
+#include "../Utf8/Utf8.h"
 #include <algorithm>
 #include <vector>
 
@@ -36,24 +37,6 @@ bool IsValidKey(int i) {return  i > 0 && i < KeyCount;}
 
 int ToIndexMouse(Engine::MouseButton button) { return static_cast<int>(button); }
 bool IsValidMouse(int i) { return i >= 0 && i < MouseCount; }
-
-void AppendUtf8(std::string& out, uint32_t c) {
-    if (c < 0x80) {
-        out += static_cast<char>(c);
-    } else if (c < 0x800) {
-        out += static_cast<char>(0xC0 | (c >> 6));
-        out += static_cast<char>(0x80 | (c & 0x3F));
-    } else if (c < 0x10000) {
-        out += static_cast<char>(0xE0 | (c >> 12));
-        out += static_cast<char>(0x80 | ((c >> 6) & 0x3F));
-        out += static_cast<char>(0x80 | (c & 0x3F));
-    } else {
-        out += static_cast<char>(0xF0 | (c >> 18));
-        out += static_cast<char>(0x80 | ((c >> 12) & 0x3F));
-        out += static_cast<char>(0x80 | ((c >> 6) & 0x3F));
-        out += static_cast<char>(0x80 | (c & 0x3F));
-    }
-}
 
 }
 
@@ -206,6 +189,9 @@ void Input_ClearAll() {
 
     s_MouseDelta = Vector2(0, 0);
     s_Scroll = Vector2(0, 0);
+    std::fill(s_RepeatedKeys, s_RepeatedKeys + KeyCount, false);
+    s_Chars.clear();
+    s_CharIndex = 0;
 }
 
 }

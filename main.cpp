@@ -6,23 +6,28 @@
 //
 
 #include "Engine/MacEngine.h"
+#include <string>
 
 using namespace Engine;
 
 int main() {
-    Window window = Window(800, 600, "My Game");
+    Window window = Window(800, 300, "Text input test");
+    window.SetBackgroundColor({30, 30, 40, 255});
 
-    Vector2 pos = Vector2(400.0f, 300.0f);
+    std::string text;
 
     while (!window.ShouldClose()) {
         window.PollEvents();
 
-        if (IsPhysicalKeyDown(Key::A)) pos.x -= 300.0f * GetDeltaTime();
-        if (IsPhysicalKeyDown(Key::D)) pos.x += 300.0f * GetDeltaTime();
+        text += GetTextPressed();
+        if (IsKeyPressedRepeat(Key::Backspace)) PopUtf8(text);
+        if (IsKeyPressed(Key::Enter)) text.clear();
 
         BeginDraw();
-        DrawCircle(pos, 30.0f, Color(255, 200, 0, 255));
-        DrawText("Move with A / D", {20.0f, 20.0f}, 24.0f, Color(255, 255, 255, 255));
+        DrawText("Type something:", {20.0f, 40.0f}, 24.0f, Color(180, 180, 180, 255));
+        DrawText(text + "_", {20.0f, 100.0f}, 32.0f, Color(255, 255, 255, 255));
+        DrawText("Backspace: delete   Enter: clear", {20.0f, 240.0f}, 16.0f, Color(120, 120, 120, 255));
+        DrawText("Letters: " + std::to_string(Utf8Length(text)) + "   Bytes: " + std::to_string(text.size()), {20.0f, 200.0f}, 16.0f, Color(120, 120, 120, 255));
         EndDraw();
     }
 
