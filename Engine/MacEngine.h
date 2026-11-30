@@ -20,6 +20,7 @@
 #include "Renderer/Shapes/Shapes.h"
 #include "Renderer/Texture/Texture.h"
 #include "Renderer/Text/Font.h"
+#include "Core/Audio/Audio.h"
 
 namespace Engine {
 using MenubarApi::BuildMenubar;

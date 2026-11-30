@@ -15,6 +15,8 @@ int main() {
     window.SetBackgroundColor({30, 30, 40, 255});
 
     std::string text;
+    
+    Sound test = LoadSound("test.mp3");
 
     while (!window.ShouldClose()) {
         window.PollEvents();
@@ -22,6 +24,10 @@ int main() {
         text += GetTextPressed();
         if (IsKeyPressedRepeat(Key::Backspace)) PopUtf8(text);
         if (IsKeyPressed(Key::Enter)) text.clear();
+        
+        if (IsKeyPressed(Key::K)) {
+            PlaySound(test);
+        }
 
         BeginDraw();
         DrawText("Type something:", {20.0f, 40.0f}, 24.0f, Color(180, 180, 180, 255));

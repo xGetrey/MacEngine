@@ -28,6 +28,7 @@ target_link_libraries(MacEngine PUBLIC
     "-framework Metal"
     "-framework QuartzCore"
     "-framework Carbon"
+    "-framework AVFoundation"
 )
 
 include(GNUInstallDirs)
