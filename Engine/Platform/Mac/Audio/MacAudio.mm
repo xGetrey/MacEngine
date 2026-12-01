@@ -174,4 +174,16 @@ void PlaySound(Sound sound) {
     s_VoiceEndTime[voice] = Now() + length;
 }
 
+void StopSound(Sound sound) {
+    if (sound.id == 0) return;
+    
+    for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
+        if (s_VoiceSound[i] != sound.id) continue;
+        
+        [s_Voices[i] stop];
+        s_VoiceSound[i] = 0;
+        s_VoiceEndTime[i] = 0.0;
+    }
+}
+
 }

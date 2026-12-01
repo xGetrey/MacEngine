@@ -17,6 +17,7 @@ int main() {
     std::string text;
     
     Sound test = LoadSound("test.mp3");
+    Sound sub = LoadSound("/System/Library/Sounds/Submarine.aiff");
 
     while (!window.ShouldClose()) {
         window.PollEvents();
@@ -26,8 +27,15 @@ int main() {
         if (IsKeyPressed(Key::Enter)) text.clear();
         
         if (IsKeyPressed(Key::K)) {
-            PlaySound(test);
+            PlaySound(sub);
         }
+        
+        if (IsKeyPressed(Key::S)) {
+            StopSound(sub);
+        }
+        
+        if (IsKeyPressed(Key::Space)) PlaySound(sub);
+        if (IsKeyPressed(Key::S)) StopSound(sub);
 
         BeginDraw();
         DrawText("Type something:", {20.0f, 40.0f}, 24.0f, Color(180, 180, 180, 255));
