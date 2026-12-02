@@ -20,6 +20,8 @@ constexpr int MaxVoices = 64;
 std::vector<AVAudioPlayerNode*> s_Voices;
 std::vector<uint32_t> s_VoiceSound;
 std::vector<double> s_VoiceEndTime;
+std::vector<bool> s_VoicePaused;
+std::vector<double> s_VoiceRemaining;
 
 AVAudioEngine* s_Engine = nil;
 AVAudioFormat* s_Format = nil;
@@ -43,6 +45,8 @@ int AddVoice() {
     s_Voices.push_back(player);
     s_VoiceSound.push_back(0);
     s_VoiceEndTime.push_back(0.0);
+    s_VoicePaused.push_back(false);
+    s_VoiceRemaining.push_back(0.0);
     return static_cast<int>(s_Voices.size()) - 1;
 }
 
@@ -64,6 +68,8 @@ bool EnsureEngine() {
         s_Voices.clear();
         s_VoiceSound.clear();
         s_VoiceEndTime.clear();
+        s_VoicePaused.clear();
+        s_VoiceRemaining.clear();
         s_Format = nil;
         s_Engine = nil;
         return false;
@@ -74,16 +80,17 @@ bool EnsureEngine() {
 int FindVoice() {
     double now = Now();
     for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
-        if (s_VoiceEndTime[i] <= now) return i;
+        if (!s_VoicePaused[i] && s_VoiceEndTime[i] <= now) return i;
     }
 
     if (static_cast<int>(s_Voices.size()) < MaxVoices) return AddVoice();
 
-    int earliest = 0;
-    for (int i = 1; i < static_cast<int>(s_Voices.size()); i++) {
-        if (s_VoiceEndTime[i] < s_VoiceEndTime[earliest]) earliest = i;
+    int earliest = -1;
+    for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
+        if (s_VoicePaused[i]) continue;
+        if (earliest == -1 || s_VoiceEndTime[i] < s_VoiceEndTime[earliest]) earliest = i;
     }
-    return earliest;
+    return earliest == -1 ? 0 : earliest;
 }
 
 AVAudioPCMBuffer* ConvertToEngineFormat(AVAudioPCMBuffer* source) {
@@ -170,6 +177,7 @@ void PlaySound(Sound sound) {
     [player scheduleBuffer:it->second.buffer completionHandler:nil];
     [player play];
     s_VoiceSound[voice] = sound.id;
+    s_VoicePaused[voice] = false;
 
     double length = it->second.buffer.frameLength / s_Format.sampleRate;
     s_VoiceEndTime[voice] = Now() + length;
@@ -184,6 +192,7 @@ void StopSound(Sound sound) {
         [s_Voices[i] stop];
         s_VoiceSound[i] = 0;
         s_VoiceEndTime[i] = 0.0;
+        s_VoicePaused[i] = false;
     }
 }
 
@@ -199,6 +208,7 @@ void StopAllSounds() {
         [s_Voices[i] stop];
         s_VoiceSound[i] = 0;
         s_VoiceEndTime[i] = 0.0;
+        s_VoicePaused[i] = false;
     }
 }
 
@@ -220,9 +230,35 @@ bool IsSoundPlaying(Sound sound) {
     double now = Now();
     
     for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
-        if (s_VoiceSound[i] == sound.id && s_VoiceEndTime[i] > now) return true;
+        if (s_VoiceSound[i] == sound.id && !s_VoicePaused[i] && s_VoiceEndTime[i] > now) return true;
     }
     return false;
+}
+
+void PauseSound(Sound sound) {
+    if (sound.id == 0) return;
+
+    double now = Now();
+    for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
+        if (s_VoiceSound[i] != sound.id || s_VoicePaused[i] || s_VoiceEndTime[i] <= now) continue;
+
+        [s_Voices[i] pause];
+        s_VoiceRemaining[i] = s_VoiceEndTime[i] - now;
+        s_VoicePaused[i] = true;
+    }
+}
+
+void ResumeSound(Sound sound) {
+    if (sound.id == 0) return;
+
+    double now = Now();
+    for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
+        if (s_VoiceSound[i] != sound.id || !s_VoicePaused[i]) continue;
+
+        [s_Voices[i] play];
+        s_VoiceEndTime[i] = now + s_VoiceRemaining[i];
+        s_VoicePaused[i] = false;
+    }
 }
 
 }

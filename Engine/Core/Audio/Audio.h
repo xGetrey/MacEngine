@@ -22,5 +22,7 @@ void SetSoundVolume(Sound sound, float volume);
 void UnloadSound(Sound sound);
 void StopAllSounds();
 bool IsSoundPlaying(Sound sound);
+void PauseSound(Sound sound);
+void ResumeSound(Sound sound);
 
 }
