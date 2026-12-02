@@ -11,6 +11,7 @@
 #include <vector>
 #include <chrono>
 #include <iostream>
+#include <algorithm>
 
 namespace {
 constexpr int StartVoices = 8;
@@ -151,7 +152,7 @@ Sound LoadSound(const char* path) {
     result.length = static_cast<float>(frames / file.processingFormat.sampleRate);
     s_Sounds[result.id] = SoundData{buffer, 1.0f};
     
-    NSLog(@"LoadSound: loaded surcesful: %s", path);
+    NSLog(@"LoadSound: loaded successfull: %s", path);
     
     return result;
 }
@@ -184,6 +185,44 @@ void StopSound(Sound sound) {
         s_VoiceSound[i] = 0;
         s_VoiceEndTime[i] = 0.0;
     }
+}
+
+void UnloadSound(Sound sound) {
+    if (sound.id == 0) return;
+    StopSound(sound);
+    s_Sounds.erase(sound.id);
+    NSLog(@"UnloadSound: unloaded successfull");
+}
+
+void StopAllSounds() {
+    for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
+        [s_Voices[i] stop];
+        s_VoiceSound[i] = 0;
+        s_VoiceEndTime[i] = 0.0;
+    }
+}
+
+void SetSoundVolume(Sound sound, float volume) {
+    auto it = s_Sounds.find(sound.id);
+    if (it == s_Sounds.end()) return;
+
+    volume = std::clamp(volume, 0.0f, 1.0f);
+    it->second.volume = volume;
+
+    for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
+        if (s_VoiceSound[i] == sound.id) s_Voices[i].volume = volume;
+    }
+}
+
+bool IsSoundPlaying(Sound sound) {
+    if (sound.id == 0) return false;
+    
+    double now = Now();
+    
+    for (int i = 0; i < static_cast<int>(s_Voices.size()); i++) {
+        if (s_VoiceSound[i] == sound.id && s_VoiceEndTime[i] > now) return true;
+    }
+    return false;
 }
 
 }

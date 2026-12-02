@@ -12,7 +12,7 @@ namespace Engine {
 
 struct Sound {
     uint32_t id = 0;
-    float length;
+    float length = 0.0f;
 };
 
 Sound LoadSound(const char* path);
@@ -20,5 +20,7 @@ void PlaySound(Sound sound);
 void StopSound(Sound sound);
 void SetSoundVolume(Sound sound, float volume);
 void UnloadSound(Sound sound);
+void StopAllSounds();
+bool IsSoundPlaying(Sound sound);
 
 }
