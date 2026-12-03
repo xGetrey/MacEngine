@@ -4,7 +4,7 @@ A small 2D game framework for macOS, written in C++ and rendered with Metal.
 
 ![Pong made with MacEngine](docs/pong.gif)
 
-> **Status:** 0.1, early release. macOS only. The API may still change.
+> **Status:** 0.2, early release. macOS only. The API may still change.
 
 ## Features
 
@@ -15,15 +15,16 @@ A small 2D game framework for macOS, written in C++ and rendered with Metal.
 - 2D camera with zoom and rotation
 - Keyboard input by key label (`IsKeyDown`) or physical position (`IsPhysicalKeyDown`)
 - Mouse input: buttons, position, delta, scroll
+- Text input (`GetCharPressed`, `GetTextPressed`) with UTF-8 helpers (`AppendUtf8`, `PopUtf8`, `Utf8Length`)
+- Sound effects: load WAV/MP3/AIFF/M4A, play, pause, resume, stop, volume
 - Native macOS menu bar
 - Delta time, FPS counter, target FPS
 - MSAA antialiasing
 
 ## Not yet
 
-- Audio (planned)
+- Audio streaming (sounds are fully loaded into memory)
 - Gamepad support
-- Text input
 - Windows / Linux (planned)
 
 ## Requirements
@@ -37,7 +38,7 @@ A small 2D game framework for macOS, written in C++ and rendered with Metal.
 
 ### Option 1: Installer (easiest)
 
-1. Download `MacEngine-0.1.0.pkg` from the [latest release](https://github.com/xGetrey/MacEngine/releases/latest).
+1. Download `MacEngine-0.2.0.pkg` from the [latest release](https://github.com/xGetrey/MacEngine/releases/latest).
 2. Double-click it and follow the steps.
 
 The installer is not signed yet, so macOS may block it the first time. If you see a message that it "can't be opened":
@@ -48,7 +49,7 @@ The installer is not signed yet, so macOS may block it the first time. If you se
 
 ### Option 2: ZIP
 
-Download `MacEngine-0.1.0.zip` from the [latest release](https://github.com/xGetrey/MacEngine/releases/latest). It contains the `include` and `lib` folders. Copy them wherever you like and point CMake to that folder with `-DCMAKE_PREFIX_PATH=/path/to/MacEngine-0.1.0`.
+Download `MacEngine-0.2.0.zip` from the [latest release](https://github.com/xGetrey/MacEngine/releases/latest). It contains the `include` and `lib` folders. Copy them wherever you like and point CMake to that folder with `-DCMAKE_PREFIX_PATH=/path/to/MacEngine-0.2.0`.
 
 ### Option 3: Build from source
 
@@ -131,8 +132,16 @@ The second line is only needed if you used the installer.
 
 ## Roadmap
 
-- **0.2**: audio, text input
-- **Later**: gamepad support, Windows support
+Plans may change during development, and new features may be added.
+
+- **0.1**: window, shapes, textures, text, camera, keyboard and mouse input
+- **0.2**: sound effects, text input
+- **0.3** (planned): sprites and animated sprites
+  - `Sprite` with position, size, rotation, pivot, tint, `flipX` / `flipY` and a built-in `Draw()`
+  - `SpriteSheet` for grid-based images, shared by sprites and animations
+  - `AnimatedSprite` with named clips (`AddClip("run", ...)`, `Play("run")`), FPS, looping and its own timer
+  - Maybe: texture filter choice (nearest / linear)
+- **Later**: gamepad support, Windows support, maybe audio streaming
 
 ## Feedback
 
