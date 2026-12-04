@@ -21,6 +21,7 @@
 #include "Renderer/Texture/Texture.h"
 #include "Renderer/Text/Font.h"
 #include "Core/Audio/Audio.h"
+#include "Objects/Sprite/Sprite.h"
 
 namespace Engine {
 using MenubarApi::BuildMenubar;
