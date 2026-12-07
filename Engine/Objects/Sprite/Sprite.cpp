@@ -12,7 +12,7 @@ namespace Engine {
 Sprite::Sprite(Texture texture) : texture(texture) {
     width = texture.width;
     height = texture.height;
-    angel = 0.0f;
+    angle = 0.0f;
     origin = {0.5, 0.5};
     tint = {255, 255, 255};
 }
@@ -26,7 +26,47 @@ void Sprite::draw(Vector2 position) const {
     
     Vector2 pixelOrigin = Vector2(origin.x * width, origin.y * height);
     
-    DrawTexturePro(texture, source, dest, origin, angel, tint);
+    DrawTexturePro(texture, source, dest, pixelOrigin, angle, tint);
+}
+
+void Sprite::lookAt(Vector2 position, Vector2 target, float offset) {
+    angle = (target - position).angle() + offset;
+}
+
+void Sprite::setScale(float scale) {
+    width = texture.width * scale;
+    height = texture.height * scale;
+}
+
+void Sprite::resetSize() {
+    width = texture.width;
+    height = texture.height;
+}
+
+Rect Sprite::getBounds(Vector2 position) const {
+    Vector2 pivot(origin.x * width, origin.y * height);
+
+    Vector2 corners[4] = {
+        Vector2(0.0f, 0.0f) - pivot,
+        Vector2(width, 0.0f) - pivot,
+        Vector2(0.0f, height) - pivot,
+        Vector2(width, height) - pivot
+    };
+
+    float minX = corners[0].rotated(angle).x + position.x;
+    float minY = corners[0].rotated(angle).y + position.y;
+    float maxX = minX;
+    float maxY = minY;
+
+    for (Vector2 corner : corners) {
+        Vector2 p = corner.rotated(angle) + position;
+        minX = std::min(minX, p.x);
+        minY = std::min(minY, p.y);
+        maxX = std::max(maxX, p.x);
+        maxY = std::max(maxY, p.y);
+    }
+
+    return Rect(minX, minY, maxX - minX, maxY - minY);
 }
 
 }

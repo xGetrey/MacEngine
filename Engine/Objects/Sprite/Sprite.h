@@ -14,7 +14,7 @@ namespace Engine {
 struct Sprite {
     float width;
     float height;
-    float angel;
+    float angle;
     bool flipX = false;
     bool flipY = false;
     Vector2 origin;
@@ -25,6 +25,11 @@ struct Sprite {
     
     virtual ~Sprite() = default;
     virtual void draw(Vector2 position) const;
+    
+    void lookAt(Vector2 position, Vector2 target, float offset = 0.0f);
+    void setScale(float scale);
+    void resetSize();
+    Rect getBounds(Vector2 position) const;
     
 };
 
