@@ -8,6 +8,7 @@
 #pragma once
 
 #include "../../Renderer/Texture/Texture.h"
+#include "../SpriteSheet/SpriteSheet.h"
 
 namespace Engine {
 
@@ -20,8 +21,10 @@ struct Sprite {
     Vector2 origin;
     Color tint;
     Texture texture;
+    Rect source;
     
     Sprite(Texture texture);
+    Sprite(const SpriteSheet& sheet, int column, int row);
     
     virtual ~Sprite() = default;
     virtual void draw(Vector2 position) const;

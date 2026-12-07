@@ -10,6 +10,7 @@
 namespace Engine {
 
 Sprite::Sprite(Texture texture) : texture(texture) {
+    source = Rect(0.0f, 0.0f, texture.width, texture.height);
     width = texture.width;
     height = texture.height;
     angle = 0.0f;
@@ -17,16 +18,20 @@ Sprite::Sprite(Texture texture) : texture(texture) {
     tint = {255, 255, 255};
 }
 
+Sprite::Sprite(const SpriteSheet& sheet, int row, int column) : texture(sheet.texture) {
+    source = sheet.getCell(row, column);
+    width = source.getWidth();
+    height = source.getHeight();
+    angle = 0.0f;
+    origin = {0.5, 0.5};
+    tint = {255, 255, 255};
+}
+
 void Sprite::draw(Vector2 position) const {
-    float texW = static_cast<float>(texture.width);
-    float texH = static_cast<float>(texture.height);
-    
-    Rect source = Rect(0.0f, 0.0f, flipX ? -texW : texW, flipY ? -texH : texH);
+    Rect src = Rect(source.getX(), source.getY(), flipX ? -source.getWidth() : source.getWidth(), flipY ? -source.getHeight() : source.getHeight());
     Rect dest = Rect(position, width, height);
-    
     Vector2 pixelOrigin = Vector2(origin.x * width, origin.y * height);
-    
-    DrawTexturePro(texture, source, dest, pixelOrigin, angle, tint);
+    DrawTexturePro(texture, src, dest, pixelOrigin, angle, tint);
 }
 
 void Sprite::lookAt(Vector2 position, Vector2 target, float offset) {
@@ -34,13 +39,13 @@ void Sprite::lookAt(Vector2 position, Vector2 target, float offset) {
 }
 
 void Sprite::setScale(float scale) {
-    width = texture.width * scale;
-    height = texture.height * scale;
+    width = source.getWidth() * scale;
+    height = source.getHeight() * scale;
 }
 
 void Sprite::resetSize() {
-    width = texture.width;
-    height = texture.height;
+    width = source.getWidth();
+    height = source.getHeight();
 }
 
 Rect Sprite::getBounds(Vector2 position) const {
