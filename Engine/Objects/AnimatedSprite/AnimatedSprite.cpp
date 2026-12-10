@@ -18,10 +18,10 @@ void AnimatedSprite::addClip(const std::string &name, int row, int frameCount, f
 }
 
 void AnimatedSprite::update() {
-    if (currentClip < 0) return;
+    if (currentClip < 0 || !run) return;
 
     const AnimationClip& clip = clips[currentClip];
-    float frameTime = 1.0f / clip.fps;
+    float frameTime = 1.0f / (clip.fps * speed);
 
     timer += GetDeltaTime();
 
@@ -40,6 +40,7 @@ void AnimatedSprite::update() {
 void AnimatedSprite::play(const std::string &name) {
     for (int i = 0; i < clips.size(); i++) {
         if (clips[i].name == name) {
+            run = true;
             if (currentClip == i) return;
             currentClip = i;
             currentFrame = 0;
@@ -47,6 +48,31 @@ void AnimatedSprite::play(const std::string &name) {
             return;
         }
     }
+}
+
+void AnimatedSprite::stop() {
+    run = false;
+    currentFrame = 0;
+}
+
+void AnimatedSprite::pause() {
+    run = false;
+}
+
+void AnimatedSprite::resume() {
+    run = true;
+}
+
+bool AnimatedSprite::isPlaying() const {
+    return run;
+}
+
+bool AnimatedSprite::isFinished() const {
+    return clips[currentClip].row == currentFrame + 1;
+}
+
+void AnimatedSprite::setFrame(int frame) {
+    currentFrame = frame;
 }
 
 }
