@@ -53,6 +53,7 @@ void AnimatedSprite::play(const std::string &name) {
 void AnimatedSprite::stop() {
     run = false;
     currentFrame = 0;
+    source = sheet.getCell(clips[currentClip].row, currentFrame);
 }
 
 void AnimatedSprite::pause() {
@@ -68,11 +69,14 @@ bool AnimatedSprite::isPlaying() const {
 }
 
 bool AnimatedSprite::isFinished() const {
-    return clips[currentClip].row == currentFrame + 1;
+    if (currentClip < 0) return false;
+    const AnimationClip& clip = clips[currentClip];
+    return !clip.loop && currentFrame == clip.frameCount - 1;
 }
 
 void AnimatedSprite::setFrame(int frame) {
     currentFrame = frame;
+    source = sheet.getCell(clips[currentClip].row, currentFrame);
 }
 
 }
