@@ -3,6 +3,7 @@
 //
 
 #include "AnimatedSprite.h"
+#include <algorithm>
 
 namespace Engine {
 
@@ -21,6 +22,8 @@ void AnimatedSprite::update() {
     if (currentClip < 0 || !run) return;
 
     const AnimationClip& clip = clips[currentClip];
+    if (clip.fps * speed <= 0.0f) return;
+
     float frameTime = 1.0f / (clip.fps * speed);
 
     timer += GetDeltaTime();
@@ -30,7 +33,12 @@ void AnimatedSprite::update() {
         currentFrame++;
 
         if (currentFrame >= clip.frameCount) {
-            currentFrame = clip.loop ? 0 : clip.frameCount - 1;
+            if (clip.loop) {
+                currentFrame = 0;
+                loopCount++;
+            } else {
+                currentFrame = clip.frameCount - 1;
+            }
         }
     }
 
@@ -41,18 +49,23 @@ void AnimatedSprite::play(const std::string &name) {
     for (int i = 0; i < clips.size(); i++) {
         if (clips[i].name == name) {
             run = true;
-            if (currentClip == i) return;
+            if (currentClip == i && !isFinished()) return;
+            loopCount = 0;
             currentClip = i;
             currentFrame = 0;
             timer = 0.0f;
+            source = sheet.getCell(clips[i].row, currentFrame);
             return;
         }
     }
 }
 
 void AnimatedSprite::stop() {
+    if (currentClip < 0) return;
+
     run = false;
     currentFrame = 0;
+    timer = 0.0f;
     source = sheet.getCell(clips[currentClip].row, currentFrame);
 }
 
@@ -75,8 +88,11 @@ bool AnimatedSprite::isFinished() const {
 }
 
 void AnimatedSprite::setFrame(int frame) {
-    currentFrame = frame;
-    source = sheet.getCell(clips[currentClip].row, currentFrame);
-}
+    if (currentClip < 0) return;
 
+    const AnimationClip& clip = clips[currentClip];
+    currentFrame = std::max(0, std::min(frame, clip.frameCount - 1));
+    timer = 0.0f;
+    source = sheet.getCell(clip.row, currentFrame);
+}
 }

@@ -26,6 +26,7 @@ struct AnimatedSprite : Sprite {
     std::vector<AnimationClip> clips;
     int currentClip = -1;
     int currentFrame = 0;
+    int loopCount = 0;
     float timer = 0.0f;
     float speed = 1.0f;
     bool run = false;
