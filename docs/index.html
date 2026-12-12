@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-root="" data-lang-root="" data-search-index="assets/js/search-en.js?v=5bd89856a3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MacEngine – 2D game framework for macOS in C++</title>
+<meta name="description" content="Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.">
+<meta name="author" content="xGetrey">
+<meta name="theme-color" content="#0a0d1b">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="MacEngine">
+<meta property="og:title" content="MacEngine – 2D game framework for macOS in C++">
+<meta property="og:description" content="Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:image" content="https://xgetrey.github.io/MacEngine/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MacEngine – 2D games on macOS, in C++">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MacEngine – 2D game framework for macOS in C++">
+<meta name="twitter:description" content="Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.">
+<meta name="twitter:image" content="https://xgetrey.github.io/MacEngine/assets/img/og-en.png">
+<link rel="canonical" href="https://xgetrey.github.io/MacEngine/">
+<link rel="alternate" hreflang="en" href="https://xgetrey.github.io/MacEngine/">
+<link rel="alternate" hreflang="hu" href="https://xgetrey.github.io/MacEngine/hu/">
+<link rel="alternate" hreflang="x-default" href="https://xgetrey.github.io/MacEngine/">
+<meta property="og:url" content="https://xgetrey.github.io/MacEngine/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://xgetrey.github.io/MacEngine/#website", "name": "MacEngine", "url": "https://xgetrey.github.io/MacEngine/", "inLanguage": ["en", "hu"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://xgetrey.github.io/MacEngine/docs/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "SoftwareApplication", "@id": "https://xgetrey.github.io/MacEngine/#software", "name": "MacEngine", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "Game engine", "operatingSystem": "macOS 13 or later", "softwareVersion": "0.3.0", "description": "Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.", "url": "https://xgetrey.github.io/MacEngine/", "downloadUrl": "https://github.com/xGetrey/MacEngine/releases/latest", "image": "https://xgetrey.github.io/MacEngine/assets/img/og-en.png", "license": "https://github.com/xGetrey/MacEngine/blob/main/LICENSE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "xGetrey", "url": "https://github.com/xGetrey"}}, {"@type": "SoftwareSourceCode", "name": "MacEngine", "codeRepository": "https://github.com/xGetrey/MacEngine", "programmingLanguage": ["C++", "Objective-C++", "Metal"], "runtimePlatform": "macOS", "license": "https://github.com/xGetrey/MacEngine/blob/main/LICENSE"}]}</script>
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/style.css?v=98496a8541">
+<link rel="stylesheet" href="assets/css/mobile.css?v=f17d400978" media="(max-width: 1100px), (hover: none)">
+</head>
+<body>
+<a class="skip-link" href="#main" title="Skip to the main content">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html" title="MacEngine home page"><img src="assets/img/favicon.png" width="28" height="28" alt="MacEngine logo">MacEngine <span class="version">v0.3.0</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="docs/index.html" title="MacEngine documentation – C++ 2D game framework for macOS">Docs</a>
+      <a href="examples.html" title="MacEngine examples: Pong, sprites and camera in C++">Examples</a>
+      <a href="changelog.html" title="MacEngine changelog and release notes">What’s new</a>
+      <a href="https://github.com/xGetrey/MacEngine/releases/latest" title="Download MacEngine 0.3.0 from GitHub">Download</a>
+      <a href="https://github.com/xGetrey/MacEngine" title="MacEngine source code on GitHub">GitHub</a>
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+      <div class="lang-switch" aria-label="Language"><span aria-current="true">EN</span><a href="hu/index.html" hreflang="hu" lang="hu" title="Magyar nyelvű változat">HU</a></div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="container">
+    <div>
+      <a class="hero-badge" href="changelog.html" title="MacEngine changelog and release notes"><b>v0.3.0</b> Sprites &amp; animation are here →</a>
+      <h1>MacEngine<span class="line">2D games on macOS, in C++.</span></h1>
+      <p class="lead">A small game framework rendered with Metal. Open a window, draw, read input and play sounds with a handful of simple functions.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/xGetrey/MacEngine/releases/latest" title="Download MacEngine 0.3.0 from GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download 0.3.0</a>
+        <a class="btn btn-secondary" href="docs/getting-started.html" title="Getting started with MacEngine: install and build your first game"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Get started</a>
+        <a class="btn btn-secondary" href="https://github.com/xGetrey/MacEngine" title="MacEngine source code on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+      <p class="hero-meta">macOS 13+ · Apple Silicon &amp; Intel · C++20 · zlib license</p>
+    </div>
+    <img class="hero-icon" src="assets/img/icon-256.png" width="220" height="220" alt="MacEngine logo" fetchpriority="high">
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Simple by design</span>
+      <h2>A whole game loop on one screen</h2>
+      <p>No scene graph, no editor, no boilerplate. You write a loop, MacEngine handles the window, Metal and input.</p>
+    </div>
+    <div class="split">
+      <div class="code-block has-title"><div class="code-title"><span>main.cpp</span></div><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-pp">#include <span class="tok-str">&lt;MacEngine/MacEngine.h&gt;</span></span></span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-ty">Engine</span>;</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">int</span> <span class="tok-fn">main</span>() {</span><span class="ln" style="--i:4">    <span class="tok-ty">Window</span> window = <span class="tok-ty">Window</span>(<span class="tok-num">800</span>, <span class="tok-num">600</span>, <span class="tok-str">"My Game"</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-ty">Vector2</span> pos = <span class="tok-ty">Vector2</span>(<span class="tok-num">400.0f</span>, <span class="tok-num">300.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-kw">while</span> (!window.<span class="tok-fn">ShouldClose</span>()) {</span><span class="ln" style="--i:8">        window.<span class="tok-fn">PollEvents</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:8">        <span class="tok-kw">if</span> (<span class="tok-fn">IsPhysicalKeyDown</span>(<span class="tok-ty">Key</span>::A)) pos.x -= <span class="tok-num">300.0f</span> * <span class="tok-fn">GetDeltaTime</span>();</span><span class="ln" style="--i:8">        <span class="tok-kw">if</span> (<span class="tok-fn">IsPhysicalKeyDown</span>(<span class="tok-ty">Key</span>::D)) pos.x += <span class="tok-num">300.0f</span> * <span class="tok-fn">GetDeltaTime</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:8">        <span class="tok-fn">BeginDraw</span>();</span><span class="ln" style="--i:8">        <span class="tok-fn">DrawCircle</span>(pos, <span class="tok-num">30.0f</span>, <span class="tok-ty">Color</span>(<span class="tok-num">255</span>, <span class="tok-num">200</span>, <span class="tok-num">0</span>, <span class="tok-num">255</span>));</span><span class="ln" style="--i:8">        <span class="tok-fn">DrawText</span>(<span class="tok-str">"Move with A / D"</span>, {<span class="tok-num">20.0f</span>, <span class="tok-num">20.0f</span>}, <span class="tok-num">24.0f</span>, <span class="tok-ty">Color</span>(<span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>));</span><span class="ln" style="--i:8">        <span class="tok-fn">EndDraw</span>();</span><span class="ln" style="--i:4">    }</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-kw">return</span> <span class="tok-num">0</span>;</span><span class="ln" style="--i:0">}</span></code></pre></div>
+      <figure class="media">
+        <video src="assets/video/pong.mp4" poster="assets/video/pong.jpg" width="960" height="666" muted loop playsinline preload="none" data-autoplay aria-label="Pong made with MacEngine" title="Pong made with MacEngine"></video>
+        <figcaption>Pong, made with MacEngine</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>What’s in the box</h2>
+      <p>Everything you need for a small 2D game, nothing you have to learn first.</p>
+    </div>
+    <div class="features"><a class="feature" href="docs/window.html" title="Window, main loop, menu bar and FPS – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9" cy="6.5" r=".6" fill="currentColor"/></svg></div>
+<h3>Window &amp; menu bar</h3>
+<p>Resizable window, custom icon and native macOS menus with shortcuts.</p></a><a class="feature" href="docs/drawing.html" title="Drawing shapes, textures and text in C++ – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="1"/><circle cx="16.5" cy="7.5" r="4.5"/><path d="M14 20l3.5-6 3.5 6z"/></svg></div>
+<h3>Shapes</h3>
+<p>Rectangles, circles, lines and polygons with smooth MSAA edges.</p></a><a class="feature" href="docs/drawing.html" title="Drawing shapes, textures and text in C++ – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
+<h3>Textures &amp; text</h3>
+<p>PNG and JPG images with rotation and scale. Built-in font with UTF-8.</p></a><a class="feature" href="docs/sprites.html" title="Sprites, sprite sheets and animation in C++ – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+<h3>Sprites &amp; animation<span class="badge-new">New</span></h3>
+<p>Sprite sheets and animated sprites with named clips, speed and looping.</p></a><a class="feature" href="docs/input.html" title="Keyboard, mouse and text input in C++ – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
+<h3>Input</h3>
+<p>Keys by label or by position, mouse, scroll and UTF-8 text input.</p></a><a class="feature" href="docs/sound.html" title="Playing sound effects in C++ – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></div>
+<h3>Sound</h3>
+<p>Play WAV, MP3, AIFF and M4A sound effects with volume control.</p></a><a class="feature" href="docs/camera.html" title="2D camera: follow, zoom and rotate – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/></svg></div>
+<h3>2D camera</h3>
+<p>Follow the player, zoom and rotate the world with one struct.</p></a><a class="feature" href="docs/math.html" title="Vector2 and Rect: vectors and collisions – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M20 4h-6M20 4v6"/><path d="M4 4v16h16" opacity=".5"/></svg></div>
+<h3>Vector2 &amp; Rect</h3>
+<p>Vector math, distances, rotation and rectangle collision checks.</p></a><a class="feature" href="docs/window.html" title="Window, main loop, menu bar and FPS – MacEngine docs">
+<div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+<h3>Time &amp; FPS</h3>
+<p>Delta time, FPS counter and a target frame rate.</p></a></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split">
+      <div>
+        <div class="section-head" style="margin-bottom:24px">
+          <span class="eyebrow">New in 0.3</span>
+          <h2>Sprites that animate themselves</h2>
+          <p>Cut a sprite sheet into a grid, name each row as a clip and call <code>play()</code>. Tint, flip, rotate or point a sprite at the mouse with <code>lookAt()</code>.</p>
+        </div>
+        <div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">AnimatedSprite</span> player = <span class="tok-ty">AnimatedSprite</span>(sheet);</span><span class="ln" style="--i:0">player.<span class="tok-fn">addClip</span>(<span class="tok-str">"idle"</span>, <span class="tok-num">0</span>, <span class="tok-num">5</span>, <span class="tok-num">5.0f</span>);</span><span class="ln" style="--i:0">player.<span class="tok-fn">addClip</span>(<span class="tok-str">"run"</span>, <span class="tok-num">2</span>, <span class="tok-num">5</span>, <span class="tok-num">10.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">if</span> (<span class="tok-fn">IsPhysicalKeyDown</span>(<span class="tok-ty">Key</span>::D)) player.<span class="tok-fn">play</span>(<span class="tok-str">"run"</span>);</span><span class="ln" style="--i:0"><span class="tok-kw">else</span> player.<span class="tok-fn">play</span>(<span class="tok-str">"idle"</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0">player.<span class="tok-fn">update</span>();</span><span class="ln" style="--i:0">player.<span class="tok-fn">draw</span>({<span class="tok-num">400.0f</span>, <span class="tok-num">300.0f</span>});</span></code></pre></div>
+        <a href="docs/sprites.html" title="Sprites, sprite sheets and animation in C++ – MacEngine docs">Read the sprite docs →</a>
+      </div>
+      <figure class="media">
+        <video src="assets/video/sprites.mp4" poster="assets/video/sprites.jpg" width="960" height="616" muted loop playsinline preload="none" data-autoplay aria-label="Sprites, sprite sheets and animated sprites in MacEngine 0.3" title="Sprites, sprite sheets and animated sprites in MacEngine 0.3"></video>
+        <figcaption>Sprites, sprite sheets and animated sprites</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Install</span>
+      <h2>From download to a running window</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Install</h3>
+        <p>Download <code>MacEngine-0.3.0.pkg</code> from the <a href="https://github.com/xGetrey/MacEngine/releases/latest" title="Download MacEngine 0.3.0 from GitHub">latest release</a> and run it. A ZIP and a source build are also available.</p>
+      </div>
+      <div class="step">
+        <h3>Link it</h3>
+        <p>Add two lines to your <code>CMakeLists.txt</code>:</p>
+        <div class="code-block"><pre><code class="lang-cmake"><span class="ln" style="--i:0"><span class="tok-fn">find_package</span>(MacEngine <span class="tok-kw">REQUIRED</span>)</span><span class="ln" style="--i:0"><span class="tok-fn">target_link_libraries</span>(MyGame <span class="tok-kw">PRIVATE</span> <span class="tok-ty">MacEngine::MacEngine</span>)</span></code></pre></div>
+      </div>
+      <div class="step">
+        <h3>Build and run</h3>
+        <div class="code-block"><pre><code class="lang-sh"><span class="ln" style="--i:0"><span class="tok-shell">cmake</span> -S . -B build</span><span class="ln" style="--i:0"><span class="tok-shell">cmake</span> --build build</span><span class="ln" style="--i:0"><span class="tok-shell">./build/MyGame</span></span></code></pre></div>
+      </div>
+    </div>
+    <p style="margin-top:20px"><a href="docs/getting-started.html" title="Getting started with MacEngine: install and build your first game">Full installation guide →</a></p>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Roadmap</span>
+      <h2>Where MacEngine is going</h2>
+      <p>Plans may change during development, and new features may be added.</p>
+    </div>
+    <ul class="roadmap">
+      <li><span class="ver">0.1</span><p>Window, shapes, textures, text, camera, keyboard and mouse input</p></li>
+      <li><span class="ver">0.2</span><p>Sound effects, text input</p></li>
+      <li class="current"><span class="ver">0.3</span><span class="tag now">current</span><p>Sprites, sprite sheets and animated sprites</p></li>
+      <li class="planned"><span class="ver">0.4</span><span class="tag">planned</span><p>Windows support with an OpenGL renderer. The name stays MacEngine.</p></li>
+      <li class="later"><span class="ver">Later</span><p>Gamepad support, texture filter choice (nearest / linear), tilemaps, a debug view for loaded textures, sounds and sprites, maybe Linux support and audio streaming</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta">
+      <div>
+        <h2>Ready to make something?</h2>
+        <p>Found a bug or have an idea? <a href="https://github.com/xGetrey/MacEngine/issues" title="Report a bug or suggest a feature on GitHub">Open an issue</a>.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="docs/getting-started.html" title="Getting started with MacEngine: install and build your first game">Get started</a>
+        <a class="btn btn-secondary" href="examples.html" title="MacEngine examples: Pong, sprites and camera in C++">See examples</a>
+        <a class="btn btn-secondary" href="docs/index.html" title="MacEngine documentation – C++ 2D game framework for macOS">Browse the docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <p>MacEngine · zlib license</p>
+      <p>Built-in font: <a href="https://github.com/dhepper/font8x8" title="font8x8, the public domain font MacEngine&#x27;s text is based on">font8x8</a> by Daniel Hepper (public domain)</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="docs/index.html" title="MacEngine documentation – C++ 2D game framework for macOS">Docs</a>
+      <a href="examples.html" title="MacEngine examples: Pong, sprites and camera in C++">Examples</a>
+      <a href="changelog.html" title="MacEngine changelog and release notes">What’s new</a>
+      <a href="docs/faq.html" title="MacEngine FAQ: installing, CMake and common problems">FAQ</a>
+      <a href="https://github.com/xGetrey/MacEngine/issues" title="Report a bug or suggest a feature on GitHub">Report a bug</a>
+      <a href="https://github.com/xGetrey/MacEngine" title="MacEngine source code on GitHub">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<div class="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="search-input" placeholder="Search the docs…" aria-label="Search" autocomplete="off" spellcheck="false"><kbd>Esc</kbd><button class="search-close" type="button">Close</button></div>
+    <ul class="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No results.</p>
+    <p class="search-hint">Type a function name or a topic, e.g. <code>DrawText</code> or “sound”.</p>
+  </div>
+</div>
+<script src="assets/js/main.js?v=d4a30bb88e" defer></script>
+</body>
+</html>

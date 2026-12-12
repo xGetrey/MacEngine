@@ -1,0 +1,25 @@
+# MacEngine
+
+> Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.
+
+MacEngine 0.3.0 is a C++20 library for macOS 13+ (Apple Silicon and Intel). Install it with the .pkg installer from GitHub releases, then use `find_package(MacEngine REQUIRED)` and link `MacEngine::MacEngine` in CMake. All functions live in the `Engine` namespace. License: zlib.
+
+## Docs
+
+- [Getting started](https://xgetrey.github.io/MacEngine/docs/getting-started.html): Install MacEngine on macOS with the installer, ZIP or from source, set up CMake and build your first C++ game window in a few minutes.
+- [Window & app](https://xgetrey.github.io/MacEngine/docs/window.html): Create a window, run the game loop, add native macOS menus with shortcuts, use delta time, limit the frame rate and set antialiasing in MacEngine.
+- [Drawing](https://xgetrey.github.io/MacEngine/docs/drawing.html): Draw rectangles, circles, lines and polygons, load PNG and JPG textures, and draw UTF-8 text with the built-in font in MacEngine.
+- [Sprites](https://xgetrey.github.io/MacEngine/docs/sprites.html): Use sprites with rotation, tint and flipping, cut sprite sheets into frames and play animated sprites with named clips in MacEngine.
+- [Input](https://xgetrey.github.io/MacEngine/docs/input.html): Read keys by label or physical position, mouse buttons, movement and scroll, and UTF-8 text input with accented letters in MacEngine.
+- [Sound](https://xgetrey.github.io/MacEngine/docs/sound.html): Load and play WAV, MP3, AIFF and M4A sound effects, pause, stop and change the volume in your MacEngine game.
+- [Camera](https://xgetrey.github.io/MacEngine/docs/camera.html): Use Camera2D to follow the player, zoom and rotate the world, and convert between screen and world coordinates in MacEngine.
+- [Vector2 & Rect](https://xgetrey.github.io/MacEngine/docs/math.html): Vector2 for positions, directions and speeds, and Rect for rectangles and simple collision checks in MacEngine C++ games.
+- [API list](https://xgetrey.github.io/MacEngine/docs/api.html): Every MacEngine function, type and method in one searchable list, with links to the documentation that explains it.
+- [FAQ](https://xgetrey.github.io/MacEngine/docs/faq.html): Answers to common MacEngine questions: blocked installer, CMake can’t find MacEngine, textures not loading, Windows support and license.
+
+## Other
+
+- [Examples](https://xgetrey.github.io/MacEngine/examples.html): Complete, commented C++ example games for MacEngine: Pong, bouncing balls, an animated character, a camera world and a name input.
+- [What's new](https://xgetrey.github.io/MacEngine/changelog.html): What is new in every MacEngine release: sprites and animation in 0.3, sound and text input in 0.2, and the first release 0.1.
+- [Source code](https://github.com/xGetrey/MacEngine)
+- [Hungarian version](https://xgetrey.github.io/MacEngine/hu/)

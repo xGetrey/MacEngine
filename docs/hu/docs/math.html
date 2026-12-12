@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hu" data-root="../../" data-lang-root="../../hu/" data-search-index="../../assets/js/search-hu.js?v=a537f6420a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció</title>
+<meta name="description" content="Vector2 pozíciókhoz, irányokhoz és sebességhez, Rect téglalapokhoz és egyszerű ütközésvizsgálathoz a MacEngine-ben.">
+<meta name="author" content="xGetrey">
+<meta name="theme-color" content="#0a0d1b">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="MacEngine">
+<meta property="og:title" content="Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció">
+<meta property="og:description" content="Vector2 pozíciókhoz, irányokhoz és sebességhez, Rect téglalapokhoz és egyszerű ütközésvizsgálathoz a MacEngine-ben.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://xgetrey.github.io/MacEngine/assets/img/og-hu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MacEngine – 2D játékok macOS-re, C++-ban">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció">
+<meta name="twitter:description" content="Vector2 pozíciókhoz, irányokhoz és sebességhez, Rect téglalapokhoz és egyszerű ütközésvizsgálathoz a MacEngine-ben.">
+<meta name="twitter:image" content="https://xgetrey.github.io/MacEngine/assets/img/og-hu.png">
+<link rel="canonical" href="https://xgetrey.github.io/MacEngine/hu/docs/math.html">
+<link rel="alternate" hreflang="en" href="https://xgetrey.github.io/MacEngine/docs/math.html">
+<link rel="alternate" hreflang="hu" href="https://xgetrey.github.io/MacEngine/hu/docs/math.html">
+<link rel="alternate" hreflang="x-default" href="https://xgetrey.github.io/MacEngine/docs/math.html">
+<meta property="og:url" content="https://xgetrey.github.io/MacEngine/hu/docs/math.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://xgetrey.github.io/MacEngine/#website", "name": "MacEngine", "url": "https://xgetrey.github.io/MacEngine/", "inLanguage": ["en", "hu"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://xgetrey.github.io/MacEngine/hu/docs/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "TechArticle", "@id": "https://xgetrey.github.io/MacEngine/hu/docs/math.html#page", "url": "https://xgetrey.github.io/MacEngine/hu/docs/math.html", "name": "Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció", "headline": "Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció", "description": "Vector2 pozíciókhoz, irányokhoz és sebességhez, Rect téglalapokhoz és egyszerű ütközésvizsgálathoz a MacEngine-ben.", "inLanguage": "hu", "isPartOf": {"@id": "https://xgetrey.github.io/MacEngine/#website"}, "about": {"@id": "https://xgetrey.github.io/MacEngine/#software"}, "dateModified": "2026-12-12", "author": {"@type": "Person", "name": "xGetrey"}, "image": "https://xgetrey.github.io/MacEngine/assets/img/og-hu.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MacEngine", "item": "https://xgetrey.github.io/MacEngine/hu/"}, {"@type": "ListItem", "position": 2, "name": "Dokumentáció", "item": "https://xgetrey.github.io/MacEngine/hu/docs/"}, {"@type": "ListItem", "position": 3, "name": "Vector2 és Rect", "item": "https://xgetrey.github.io/MacEngine/hu/docs/math.html"}]}]}</script>
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/style.css?v=98496a8541">
+<link rel="stylesheet" href="../../assets/css/mobile.css?v=f17d400978" media="(max-width: 1100px), (hover: none)">
+</head>
+<body>
+<a class="skip-link" href="#main" title="Ugrás a fő tartalomhoz">Ugrás a tartalomra</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../hu/index.html" title="MacEngine főoldal"><img src="../../assets/img/favicon.png" width="28" height="28" alt="MacEngine logó">MacEngine <span class="version">v0.3.0</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Fő">
+      <a href="../../hu/docs/index.html" aria-current="page" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
+      <a href="../../hu/examples.html" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
+      <a href="../../hu/changelog.html" title="MacEngine újdonságok és kiadási jegyzetek">Újdonságok</a>
+      <a href="https://github.com/xGetrey/MacEngine/releases/latest" title="MacEngine 0.3.0 letöltése a GitHubról">Letöltés</a>
+      <a href="https://github.com/xGetrey/MacEngine" title="A MacEngine forráskódja a GitHubon">GitHub</a>
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="Keresés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Keresés</span><kbd>⌘K</kbd></button>
+      <div class="lang-switch" aria-label="Nyelv"><a href="../../docs/math.html" hreflang="en" lang="en" title="Az oldal angol nyelvű változata">EN</a><span aria-current="true">HU</span></div>
+    </nav>
+  </div>
+</header>
+<div class="docs-layout">
+<aside class="docs-sidebar"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-panel"><span>Dokumentáció:</span><strong>Vector2 és Rect</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="docs-nav-panel" id="docs-nav-panel"><label class="version-select"><span>Verzió</span><select aria-label="Dokumentáció verziója"><option value="" selected>0.3 (legújabb)</option></select></label><nav aria-label="Dokumentáció"><h4>Dokumentáció</h4><ul><li><a href="../../hu/docs/getting-started.html" title="MacEngine első lépések: telepítés és az első játékod">Első lépések</a></li><li><a href="../../hu/docs/window.html" title="Ablak, fő ciklus, menüsor és FPS – MacEngine dokumentáció">Ablak és alkalmazás</a></li><li><a href="../../hu/docs/drawing.html" title="Alakzatok, textúrák és szöveg rajzolása C++-ban – MacEngine">Rajzolás</a></li><li><a href="../../hu/docs/sprites.html" title="Sprite-ok, sprite sheetek és animáció C++-ban – MacEngine">Sprite-ok<span class="badge-new">Új</span></a></li><li><a href="../../hu/docs/input.html" title="Billentyűzet, egér és szövegbevitel C++-ban – MacEngine">Bemenet</a></li><li><a href="../../hu/docs/sound.html" title="Hangeffektek lejátszása C++-ban – MacEngine dokumentáció">Hang</a></li><li><a href="../../hu/docs/camera.html" title="2D kamera: követés, nagyítás, forgatás – MacEngine">Kamera</a></li><li><a href="../../hu/docs/math.html" aria-current="page" title="Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció">Vector2 és Rect</a></li><li><a href="../../hu/docs/api.html" title="MacEngine API-lista: az összes függvény és típus">API-lista</a></li><li><a href="../../hu/docs/faq.html" title="MacEngine GYIK: telepítés, CMake és gyakori hibák">GYIK</a></li></ul></nav></div></aside>
+<main class="docs-content" id="main">
+<div class="breadcrumb"><a href="../../hu/docs/index.html" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a> / Vector2 és Rect</div>
+<h1>Vector2 és Rect</h1>
+<p class="intro">A két kis típus, amit mindenhol használsz: pontok és téglalapok.</p>
+<h2 id="vector2">Vector2<a class="heading-anchor" href="#vector2" aria-hidden="true" title="Hivatkozás erre a szakaszra: Vector2">#</a></h2><p>A <code>Vector2</code> egy számpár, <code>x</code> és <code>y</code>. Pozícióhoz, irányhoz, sebességhez és mérethez használod. Írhatod úgy is, hogy <code>Vector2(10.0f, 20.0f)</code>, vagy csak <code>{10.0f, 20.0f}</code>, ahol <code>Vector2</code> kell.</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> pos = <span class="tok-ty">Vector2</span>(<span class="tok-num">100.0f</span>, <span class="tok-num">100.0f</span>);</span><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> velocity = <span class="tok-ty">Vector2</span>(<span class="tok-num">200.0f</span>, <span class="tok-num">0.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0">pos += velocity * <span class="tok-fn">GetDeltaTime</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> toMouse = (<span class="tok-fn">GetMousePos</span>() - pos).<span class="tok-fn">normalized</span>();</span><span class="ln" style="--i:0"><span class="tok-kw">float</span> distance = pos.<span class="tok-fn">distance</span>(<span class="tok-fn">GetMousePos</span>());</span></code></pre></div><p>A <code>+ - * /</code> műveletek működnek másik vektorral és számmal is. A legtöbb műveletnek két változata van: az egyik megváltoztatja a vektort (<code>normalize()</code>), a másik új vektort ad vissza (<code>normalized()</code>).</p><div class="table-wrap"><table><thead><tr><th>Metódus</th><th>Mit csinál</th></tr></thead><tbody><tr><td><code>length()</code>, <code>squaredLength()</code></td><td>A vektor hossza</td></tr><tr><td><code>distance(other)</code>, <code>squaredDistance(other)</code></td><td>Távolság egy másik ponttól</td></tr><tr><td><code>normalize()</code>, <code>normalized()</code></td><td>Ugyanaz az irány, 1 hosszú</td></tr><tr><td><code>dot(other)</code>, <code>cross(other)</code></td><td>Skaláris és vektoriális szorzat</td></tr><tr><td><code>lerp(other, t)</code></td><td>Pont két vektor között (<code>t</code> 0 és 1 között)</td></tr><tr><td><code>rotate(degrees)</code>, <code>rotated(degrees)</code></td><td>Forgatás a <code>(0, 0)</code> körül</td></tr><tr><td><code>angle()</code></td><td>A vektor iránya</td></tr><tr><td><code>perpendicular()</code></td><td>Rá merőleges vektor</td></tr><tr><td><code>add</code>, <code>subtract</code>, <code>scale</code>, <code>divide</code>, <code>negate</code></td><td>A vektor módosítása (mint a <code>+= -= *= /=</code>)</td></tr><tr><td><code>added</code>, <code>subtracted</code>, <code>scaled</code>, <code>divided</code>, <code>negated</code></td><td>Új vektort adnak vissza</td></tr><tr><td><code>equal</code>, <code>equalX</code>, <code>equalY</code></td><td>Két vektor összehasonlítása</td></tr><tr><td><code>set(x, y)</code>, <code>copy()</code>, <code>toString()</code></td><td>Beállítás, másolás, kiírás</td></tr></tbody></table></div><h2 id="rect">Rect<a class="heading-anchor" href="#rect" aria-hidden="true" title="Hivatkozás erre a szakaszra: Rect">#</a></h2><p>A <code>Rect</code> egy téglalap: egy pozíció (a bal felső sarok) és egy méret. Téglalapok rajzolásához és egyszerű ütközésvizsgálathoz használod.</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Rect</span> paddle = <span class="tok-ty">Rect</span>(<span class="tok-num">20.0f</span>, <span class="tok-num">250.0f</span>, <span class="tok-num">20.0f</span>, <span class="tok-num">100.0f</span>);</span><span class="ln" style="--i:0"><span class="tok-ty">Rect</span> ball = <span class="tok-ty">Rect</span>(ballPos, <span class="tok-num">16.0f</span>, <span class="tok-num">16.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">if</span> (paddle.<span class="tok-fn">intersects</span>(ball)) ballSpeed.x = -ballSpeed.x;</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0">paddle.<span class="tok-fn">setY</span>(<span class="tok-fn">GetMouseY</span>() - paddle.height / <span class="tok-num">2.0f</span>);</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>Metódus</th><th>Mit csinál</th></tr></thead><tbody><tr><td><code>left()</code>, <code>right()</code>, <code>top()</code>, <code>bottom()</code></td><td>A téglalap szélei</td></tr><tr><td><code>center()</code></td><td>Középpont</td></tr><tr><td><code>contains(point)</code></td><td>Benne van-e egy pont</td></tr><tr><td><code>intersects(other)</code></td><td>Átfedi-e egymást két téglalap</td></tr><tr><td><code>getX()</code>, <code>getY()</code>, <code>getPos()</code>, <code>getWidth()</code>, <code>getHeight()</code></td><td>Pozíció és méret lekérdezése</td></tr><tr><td><code>setPos</code>, <code>setX</code>, <code>setY</code>, <code>setWidth</code>, <code>setHeight</code>, <code>setSize</code></td><td>Pozíció és méret módosítása. Láncolhatók: <code>r.setX(10).setY(20)</code></td></tr></tbody></table></div><p>A <code>pos</code>, <code>width</code> és <code>height</code> mezőket közvetlenül is használhatod.</p>
+<nav class="pager" aria-label="Oldalak"><a class="prev" href="../../hu/docs/camera.html" title="2D kamera: követés, nagyítás, forgatás – MacEngine"><span>← Előző</span>Kamera</a><a class="next" href="../../hu/docs/api.html" title="MacEngine API-lista: az összes függvény és típus"><span>Következő →</span>API-lista</a></nav>
+</main>
+<aside class="docs-toc"><nav aria-label="Ezen az oldalon"><h4>Ezen az oldalon</h4><ul><li class=""><a href="#vector2" title="Ugrás ide: Vector2">Vector2</a></li><li class=""><a href="#rect" title="Ugrás ide: Rect">Rect</a></li></ul></nav></aside>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <p>MacEngine · zlib licenc</p>
+      <p>Beépített betűtípus: <a href="https://github.com/dhepper/font8x8" title="font8x8, a közkincs betűtípus, amin a MacEngine szövege alapul">font8x8</a>, Daniel Hepper (közkincs)</p>
+    </div>
+    <nav aria-label="Lábléc">
+      <a href="../../hu/docs/index.html" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
+      <a href="../../hu/examples.html" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
+      <a href="../../hu/changelog.html" title="MacEngine újdonságok és kiadási jegyzetek">Újdonságok</a>
+      <a href="../../hu/docs/faq.html" title="MacEngine GYIK: telepítés, CMake és gyakori hibák">GYIK</a>
+      <a href="https://github.com/xGetrey/MacEngine/issues" title="Hibajelentés vagy ötlet beküldése a GitHubon">Hibajelentés</a>
+      <a href="https://github.com/xGetrey/MacEngine" title="A MacEngine forráskódja a GitHubon">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<div class="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Keresés">
+    <div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="search-input" placeholder="Keresés a dokumentációban…" aria-label="Keresés" autocomplete="off" spellcheck="false"><kbd>Esc</kbd><button class="search-close" type="button">Bezárás</button></div>
+    <ul class="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Nincs találat.</p>
+    <p class="search-hint">Írj be egy függvénynevet vagy témát, pl. <code>DrawText</code> vagy „hang”.</p>
+  </div>
+</div>
+<script src="../../assets/js/main.js?v=d4a30bb88e" defer></script>
+</body>
+</html>

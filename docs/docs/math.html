@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../" data-lang-root="../" data-search-index="../assets/js/search-en.js?v=5bd89856a3">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vector2 and Rect: vectors and collisions – MacEngine docs</title>
+<meta name="description" content="Vector2 for positions, directions and speeds, and Rect for rectangles and simple collision checks in MacEngine C++ games.">
+<meta name="author" content="xGetrey">
+<meta name="theme-color" content="#0a0d1b">
+<meta name="color-scheme" content="dark">
+<meta property="og:site_name" content="MacEngine">
+<meta property="og:title" content="Vector2 and Rect: vectors and collisions – MacEngine docs">
+<meta property="og:description" content="Vector2 for positions, directions and speeds, and Rect for rectangles and simple collision checks in MacEngine C++ games.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="hu_HU">
+<meta property="og:image" content="https://xgetrey.github.io/MacEngine/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MacEngine – 2D games on macOS, in C++">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vector2 and Rect: vectors and collisions – MacEngine docs">
+<meta name="twitter:description" content="Vector2 for positions, directions and speeds, and Rect for rectangles and simple collision checks in MacEngine C++ games.">
+<meta name="twitter:image" content="https://xgetrey.github.io/MacEngine/assets/img/og-en.png">
+<link rel="canonical" href="https://xgetrey.github.io/MacEngine/docs/math.html">
+<link rel="alternate" hreflang="en" href="https://xgetrey.github.io/MacEngine/docs/math.html">
+<link rel="alternate" hreflang="hu" href="https://xgetrey.github.io/MacEngine/hu/docs/math.html">
+<link rel="alternate" hreflang="x-default" href="https://xgetrey.github.io/MacEngine/docs/math.html">
+<meta property="og:url" content="https://xgetrey.github.io/MacEngine/docs/math.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://xgetrey.github.io/MacEngine/#website", "name": "MacEngine", "url": "https://xgetrey.github.io/MacEngine/", "inLanguage": ["en", "hu"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://xgetrey.github.io/MacEngine/docs/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "TechArticle", "@id": "https://xgetrey.github.io/MacEngine/docs/math.html#page", "url": "https://xgetrey.github.io/MacEngine/docs/math.html", "name": "Vector2 and Rect: vectors and collisions – MacEngine docs", "headline": "Vector2 and Rect: vectors and collisions – MacEngine docs", "description": "Vector2 for positions, directions and speeds, and Rect for rectangles and simple collision checks in MacEngine C++ games.", "inLanguage": "en", "isPartOf": {"@id": "https://xgetrey.github.io/MacEngine/#website"}, "about": {"@id": "https://xgetrey.github.io/MacEngine/#software"}, "dateModified": "2026-12-12", "author": {"@type": "Person", "name": "xGetrey"}, "image": "https://xgetrey.github.io/MacEngine/assets/img/og-en.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MacEngine", "item": "https://xgetrey.github.io/MacEngine/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://xgetrey.github.io/MacEngine/docs/"}, {"@type": "ListItem", "position": 3, "name": "Vector2 & Rect", "item": "https://xgetrey.github.io/MacEngine/docs/math.html"}]}]}</script>
+<link rel="manifest" href="../site.webmanifest">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/css/style.css?v=98496a8541">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=f17d400978" media="(max-width: 1100px), (hover: none)">
+</head>
+<body>
+<a class="skip-link" href="#main" title="Skip to the main content">Skip to content</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../index.html" title="MacEngine home page"><img src="../assets/img/favicon.png" width="28" height="28" alt="MacEngine logo">MacEngine <span class="version">v0.3.0</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="../docs/index.html" aria-current="page" title="MacEngine documentation – C++ 2D game framework for macOS">Docs</a>
+      <a href="../examples.html" title="MacEngine examples: Pong, sprites and camera in C++">Examples</a>
+      <a href="../changelog.html" title="MacEngine changelog and release notes">What’s new</a>
+      <a href="https://github.com/xGetrey/MacEngine/releases/latest" title="Download MacEngine 0.3.0 from GitHub">Download</a>
+      <a href="https://github.com/xGetrey/MacEngine" title="MacEngine source code on GitHub">GitHub</a>
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd>⌘K</kbd></button>
+      <div class="lang-switch" aria-label="Language"><span aria-current="true">EN</span><a href="../hu/docs/math.html" hreflang="hu" lang="hu" title="Magyar nyelvű változat">HU</a></div>
+    </nav>
+  </div>
+</header>
+<div class="docs-layout">
+<aside class="docs-sidebar"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-panel"><span>Docs:</span><strong>Vector2 & Rect</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="docs-nav-panel" id="docs-nav-panel"><label class="version-select"><span>Version</span><select aria-label="Docs version"><option value="" selected>0.3 (latest)</option></select></label><nav aria-label="Documentation"><h4>Documentation</h4><ul><li><a href="../docs/getting-started.html" title="Getting started with MacEngine: install and build your first game">Getting started</a></li><li><a href="../docs/window.html" title="Window, main loop, menu bar and FPS – MacEngine docs">Window & app</a></li><li><a href="../docs/drawing.html" title="Drawing shapes, textures and text in C++ – MacEngine docs">Drawing</a></li><li><a href="../docs/sprites.html" title="Sprites, sprite sheets and animation in C++ – MacEngine docs">Sprites<span class="badge-new">New</span></a></li><li><a href="../docs/input.html" title="Keyboard, mouse and text input in C++ – MacEngine docs">Input</a></li><li><a href="../docs/sound.html" title="Playing sound effects in C++ – MacEngine docs">Sound</a></li><li><a href="../docs/camera.html" title="2D camera: follow, zoom and rotate – MacEngine docs">Camera</a></li><li><a href="../docs/math.html" aria-current="page" title="Vector2 and Rect: vectors and collisions – MacEngine docs">Vector2 & Rect</a></li><li><a href="../docs/api.html" title="MacEngine API reference: all functions and types">API list</a></li><li><a href="../docs/faq.html" title="MacEngine FAQ: installing, CMake and common problems">FAQ</a></li></ul></nav></div></aside>
+<main class="docs-content" id="main">
+<div class="breadcrumb"><a href="../docs/index.html" title="MacEngine documentation – C++ 2D game framework for macOS">Docs</a> / Vector2 & Rect</div>
+<h1>Vector2 & Rect</h1>
+<p class="intro">The two small types you use everywhere: points and rectangles.</p>
+<h2 id="vector2">Vector2<a class="heading-anchor" href="#vector2" aria-hidden="true" title="Link to this section: Vector2">#</a></h2><p>A <code>Vector2</code> is a pair of numbers, <code>x</code> and <code>y</code>. It is used for positions, directions, speeds and sizes. You can write <code>Vector2(10.0f, 20.0f)</code> or just <code>{10.0f, 20.0f}</code> where a <code>Vector2</code> is expected.</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> pos = <span class="tok-ty">Vector2</span>(<span class="tok-num">100.0f</span>, <span class="tok-num">100.0f</span>);</span><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> velocity = <span class="tok-ty">Vector2</span>(<span class="tok-num">200.0f</span>, <span class="tok-num">0.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0">pos += velocity * <span class="tok-fn">GetDeltaTime</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> toMouse = (<span class="tok-fn">GetMousePos</span>() - pos).<span class="tok-fn">normalized</span>();</span><span class="ln" style="--i:0"><span class="tok-kw">float</span> distance = pos.<span class="tok-fn">distance</span>(<span class="tok-fn">GetMousePos</span>());</span></code></pre></div><p>The operators <code>+ - * /</code> work with another vector or with a number. Most operations come in two forms: one that changes the vector (<code>normalize()</code>) and one that returns a new vector (<code>normalized()</code>).</p><div class="table-wrap"><table><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code>length()</code>, <code>squaredLength()</code></td><td>Length of the vector</td></tr><tr><td><code>distance(other)</code>, <code>squaredDistance(other)</code></td><td>Distance to another point</td></tr><tr><td><code>normalize()</code>, <code>normalized()</code></td><td>Same direction, length 1</td></tr><tr><td><code>dot(other)</code>, <code>cross(other)</code></td><td>Dot and cross product</td></tr><tr><td><code>lerp(other, t)</code></td><td>Point between two vectors (<code>t</code> from 0 to 1)</td></tr><tr><td><code>rotate(degrees)</code>, <code>rotated(degrees)</code></td><td>Rotate around <code>(0, 0)</code></td></tr><tr><td><code>angle()</code></td><td>Direction of the vector</td></tr><tr><td><code>perpendicular()</code></td><td>Vector at 90 degrees</td></tr><tr><td><code>add</code>, <code>subtract</code>, <code>scale</code>, <code>divide</code>, <code>negate</code></td><td>Change the vector (same as <code>+= -= *= /=</code>)</td></tr><tr><td><code>added</code>, <code>subtracted</code>, <code>scaled</code>, <code>divided</code>, <code>negated</code></td><td>Return a new vector</td></tr><tr><td><code>equal</code>, <code>equalX</code>, <code>equalY</code></td><td>Compare two vectors</td></tr><tr><td><code>set(x, y)</code>, <code>copy()</code>, <code>toString()</code></td><td>Set, copy, print</td></tr></tbody></table></div><h2 id="rect">Rect<a class="heading-anchor" href="#rect" aria-hidden="true" title="Link to this section: Rect">#</a></h2><p>A <code>Rect</code> is a rectangle: a position (top-left corner) and a size. It is used for drawing rectangles and for simple collision checks.</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Rect</span> paddle = <span class="tok-ty">Rect</span>(<span class="tok-num">20.0f</span>, <span class="tok-num">250.0f</span>, <span class="tok-num">20.0f</span>, <span class="tok-num">100.0f</span>);</span><span class="ln" style="--i:0"><span class="tok-ty">Rect</span> ball = <span class="tok-ty">Rect</span>(ballPos, <span class="tok-num">16.0f</span>, <span class="tok-num">16.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">if</span> (paddle.<span class="tok-fn">intersects</span>(ball)) ballSpeed.x = -ballSpeed.x;</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0">paddle.<span class="tok-fn">setY</span>(<span class="tok-fn">GetMouseY</span>() - paddle.height / <span class="tok-num">2.0f</span>);</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>Method</th><th>What it does</th></tr></thead><tbody><tr><td><code>left()</code>, <code>right()</code>, <code>top()</code>, <code>bottom()</code></td><td>Edges of the rectangle</td></tr><tr><td><code>center()</code></td><td>Center point</td></tr><tr><td><code>contains(point)</code></td><td>Whether a point is inside</td></tr><tr><td><code>intersects(other)</code></td><td>Whether two rectangles overlap</td></tr><tr><td><code>getX()</code>, <code>getY()</code>, <code>getPos()</code>, <code>getWidth()</code>, <code>getHeight()</code></td><td>Read position and size</td></tr><tr><td><code>setPos</code>, <code>setX</code>, <code>setY</code>, <code>setWidth</code>, <code>setHeight</code>, <code>setSize</code></td><td>Change position and size. They can be chained: <code>r.setX(10).setY(20)</code></td></tr></tbody></table></div><p>You can also use the fields <code>pos</code>, <code>width</code> and <code>height</code> directly.</p>
+<nav class="pager" aria-label="Pages"><a class="prev" href="../docs/camera.html" title="2D camera: follow, zoom and rotate – MacEngine docs"><span>← Previous</span>Camera</a><a class="next" href="../docs/api.html" title="MacEngine API reference: all functions and types"><span>Next →</span>API list</a></nav>
+</main>
+<aside class="docs-toc"><nav aria-label="On this page"><h4>On this page</h4><ul><li class=""><a href="#vector2" title="Jump to: Vector2">Vector2</a></li><li class=""><a href="#rect" title="Jump to: Rect">Rect</a></li></ul></nav></aside>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <p>MacEngine · zlib license</p>
+      <p>Built-in font: <a href="https://github.com/dhepper/font8x8" title="font8x8, the public domain font MacEngine&#x27;s text is based on">font8x8</a> by Daniel Hepper (public domain)</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../docs/index.html" title="MacEngine documentation – C++ 2D game framework for macOS">Docs</a>
+      <a href="../examples.html" title="MacEngine examples: Pong, sprites and camera in C++">Examples</a>
+      <a href="../changelog.html" title="MacEngine changelog and release notes">What’s new</a>
+      <a href="../docs/faq.html" title="MacEngine FAQ: installing, CMake and common problems">FAQ</a>
+      <a href="https://github.com/xGetrey/MacEngine/issues" title="Report a bug or suggest a feature on GitHub">Report a bug</a>
+      <a href="https://github.com/xGetrey/MacEngine" title="MacEngine source code on GitHub">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<div class="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="search-input" placeholder="Search the docs…" aria-label="Search" autocomplete="off" spellcheck="false"><kbd>Esc</kbd><button class="search-close" type="button">Close</button></div>
+    <ul class="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>No results.</p>
+    <p class="search-hint">Type a function name or a topic, e.g. <code>DrawText</code> or “sound”.</p>
+  </div>
+</div>
+<script src="../assets/js/main.js?v=d4a30bb88e" defer></script>
+</body>
+</html>
