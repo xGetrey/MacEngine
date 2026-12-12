@@ -232,7 +232,8 @@ Plans may change during development, and new features may be added.
 - **0.1**: window, shapes, textures, text, camera, keyboard and mouse input
 - **0.2**: sound effects, text input
 - **0.3**: sprites, sprite sheets and animated sprites
-- **Later**: gamepad support, Windows support, texture filter choice (nearest / linear), maybe audio streaming
+- **0.4** (planned): Windows support with an OpenGL renderer. The name stays MacEngine.
+- **Later**: gamepad support, texture filter choice (nearest / linear), tilemaps, a debug view for loaded textures, sounds and sprites, maybe Linux support and audio streaming
 
 ## Feedback
 
