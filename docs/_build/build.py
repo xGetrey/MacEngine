@@ -1113,6 +1113,7 @@ import json
 
 BUILD_DATE = datetime.date.today().isoformat()
 AUTHOR = "xGetrey"
+GOOGLE_VERIFICATION = "googlef754e6638500c77a.html"
 
 SEO = {
     "home": (
@@ -2136,6 +2137,8 @@ def main():
         pages.append(write_search_index(lang, entries))
     pages.append(build_404())
     pages += [build_sitemap(), build_robots(), build_manifest(), build_llms()]
+    # Google Search Console ownership check. Keep this file, or the site loses its verified status.
+    pages.append((GOOGLE_VERIFICATION, f"google-site-verification: {GOOGLE_VERIFICATION}"))
     pages.append(("examples/CMakeLists.txt", EXAMPLE_CMAKE + "\n"))
     import runpy
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_assets.py"))
@@ -2151,11 +2154,19 @@ def main():
     import zipfile
     for ex in EXAMPLES:
         folder = os.path.join(OUT, "examples", ex["id"])
+        # Fixed timestamps, so the ZIP only changes (in git too) when its content changes.
+        def add(z, name, data):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, data)
         with zipfile.ZipFile(os.path.join(OUT, "examples", ex["id"] + ".zip"), "w", zipfile.ZIP_DEFLATED) as z:
-            z.writestr(f"{ex['id']}/CMakeLists.txt", EXAMPLE_CMAKE + "\n")
-            z.write(os.path.join(folder, "main.cpp"), f"{ex['id']}/main.cpp")
+            add(z, f"{ex['id']}/CMakeLists.txt", EXAMPLE_CMAKE + "\n")
+            with open(os.path.join(folder, "main.cpp"), "rb") as f:
+                add(z, f"{ex['id']}/main.cpp", f.read())
             for asset, _, _ in ex.get("assets", []):
-                z.write(os.path.join(folder, asset), f"{ex['id']}/{asset}")
+                with open(os.path.join(folder, asset), "rb") as f:
+                    add(z, f"{ex['id']}/{asset}", f.read())
         print("wrote", f"examples/{ex['id']}.zip")
 
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_og.py"))
@@ -2195,6 +2206,8 @@ def add_link_titles():
                 path = os.path.join(folder, name)
                 with open(path, encoding="utf-8") as f:
                     text = f.read()
+                if '<html lang="' not in text:
+                    continue
                 rel = os.path.relpath(path, OUT)
                 title = re.search(r"<title>(.*?)</title>", text, re.S)
                 h1 = re.search(r"<h1[^>]*>(.*?)</h1>", text, re.S)
