@@ -15,10 +15,12 @@
     --border-strong: rgba(255, 255, 255, 0.14);
     --text: #e7e9f3;
     --text-muted: #9aa1bb;
-    --text-faint: #6c7391;
+    --text-faint: #7d84a3;   /* 4.5:1 or more on every background, for readability */
     --accent: #5b74ff;
     --accent-hover: #7189ff;
     --accent-soft: rgba(91, 116, 255, 0.14);
+    --accent-strong: #4a63f0;   /* behind white text: 4.8:1 contrast */
+    --accent-strong-hover: #4058e6;
     --green: #93e3a6;
     --coral: #f2715f;
     --gradient: linear-gradient(90deg, var(--green), #d9b06f 55%, var(--coral));
@@ -57,6 +59,15 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent-hover); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+/* Links inside running text are underlined, so they don't rely on color alone */
+:where(p, td, .docs-content li) a:not([class]) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(113, 137, 255, 0.45);
+    text-underline-offset: 3px;
+}
+:where(p, td, .docs-content li) a:not([class]):hover { text-decoration-color: currentColor; }
+
 h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; margin: 0; }
 
 p { margin: 0 0 1em; }
@@ -84,7 +95,7 @@ kbd {
     position: absolute;
     left: -9999px;
     top: 8px;
-    background: var(--accent);
+    background: var(--accent-strong);
     color: #fff;
     padding: 8px 14px;
     border-radius: 6px;
@@ -300,8 +311,8 @@ a.feature:hover,
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary { background: var(--accent-strong); color: #fff; }
+.btn-primary:hover { background: var(--accent-strong-hover); }
 
 .btn-secondary {
     background: var(--bg-raised);
@@ -352,7 +363,7 @@ a.feature:hover,
 }
 .hero-badge b {
     color: #fff;
-    background: var(--accent);
+    background: var(--accent-strong);
     border-radius: 999px;
     padding: 1px 8px;
     font-size: 12px;
@@ -626,7 +637,7 @@ a.feature:hover { border-color: var(--border-strong); background: var(--bg-hover
 .tok-fn { color: #e9d8a6; }
 .tok-str, .tok-shell { color: #9fe0ac; }
 .tok-num { color: #f6be7b; }
-.tok-com { color: #6c7391; font-style: italic; }
+.tok-com { color: var(--text-faint); font-style: italic; }
 .tok-pp { color: #c3a6ff; }
 
 /* ---------------------------------------------------------------- Tables */

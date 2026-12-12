@@ -477,7 +477,7 @@ DrawText("Game over", {(GetWidth() - size.x) / 2.0f, 200.0f}, 48.0f, Color(240, 
 
 
 def page_sprites(d, link):
-    d.raw('<figure class="media" style="margin-bottom:1.6em">' + video("sprites", 960, 616, d.T("Sprites, sprite sheets and animated sprites in MacEngine 0.3", "Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban")) + '</figure>')
+    d.raw('<figure class="media" style="margin-bottom:1.6em">' + video("sprites", 960, 616, d.T("Sprites, sprite sheets and animated sprites in MacEngine 0.3", "Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban"), d.lang) + '</figure>')
 
     d.h2("sprite", "Sprite", "Sprite")
     d.p("A <code>Sprite</code> stores how an image looks: texture, size, rotation, origin, tint and flipping. It does not store a position, you pass it to <code>draw()</code>. This way one sprite can be drawn in many places.",
@@ -1392,9 +1392,30 @@ def build_llms():
     return "llms.txt", "\n".join(lines)
 
 
-def video(name, w, h, alt):
-    return (f'<video src="{{ASSETS}}video/{name}.mp4" poster="{{ASSETS}}video/{name}.jpg" width="{w}" height="{h}" '
-            f'muted loop playsinline preload="none" data-autoplay aria-label="{html.escape(alt)}" title="{html.escape(alt)}"></video>')
+# The demo videos have no sound. The captions track says so and describes
+# what is on screen, for people who can't see the video or use captions.
+VIDEO_CAPTIONS = {
+    "pong": (10.5, "No sound. Pong made with MacEngine: two paddles hit a ball, the score is shown at the top.",
+             "Nincs hang. MacEngine-nel készült Pong: két ütő üti a labdát, fent látszik az állás."),
+    "sprites": (6.0, "No sound. Sprites in MacEngine 0.3: trees drawn with rotation, tint and flipping, a sprite sheet and animated characters.",
+                "Nincs hang. Sprite-ok a MacEngine 0.3-ban: forgatott, színezett és tükrözött fák, egy sprite sheet és animált karakterek."),
+}
+
+
+def video(name, w, h, alt, lang):
+    label = "English" if lang == "en" else "Magyar"
+    return (f'<video src="{{ASSETS}}video/{name}.mp4" poster="{{ASSETS}}video/{name}.webp" width="{w}" height="{h}" '
+            f'muted loop playsinline preload="none" data-autoplay aria-label="{html.escape(alt)}" title="{html.escape(alt)}">'
+            f'<track kind="captions" src="{{ASSETS}}video/{name}.{lang}.vtt" srclang="{lang}" label="{label}"></video>')
+
+
+def build_video_captions():
+    files = []
+    for name, (seconds, en, hu) in VIDEO_CAPTIONS.items():
+        end = f"00:00:{seconds:06.3f}"
+        for lang, text in (("en", en), ("hu", hu)):
+            files.append((f"assets/video/{name}.{lang}.vtt", f"WEBVTT\n\n00:00:00.000 --> {end}\n{text}\n"))
+    return files
 
 
 # ---------------------------------------------------------------- layout
@@ -1668,7 +1689,7 @@ player.draw({400.0f, 300.0f});""")
       </div>
       <p class="hero-meta">{T("macOS 13+ · Apple Silicon &amp; Intel · C++20 · zlib license", "macOS 13+ · Apple Silicon és Intel · C++20 · zlib licenc")}</p>
     </div>
-    <img class="hero-icon" src="{{ASSETS}}img/icon-256.png" width="220" height="220" alt="{T("MacEngine logo", "MacEngine logó")}" fetchpriority="high">
+    <img class="hero-icon" src="{{ASSETS}}img/icon-256.webp" srcset="{{ASSETS}}img/icon-128.webp 128w, {{ASSETS}}img/icon-256.webp 256w, {{ASSETS}}img/icon-512.webp 512w" sizes="(max-width: 380px) 96px, (max-width: 600px) 112px, (max-width: 900px) 132px, 220px" width="220" height="220" alt="{T("MacEngine logo", "MacEngine logó")}" fetchpriority="high">
   </div>
 </section>
 
@@ -1682,7 +1703,7 @@ player.draw({400.0f, 300.0f});""")
     <div class="split">
       {code(MAIN_CPP, "cpp", "main.cpp")}
       <figure class="media">
-        {video("pong", 960, 666, T("Pong made with MacEngine", "MacEngine-nel készült Pong"))}
+        {video("pong", 960, 666, T("Pong made with MacEngine", "MacEngine-nel készült Pong"), lang)}
         <figcaption>{T("Pong, made with MacEngine", "Pong, MacEngine-nel készítve")}</figcaption>
       </figure>
     </div>
@@ -1713,7 +1734,7 @@ player.draw({400.0f, 300.0f});""")
         <a href="{L("sprites")}">{T("Read the sprite docs →", "Tovább a sprite dokumentációhoz →")}</a>
       </div>
       <figure class="media">
-        {video("sprites", 960, 616, T("Sprites, sprite sheets and animated sprites in MacEngine 0.3", "Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban"))}
+        {video("sprites", 960, 616, T("Sprites, sprite sheets and animated sprites in MacEngine 0.3", "Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban"), lang)}
         <figcaption>{T("Sprites, sprite sheets and animated sprites", "Sprite-ok, sprite sheetek és animált sprite-ok")}</figcaption>
       </figure>
     </div>
@@ -1882,7 +1903,7 @@ def build_examples(lang):
         if ex["media"]:
             img, w, h = ex["media"]
             if img.startswith("video:"):
-                d.raw(f'<figure class="media example-media">{video(img[6:], w, h, T(*ex["title"]))}</figure>')
+                d.raw(f'<figure class="media example-media">{video(img[6:], w, h, T(*ex["title"]), lang)}</figure>')
             else:
                 d.raw(f'<figure class="media example-media"><img src="{{ASSETS}}img/{img}" width="{w}" height="{h}" alt="{T(*ex["title"])}" loading="lazy" decoding="async"></figure>')
         controls = "".join(
@@ -2104,7 +2125,7 @@ def build_404():
 </head>
 <body class="not-found">
 <main id="main" class="not-found-main">
-  <img src="assets/img/icon-256.png" width="120" height="120" alt="">
+  <img src="assets/img/icon-256.webp" width="120" height="120" alt="">
   <p class="not-found-code">404</p>
   <h1>Page not found</h1>
   <p>This page does not exist, or it has moved.</p>
@@ -2137,6 +2158,7 @@ def main():
         pages.append(write_search_index(lang, entries))
     pages.append(build_404())
     pages += [build_sitemap(), build_robots(), build_manifest(), build_llms()]
+    pages += build_video_captions()
     # Google Search Console ownership check. Keep this file, or the site loses its verified status.
     pages.append((GOOGLE_VERIFICATION, f"google-site-verification: {GOOGLE_VERIFICATION}"))
     pages.append(("examples/CMakeLists.txt", EXAMPLE_CMAKE + "\n"))
@@ -2173,6 +2195,10 @@ def main():
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_media.py"))
     from PIL import Image
     icon_src = os.path.join(os.path.dirname(OUT), "MacEngineIcon", "MacEngineIcon.png")
+    # Hero icon as WebP in three sizes (the page picks one with srcset)
+    with Image.open(os.path.join(OUT, "assets", "img", "icon-512.png")) as big:
+        for size in (128, 256, 512):
+            big.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, "assets", "img", f"icon-{size}.webp"), quality=86, method=6)
     with Image.open(os.path.join(OUT, "assets", "img", "icon-256.png")) as small:
         small.save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     if os.path.exists(icon_src):
@@ -2298,7 +2324,7 @@ def add_link_titles():
 
         text = LINK_RE.sub(fix_link, info["text"])
         text = text.replace('alt="">MacEngine <span class="version">', f'alt="{T("MacEngine logo", "MacEngine logó")}">MacEngine <span class="version">')
-        text = re.sub(r'(<img [^>]*icon-256\.png"[^>]*) alt=""', lambda m: m.group(1) + f' alt="{T("MacEngine logo", "MacEngine logó")}"', text)
+        text = re.sub(r'(<img [^>]*icon-256\.(?:png|webp)"[^>]*) alt=""', lambda m: m.group(1) + f' alt="{T("MacEngine logo", "MacEngine logó")}"', text)
         if text != info["text"]:
             with open(os.path.join(OUT, rel), "w", encoding="utf-8") as f:
                 f.write(text)

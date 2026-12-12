@@ -31,7 +31,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="icon" type="image/png" href="../assets/img/favicon.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/style.css?v=98496a8541">
+<link rel="stylesheet" href="../assets/css/style.css?v=02a4cf9537">
 <link rel="stylesheet" href="../assets/css/mobile.css?v=f17d400978" media="(max-width: 1100px), (hover: none)">
 </head>
 <body>
@@ -65,7 +65,7 @@
       </div>
       <p class="hero-meta">macOS 13+ · Apple Silicon és Intel · C++20 · zlib licenc</p>
     </div>
-    <img class="hero-icon" src="../assets/img/icon-256.png" width="220" height="220" alt="MacEngine logó" fetchpriority="high">
+    <img class="hero-icon" src="../assets/img/icon-256.webp" srcset="../assets/img/icon-128.webp 128w, ../assets/img/icon-256.webp 256w, ../assets/img/icon-512.webp 512w" sizes="(max-width: 380px) 96px, (max-width: 600px) 112px, (max-width: 900px) 132px, 220px" width="220" height="220" alt="MacEngine logó" fetchpriority="high">
   </div>
 </section>
 
@@ -79,7 +79,7 @@
     <div class="split">
       <div class="code-block has-title"><div class="code-title"><span>main.cpp</span></div><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-pp">#include <span class="tok-str">&lt;MacEngine/MacEngine.h&gt;</span></span></span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">using</span> <span class="tok-kw">namespace</span> <span class="tok-ty">Engine</span>;</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">int</span> <span class="tok-fn">main</span>() {</span><span class="ln" style="--i:4">    <span class="tok-ty">Window</span> window = <span class="tok-ty">Window</span>(<span class="tok-num">800</span>, <span class="tok-num">600</span>, <span class="tok-str">"My Game"</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-ty">Vector2</span> pos = <span class="tok-ty">Vector2</span>(<span class="tok-num">400.0f</span>, <span class="tok-num">300.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-kw">while</span> (!window.<span class="tok-fn">ShouldClose</span>()) {</span><span class="ln" style="--i:8">        window.<span class="tok-fn">PollEvents</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:8">        <span class="tok-kw">if</span> (<span class="tok-fn">IsPhysicalKeyDown</span>(<span class="tok-ty">Key</span>::A)) pos.x -= <span class="tok-num">300.0f</span> * <span class="tok-fn">GetDeltaTime</span>();</span><span class="ln" style="--i:8">        <span class="tok-kw">if</span> (<span class="tok-fn">IsPhysicalKeyDown</span>(<span class="tok-ty">Key</span>::D)) pos.x += <span class="tok-num">300.0f</span> * <span class="tok-fn">GetDeltaTime</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:8">        <span class="tok-fn">BeginDraw</span>();</span><span class="ln" style="--i:8">        <span class="tok-fn">DrawCircle</span>(pos, <span class="tok-num">30.0f</span>, <span class="tok-ty">Color</span>(<span class="tok-num">255</span>, <span class="tok-num">200</span>, <span class="tok-num">0</span>, <span class="tok-num">255</span>));</span><span class="ln" style="--i:8">        <span class="tok-fn">DrawText</span>(<span class="tok-str">"Move with A / D"</span>, {<span class="tok-num">20.0f</span>, <span class="tok-num">20.0f</span>}, <span class="tok-num">24.0f</span>, <span class="tok-ty">Color</span>(<span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>));</span><span class="ln" style="--i:8">        <span class="tok-fn">EndDraw</span>();</span><span class="ln" style="--i:4">    }</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-kw">return</span> <span class="tok-num">0</span>;</span><span class="ln" style="--i:0">}</span></code></pre></div>
       <figure class="media">
-        <video src="../assets/video/pong.mp4" poster="../assets/video/pong.jpg" width="960" height="666" muted loop playsinline preload="none" data-autoplay aria-label="MacEngine-nel készült Pong" title="MacEngine-nel készült Pong"></video>
+        <video src="../assets/video/pong.mp4" poster="../assets/video/pong.webp" width="960" height="666" muted loop playsinline preload="none" data-autoplay aria-label="MacEngine-nel készült Pong" title="MacEngine-nel készült Pong"><track kind="captions" src="../assets/video/pong.hu.vtt" srclang="hu" label="Magyar"></video>
         <figcaption>Pong, MacEngine-nel készítve</figcaption>
       </figure>
     </div>
@@ -137,7 +137,7 @@
         <a href="../hu/docs/sprites.html" title="Sprite-ok, sprite sheetek és animáció C++-ban – MacEngine">Tovább a sprite dokumentációhoz →</a>
       </div>
       <figure class="media">
-        <video src="../assets/video/sprites.mp4" poster="../assets/video/sprites.jpg" width="960" height="616" muted loop playsinline preload="none" data-autoplay aria-label="Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban" title="Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban"></video>
+        <video src="../assets/video/sprites.mp4" poster="../assets/video/sprites.webp" width="960" height="616" muted loop playsinline preload="none" data-autoplay aria-label="Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban" title="Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban"><track kind="captions" src="../assets/video/sprites.hu.vtt" srclang="hu" label="Magyar"></video>
         <figcaption>Sprite-ok, sprite sheetek és animált sprite-ok</figcaption>
       </figure>
     </div>

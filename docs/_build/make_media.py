@@ -17,8 +17,8 @@ def convert(name):
     if not os.path.exists(gif):
         gif = os.path.join(SITE, name + ".gif")
     mp4 = os.path.join(VIDEO, name + ".mp4")
-    poster = os.path.join(VIDEO, name + ".jpg")
-    if os.path.exists(mp4) and os.path.getmtime(mp4) >= os.path.getmtime(gif):
+    poster = os.path.join(VIDEO, name + ".webp")
+    if os.path.exists(mp4) and os.path.exists(poster) and os.path.getmtime(mp4) >= os.path.getmtime(gif):
         return
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "error", "-i", gif,
@@ -28,7 +28,7 @@ def convert(name):
     ], check=True)
     with Image.open(gif) as im:
         im.seek(0)
-        im.convert("RGB").save(poster, quality=82, optimize=True, progressive=True)
+        im.convert("RGB").save(poster, quality=80, method=6)
     print("wrote", mp4)
 
 
