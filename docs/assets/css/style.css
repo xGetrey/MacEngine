@@ -160,7 +160,7 @@ kbd {
 .code-block, .table-wrap, .note, .asset-preview, .example-media { margin: 0 0 1.4em; }
 
 /* Small uppercase labels */
-.docs-sidebar h4, .docs-toc h4, .example-meta .meta-label, .sr-group {
+.nav-title, .example-meta .meta-label, .sr-group {
     font-size: 12px;
     font-weight: 650;
     text-transform: uppercase;
@@ -719,7 +719,8 @@ h2 .badge-platform { vertical-align: 5px; }
     padding: 36px 0;
 }
 
-.docs-sidebar h4 { margin: 0 0 10px 10px; }
+/* Nav labels are not headings, so the page's heading order stays complete */
+.docs-sidebar .nav-title { margin: 0 0 10px 10px; line-height: 1.25; }
 
 .docs-sidebar a {
     display: block;
@@ -735,7 +736,7 @@ h2 .badge-platform { vertical-align: 5px; }
 }
 
 .docs-toc { border-left: 1px solid var(--border); padding-left: 16px; }
-.docs-toc h4 { margin: 0 0 10px; }
+.docs-toc .nav-title { margin: 0 0 10px; line-height: 1.25; }
 .docs-toc a { display: block; color: var(--text-faint); font-size: 14px; padding: 4px 0; }
 .docs-toc li.sub a { padding-left: 12px; font-size: 13.5px; }
 

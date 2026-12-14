@@ -127,7 +127,7 @@
 
     /* Hidden on small screens */
     .docs-sidebar .docs-nav-panel,
-    .docs-sidebar h4,
+    .docs-sidebar .nav-title,
     .table-wrap thead,
     .table-wrap tr[hidden],
     .search-input-row kbd { display: none; }

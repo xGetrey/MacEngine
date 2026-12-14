@@ -1580,7 +1580,7 @@ def sidebar(lang, path, current):
     toggle = (f'<button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-panel">'
               f'<span>{T("Docs", "Dokumentáció")}:</span><strong>{current_title}</strong>{chevron}</button>')
     return (f'<aside class="docs-sidebar">{toggle}<div class="docs-nav-panel" id="docs-nav-panel">{version}'
-            f'<nav aria-label="{T("Documentation", "Dokumentáció")}"><h4>{T("Documentation", "Dokumentáció")}</h4><ul>{"".join(items)}</ul></nav></div></aside>')
+            f'<nav aria-label="{T("Documentation", "Dokumentáció")}"><p class="nav-title">{T("Documentation", "Dokumentáció")}</p><ul>{"".join(items)}</ul></nav></div></aside>')
 
 
 def build_doc(lang, slug, en_title, hu_title, index):
@@ -1594,7 +1594,7 @@ def build_doc(lang, slug, en_title, hu_title, index):
 
     toc_items = "".join(
         f'<li class="{"sub" if lvl == "h3" else ""}"><a href="#{i}">{t}</a></li>' for lvl, i, t in d.toc)
-    toc = f'<aside class="docs-toc"><nav aria-label="{T("On this page", "Ezen az oldalon")}"><h4>{T("On this page", "Ezen az oldalon")}</h4><ul>{toc_items}</ul></nav></aside>'
+    toc = f'<aside class="docs-toc"><nav aria-label="{T("On this page", "Ezen az oldalon")}"><p class="nav-title">{T("On this page", "Ezen az oldalon")}</p><ul>{toc_items}</ul></nav></aside>'
 
     pager = []
     if index > 0:
@@ -2019,7 +2019,7 @@ def simple_page(lang, slug, path, title, intro, d, active):
     T = (lambda en, hu: en if lang == "en" else hu)
     toc_items = "".join(
         f'<li class="{"sub" if lvl == "h3" else ""}"><a href="#{i}">{t}</a></li>' for lvl, i, t in d.toc)
-    toc = f'<aside class="docs-toc"><nav aria-label="{T("On this page", "Ezen az oldalon")}"><h4>{T("On this page", "Ezen az oldalon")}</h4><ul>{toc_items}</ul></nav></aside>'
+    toc = f'<aside class="docs-toc"><nav aria-label="{T("On this page", "Ezen az oldalon")}"><p class="nav-title">{T("On this page", "Ezen az oldalon")}</p><ul>{toc_items}</ul></nav></aside>'
     body = f"""<div class="page-layout">
 <main class="docs-content" id="main">
 <h1>{title}</h1>
