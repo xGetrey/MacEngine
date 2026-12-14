@@ -8,7 +8,9 @@ REPO = "https://github.com/xGetrey/MacEngine"
 RELEASE = REPO + "/releases/latest"
 ISSUES = REPO + "/issues"
 VERSION = "0.3.0"
-SITE_URL = "https://xgetrey.github.io/MacEngine/"
+# The site's own domain (bought at Spaceship). GitHub Pages reads it from the CNAME file.
+DOMAIN = "macengine.dev"
+SITE_URL = f"https://{DOMAIN}/"
 VERSIONS = [("0.3", "")]
 
 # ---------------------------------------------------------------- highlighting
@@ -1402,10 +1404,14 @@ VIDEO_CAPTIONS = {
 }
 
 
+# Pages whose biggest element at the top is a video: its poster image is preloaded.
+TOP_VIDEO = {"sprites": "sprites", "examples": "pong"}
+
+
 def video(name, w, h, alt, lang):
     label = "English" if lang == "en" else "Magyar"
     return (f'<video src="{{ASSETS}}video/{name}.mp4" poster="{{ASSETS}}video/{name}.webp" width="{w}" height="{h}" '
-            f'muted loop playsinline preload="none" data-autoplay aria-label="{html.escape(alt)}" title="{html.escape(alt)}">'
+            f'style="aspect-ratio: {w} / {h}" muted loop playsinline preload="none" data-autoplay aria-label="{html.escape(alt)}" title="{html.escape(alt)}">'
             f'<track kind="captions" src="{{ASSETS}}video/{name}.{lang}.vtt" srclang="{lang}" label="{label}"></video>')
 
 
@@ -1463,6 +1469,9 @@ def layout(lang, slug, path, title, description, body, active):
     if slug in SEO:
         title, description = seo_for(lang, slug)
     og_type = "website" if slug in ("home", "docs", "examples") else "article"
+    preload = ""
+    if slug in TOP_VIDEO:
+        preload = f'\n<link rel="preload" as="image" href="{A}video/{TOP_VIDEO[slug]}.webp" fetchpriority="high">'
     canonical = abs_url(lang, slug) if slug in SEO else None
     alternates = ""
     if canonical:
@@ -1499,8 +1508,10 @@ def layout(lang, slug, path, title, description, body, active):
 <meta name="twitter:description" content="{html.escape(description)}">
 <meta name="twitter:image" content="{SITE_URL}assets/img/og-{lang}.png">
 {alternates}
-<link rel="manifest" href="{root}site.webmanifest">
-<link rel="icon" type="image/png" href="{A}img/favicon.png">
+<link rel="manifest" href="{root}site.webmanifest">{preload}
+<link rel="icon" href="{root}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="{A}img/favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="{A}img/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="{A}img/apple-touch-icon.png">
 <link rel="stylesheet" href="{A}css/style.css">
 <link rel="stylesheet" href="{A}css/mobile.css" media="(max-width: 1100px), (hover: none)">
@@ -1509,7 +1520,7 @@ def layout(lang, slug, path, title, description, body, active):
 <a class="skip-link" href="#main">{T("Skip to content", "Ugrás a tartalomra")}</a>
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="{home}"><img src="{A}img/favicon.png" width="28" height="28" alt="">MacEngine <span class="version">v{VERSION}</span></a>
+    <a class="brand" href="{home}"><img src="{A}img/logo-56.webp" width="28" height="28" alt="">MacEngine <span class="version">v{VERSION}</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="{T("Menu", "Menü")}">☰</button>
     <nav class="main-nav" id="main-nav" aria-label="{T("Main", "Fő")}">
       <a href="{docs}"{cur("docs")}>{T("Docs", "Dokumentáció")}</a>
@@ -1625,6 +1636,7 @@ def build_docs_index(lang):
 <main class="docs-content" id="main">
 <h1>{T("Documentation", "Dokumentáció")}</h1>
 <p class="intro">{intro}</p>
+<h2 class="visually-hidden">{T("Topics", "Témák")}</h2>
 <div class="docs-cards">{"".join(cards)}</div>
 {note(T('<strong>Platform</strong><p>Parts marked with ' + platform_badge("en") + ' use features that only macOS has. Windows support comes in 0.4.</p>', '<strong>Platform</strong><p>A ' + platform_badge("hu") + ' jelölésű részek olyan dolgokat használnak, amik csak macOS-en vannak. A Windows támogatás a 0.4-ben jön.</p>'))}
 {note(T('<strong>Version</strong><p>These docs are for MacEngine ' + VERSION + '. The API may still change before 1.0.</p>', '<strong>Verzió</strong><p>Ez a dokumentáció a MacEngine ' + VERSION + ' verzióhoz készült. Az API az 1.0 előtt még változhat.</p>'))}
@@ -1903,14 +1915,14 @@ def build_examples(lang):
         if ex["media"]:
             img, w, h = ex["media"]
             if img.startswith("video:"):
-                d.raw(f'<figure class="media example-media">{video(img[6:], w, h, T(*ex["title"]), lang)}</figure>')
+                d.raw(f'<figure class="media example-media is-video">{video(img[6:], w, h, T(*ex["title"]), lang)}</figure>')
             else:
                 d.raw(f'<figure class="media example-media"><img src="{{ASSETS}}img/{img}" width="{w}" height="{h}" alt="{T(*ex["title"])}" loading="lazy" decoding="async"></figure>')
         controls = "".join(
             f'<li>{c[0] if isinstance(c[0], str) else T(*c[0])} <span>{T(*c[1])}</span></li>' for c in ex["controls"])
-        d.raw(f'<div class="example-meta"><div><h4>{T("Controls", "Irányítás")}</h4><ul class="controls">{controls}</ul></div>'
-              f'<div><h4>{T("Needs", "Kell hozzá")}</h4><p>{T(*ex["needs"]) if ex["needs"] else T("Nothing, just MacEngine.", "Semmi, csak a MacEngine.")}</p></div>'
-              f'<div><h4>{T("Read more", "Bővebben")}</h4><p>' + ", ".join(f'<a href="{L(s)}">{T(*titles[s])}</a>' for s in ex["docs"]) + '</p></div></div>')
+        d.raw(f'<div class="example-meta"><div><p class="meta-label">{T("Controls", "Irányítás")}</p><ul class="controls">{controls}</ul></div>'
+              f'<div><p class="meta-label">{T("Needs", "Kell hozzá")}</p><p>{T(*ex["needs"]) if ex["needs"] else T("Nothing, just MacEngine.", "Semmi, csak a MacEngine.")}</p></div>'
+              f'<div><p class="meta-label">{T("Read more", "Bővebben")}</p><p>' + ", ".join(f'<a href="{L(s)}">{T(*titles[s])}</a>' for s in ex["docs"]) + '</p></div></div>')
         for asset, preview, caption in ex.get("assets", []):
             d.raw(f'<figure class="asset-preview"><img src="{{ASSETS}}img/{preview}" alt="{asset}" loading="lazy">'
                   f'<figcaption><code>{asset}</code> · {T(*caption)}</figcaption></figure>')
@@ -2120,7 +2132,9 @@ def build_404():
 <title>Page not found · MacEngine</title>
 <meta name="robots" content="noindex">
 <base href="{base}">
-<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="assets/img/favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="assets/img/icon-192.png" sizes="192x192">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="not-found">
@@ -2157,7 +2171,7 @@ def main():
         pages.extend(lang_pages)
         pages.append(write_search_index(lang, entries))
     pages.append(build_404())
-    pages += [build_sitemap(), build_robots(), build_manifest(), build_llms()]
+    pages += [build_sitemap(), build_robots(), build_manifest(), build_llms(), ("CNAME", DOMAIN + "\n")]
     pages += build_video_captions()
     # Google Search Console ownership check. Keep this file, or the site loses its verified status.
     pages.append((GOOGLE_VERIFICATION, f"google-site-verification: {GOOGLE_VERIFICATION}"))
@@ -2199,6 +2213,8 @@ def main():
     with Image.open(os.path.join(OUT, "assets", "img", "icon-512.png")) as big:
         for size in (128, 256, 512):
             big.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, "assets", "img", f"icon-{size}.webp"), quality=86, method=6)
+        big.resize((56, 56), Image.LANCZOS).save(os.path.join(OUT, "assets", "img", "logo-56.webp"), quality=90, method=6)
+        big.resize((96, 96), Image.LANCZOS).save(os.path.join(OUT, "assets", "img", "favicon-96.png"), optimize=True)
     with Image.open(os.path.join(OUT, "assets", "img", "icon-256.png")) as small:
         small.save(os.path.join(OUT, "favicon.ico"), sizes=[(16, 16), (32, 32), (48, 48)])
     if os.path.exists(icon_src):
@@ -2312,14 +2328,22 @@ def add_link_titles():
 
         def fix_link(m, rel=rel, info=info):
             attrs, inner = m.group(1), m.group(2)
-            if "title=" in attrs:
-                return m.group(0)
             href = re.search(r'href="([^"]*)"', attrs)
             if not href:
                 return m.group(0)
-            title = link_title(rel, html.unescape(href.group(1)), inner, attrs, info)
+            url = html.unescape(href.group(1))
+            # Links to other sites (GitHub, ...) open in a new tab. noopener keeps
+            # the other site from controlling this tab.
+            external = url.startswith(("http://", "https://")) and not url.startswith(SITE_URL)
+            if external and "target=" not in attrs:
+                attrs += ' target="_blank" rel="noopener"'
+            if "title=" in attrs:
+                return f"<a{attrs}>{inner}</a>"
+            title = link_title(rel, url, inner, attrs, info)
+            if title and external:
+                title += T(" (opens in a new tab)", " (új lapon nyílik meg)")
             if not title:
-                return m.group(0)
+                return f"<a{attrs}>{inner}</a>"
             return f'<a{attrs} title="{html.escape(title, quote=True)}">{inner}</a>'
 
         text = LINK_RE.sub(fix_link, info["text"])

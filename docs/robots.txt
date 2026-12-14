@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_build/
 
-Sitemap: https://xgetrey.github.io/MacEngine/sitemap.xml
+Sitemap: https://macengine.dev/sitemap.xml
