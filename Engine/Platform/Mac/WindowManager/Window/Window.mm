@@ -5,7 +5,7 @@
 //  Created by Gulyás Péter István on 2026. 10. 25..
 //
 
-#import "Window.h"
+#import "../../../../Core/Window/Window.h"
 #import <Cocoa/Cocoa.h>
 #include <Carbon/Carbon.h>
 

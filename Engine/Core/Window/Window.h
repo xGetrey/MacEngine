@@ -9,7 +9,7 @@
 
 #include <string>
 #include <memory>
-#include "../../../../Core/Color/Color.h"
+#include "../Color/Color.h"
 
 namespace Engine {
 

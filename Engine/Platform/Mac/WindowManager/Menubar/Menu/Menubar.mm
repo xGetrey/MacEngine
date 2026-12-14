@@ -9,7 +9,7 @@
 #include "Menubar.h"
 #include <iostream>
 #import <objc/runtime.h>
-#include "../../Window/Window.h"
+#include "../../../../../Core/Window/Window.h"
 
 @interface MenuTargetProxy : NSObject {
     std::function<void()> m_Callback;

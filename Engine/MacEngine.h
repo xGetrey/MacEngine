@@ -7,7 +7,7 @@
 
 #pragma once
 
-#include "Platform/Mac/WindowManager/Window/Window.h"
+#include "Core/Window/Window.h"
 #include "Core/Color/Color.h"
 #include "Platform/Mac/Display/DisplayMetrics.h"
 #include "Platform/Mac/WindowManager/Menubar/MenubarAPI.h"
