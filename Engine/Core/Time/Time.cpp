@@ -7,7 +7,6 @@
 
 #include "Time.h"
 #include <chrono>
-#include "../../Platform/Mac/Display/DisplayMetrics.h"
 #include <thread>
 
 namespace {

@@ -9,8 +9,7 @@
 
 #include "Core/Window/Window.h"
 #include "Core/Color/Color.h"
-#include "Platform/Mac/Display/DisplayMetrics.h"
-#include "Platform/Mac/WindowManager/Menubar/MenubarAPI.h"
+#include "Core/Display/DisplayMetrics.h"
 #include "Core/Input/Input.h"
 #include "Core/Utf8/Utf8.h"
 #include "Core/Vector2/Vector2.h"
@@ -25,10 +24,17 @@
 #include "Objects/SpriteSheet/SpriteSheet.h"
 #include "Objects/AnimatedSprite/AnimatedSprite.h"
 
+#ifdef __APPLE__
+#include "Platform/Mac/WindowManager/Menubar/MenubarAPI.h"
+
 namespace Engine {
 using MenubarApi::BuildMenubar;
 using MenubarApi::menuSection;
 using MenubarApi::menuItem;
+}
+#endif
+
+namespace Engine {
 
 inline int GetWidth() {
     return Window::Get().GetWindowWidth();

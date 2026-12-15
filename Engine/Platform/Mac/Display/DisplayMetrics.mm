@@ -5,7 +5,7 @@
 //  Created by Gulyás Péter István on 2026. 10. 26..
 //
 
-#import "DisplayMetrics.h"
+#import "../../../Core/Display/DisplayMetrics.h"
 #import <Cocoa/Cocoa.h>
 #include <string>
 
