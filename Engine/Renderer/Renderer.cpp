@@ -18,17 +18,17 @@ namespace Engine {
 
 void BeginDraw() {
     if (s_Drawing) {
-        std::cerr << "[Renderer] BeginDraw() kétszer hívva, EndDraw() nélkül!" << std::endl;
+        std::cerr << "[Renderer] BeginDraw() called twice without EndDraw()!" << std::endl;
     }
     s_Drawing = true;
 }
 
 void EndDraw() {
     if (!s_Drawing) {
-        std::cerr << "[Renderer] EndDraw() hívva BeginDraw() nélkül!" << std::endl;
+        std::cerr << "[Renderer] EndDraw() called without BeginDraw()!" << std::endl;
     }
     if (s_CameraActive) {
-        std::cerr << "[Renderer] EndCamera() hiányzik, automatikusan lezárva." << std::endl;
+        std::cerr << "[Renderer] EndCamera() is missing, closed automatically." << std::endl;
         EndCamera();
     }
     s_Drawing = false;
@@ -37,10 +37,10 @@ void EndDraw() {
 
 void BeginCamera(const Camera2D& camera) {
     if (!s_Drawing) {
-        std::cerr << "[Renderer] BeginCamera() a BeginDraw() előtt!" << std::endl;
+        std::cerr << "[Renderer] BeginCamera() called before BeginDraw()!" << std::endl;
     }
     if (s_CameraActive) {
-        std::cerr << "[Renderer] BeginCamera() kétszer, EndCamera() nélkül!" << std::endl;
+        std::cerr << "[Renderer] BeginCamera() called twice without EndCamera()!" << std::endl;
     }
     Internal::Batch_SetCamera(camera);
     s_CameraActive = true;
@@ -48,7 +48,7 @@ void BeginCamera(const Camera2D& camera) {
 
 void EndCamera() {
     if (!s_CameraActive) {
-        std::cerr << "[Renderer] EndCamera() BeginCamera() nélkül!" << std::endl;
+        std::cerr << "[Renderer] EndCamera() called without BeginCamera()!" << std::endl;
     }
     Internal::Batch_ResetCamera();
     s_CameraActive = false;

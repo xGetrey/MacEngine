@@ -20,9 +20,9 @@ file(GLOB_RECURSE MACENGINE_SOURCES CONFIGURE_DEPENDS
 )
 
 if(APPLE)
-    list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/Windows/")
-elseif(WIN32)
-    list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/Mac/")
+    list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Windows|Null)/")
+else()
+    list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Mac|Windows)/")
 endif()
 
 add_library(MacEngine STATIC ${MACENGINE_SOURCES})

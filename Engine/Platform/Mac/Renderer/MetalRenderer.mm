@@ -66,7 +66,7 @@ bool BuildPipeline(NSUInteger sampleCount) {
     NSError* error = nil;
     id<MTLRenderPipelineState> pipeline = [s_Device newRenderPipelineStateWithDescriptor:desc error:&error];
     if (!pipeline) {
-        NSLog(@"Pipeline hiba: %@", error);
+        NSLog(@"Pipeline error: %@", error);
         return false;
     }
 
@@ -118,7 +118,7 @@ bool Renderer_Init(void* nativeWindow) {
     NSError* error = nil;
     s_Library = [s_Device newLibraryWithSource:@(kShaderSource) options:nil error:&error];
     if (!s_Library) {
-        NSLog(@"Shader hiba: %@", error);
+        NSLog(@"Shader error: %@", error);
         return false;
     }
     
@@ -230,7 +230,7 @@ Texture LoadTexture(const char* path) {
     Texture result;
     
     if (!s_Device) {
-        NSLog(@"LoadTexture: előbb hozd létre a Window-t! (%s)", path);
+        NSLog(@"LoadTexture: create the Window first! (%s)", path);
         return result;
     }
     
@@ -238,14 +238,14 @@ Texture LoadTexture(const char* path) {
     CGImageSourceRef source = CGImageSourceCreateWithURL((__bridge CFURLRef)url, nullptr);
     
     if (!source) {
-        NSLog(@"LoadTexture: nem található fájl: %s", path);
+        NSLog(@"LoadTexture: file not found: %s", path);
         return result;
     }
     
     CGImageRef image = CGImageSourceCreateImageAtIndex(source, 0, nullptr);
     CFRelease(source);
     if(!image) {
-        NSLog(@"LoadTexture: nem sikerült a képet beolvasni: %s", path);
+        NSLog(@"LoadTexture: could not read the image: %s", path);
         return result;
     }
     
@@ -261,7 +261,7 @@ Texture LoadTexture(const char* path) {
     
     if(!canvas) {
         CGImageRelease(image);
-        NSLog(@"LoadTexture: nem sikerült átalakítani: %s", path);
+        NSLog(@"LoadTexture: could not convert the image: %s", path);
         return result;
     }
     
@@ -278,7 +278,7 @@ Texture LoadTextureFromPixels(const uint8_t* rgba, int width, int height) {
     Texture result;
 
     if (!s_Device) {
-        NSLog(@"LoadTextureFromPixels: előbb hozd létre a Window-t!");
+        NSLog(@"LoadTextureFromPixels: create the Window first!");
         return result;
     }
     if (!rgba || width <= 0 || height <= 0) return result;

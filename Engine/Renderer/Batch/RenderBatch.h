@@ -21,7 +21,7 @@ struct Vertex {
     Color color;
     Vector2 uv;
 };
-static_assert(sizeof(Vertex) == 32, "...8 float, rés nélkül");
+static_assert(sizeof(Vertex) == 32, "Vertex must be 8 floats with no padding");
 
 struct DrawCommand {
     uint32_t texture;

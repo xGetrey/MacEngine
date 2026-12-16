@@ -264,7 +264,7 @@ bool Window::SetIcon(const std::string filepath) {
     NSImage *icon = [[NSImage alloc] initWithContentsOfFile:nsPath];
     
     if (!icon) {
-        std::cout << "Set icon fail!" << std::endl;
+        std::cout << "Could not set the icon!" << std::endl;
         return false;
     }
     

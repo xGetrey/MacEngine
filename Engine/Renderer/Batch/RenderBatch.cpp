@@ -23,7 +23,7 @@ Vertex* Batch_Allocate(size_t count, uint32_t texture) {
     if (!Renderer_IsDrawing()) {
         static bool warned = false;
         if (!warned) {
-            std::cerr << "[Renderer] Rajzolás a BeginDraw() előtt vagy az EndDraw() után!" << std::endl;
+            std::cerr << "[Renderer] Drawing before BeginDraw() or after EndDraw()!" << std::endl;
             warned = true;
         }
     }

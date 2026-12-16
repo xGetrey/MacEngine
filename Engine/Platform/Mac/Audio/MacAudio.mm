@@ -159,7 +159,7 @@ Sound LoadSound(const char* path) {
     result.length = static_cast<float>(frames / file.processingFormat.sampleRate);
     s_Sounds[result.id] = SoundData{buffer, 1.0f};
     
-    NSLog(@"LoadSound: loaded successfull: %s", path);
+    NSLog(@"LoadSound: loaded successfully: %s", path);
     
     return result;
 }
@@ -200,7 +200,7 @@ void UnloadSound(Sound sound) {
     if (sound.id == 0) return;
     StopSound(sound);
     s_Sounds.erase(sound.id);
-    NSLog(@"UnloadSound: unloaded successfull");
+    NSLog(@"UnloadSound: unloaded successfully");
 }
 
 void StopAllSounds() {
