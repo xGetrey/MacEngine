@@ -21,11 +21,15 @@ file(GLOB_RECURSE MACENGINE_SOURCES CONFIGURE_DEPENDS
 
 if(APPLE)
     list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Windows|Null)/")
+elseif(WIN32)
+    list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Mac/|Null/Window/)")
 else()
     list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Mac|Windows)/")
 endif()
 
 add_library(MacEngine STATIC ${MACENGINE_SOURCES})
+
+set_target_properties(MacEngine PROPERTIES DEBUG_POSTFIX "d")
 
 target_include_directories(MacEngine PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/Engine>
@@ -81,6 +85,8 @@ install(EXPORT MacEngineTargets
 )
 file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/MacEngineConfig.cmake
     "include(\"\${CMAKE_CURRENT_LIST_DIR}/MacEngineTargets.cmake\")\n"
+    "set_property(TARGET MacEngine::MacEngine PROPERTY MAP_IMPORTED_CONFIG_RELWITHDEBINFO Release)\n"
+    "set_property(TARGET MacEngine::MacEngine PROPERTY MAP_IMPORTED_CONFIG_MINSIZEREL Release)\n"
 )
 write_basic_package_version_file(
     ${CMAKE_CURRENT_BINARY_DIR}/MacEngineConfigVersion.cmake
