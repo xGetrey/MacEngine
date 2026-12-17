@@ -22,7 +22,7 @@ file(GLOB_RECURSE MACENGINE_SOURCES CONFIGURE_DEPENDS
 if(APPLE)
     list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Windows|Null)/")
 elseif(WIN32)
-    list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Mac/|Null/Window/)")
+    list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Mac/|Null/Window/|Null/Renderer/)")
 else()
     list(FILTER MACENGINE_SOURCES EXCLUDE REGEX "/Engine/Platform/(Mac|Windows)/")
 endif()
@@ -60,7 +60,14 @@ elseif(WIN32)
     target_link_libraries(MacEngine PUBLIC
         user32
         gdi32
+        opengl32
     )
+endif()
+
+if(PROJECT_IS_TOP_LEVEL AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/main.cpp")
+    add_executable(MacEngineSandbox main.cpp)
+    target_link_libraries(MacEngineSandbox PRIVATE MacEngine)
+    target_compile_options(MacEngineSandbox PRIVATE $<$<CXX_COMPILER_ID:MSVC>:/utf-8>)
 endif()
 
 include(GNUInstallDirs)

@@ -12,7 +12,7 @@ using namespace Engine;
 
 int main() {
     Window window = Window(800, 300, "Text input test");
-    window.SetBackgroundColor({30, 30, 40, 255});
+    window.SetBackgroundColor({30, 100, 40, 150});
 
     std::string text;
     
