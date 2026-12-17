@@ -53,6 +53,17 @@ static void RegisterWindowClass() {
 	registered = true;
 }
 
+static bool HasStyle(HWND hwnd, LONG_PTR bits) {
+	return (GetWindowLongPtrW(hwnd, GWL_STYLE) & bits) != 0;
+}
+
+static void SetStyle(HWND hwnd, LONG_PTR bits, bool enable) {
+	LONG_PTR style = GetWindowLongPtrW(hwnd, GWL_STYLE);
+	style = enable ? (style | bits) : (style & ~bits);
+	SetWindowLongPtrW(hwnd, GWL_STYLE, style);
+	SetWindowPos(hwnd, nullptr, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
 namespace Engine {
 	struct Window::Impl {
 		HWND hwnd = nullptr;
@@ -123,7 +134,8 @@ namespace Engine {
 	}
 
 	void Window::SetResizable(bool resizable) {
-		(void)resizable;
+		if (!m_Impl || !m_Impl->hwnd) return;
+		SetStyle(m_Impl->hwnd, WS_THICKFRAME | WS_MAXIMIZEBOX, resizable);
 	}
 
 	void Window::SetClosable(bool closable) {
@@ -135,7 +147,8 @@ namespace Engine {
 	}
 
 	bool Window::IsResizable() const {
-		return false;
+		if (!m_Impl || !m_Impl->hwnd) return false;
+		return HasStyle(m_Impl->hwnd, WS_THICKFRAME);
 	}
 
 	bool Window::IsClosable() const {
