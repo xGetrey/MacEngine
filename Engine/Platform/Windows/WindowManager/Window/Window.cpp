@@ -13,6 +13,7 @@
 #include "../../../../Core/Window/DefaultIconData.h"
 #include "../../../../Core/Image/Image.h"
 #include <windows.h>
+#include <algorithm>
 #include <iostream>
 #include <string>
 
@@ -136,6 +137,21 @@ static bool ApplyIcon(HWND hwnd, const Engine::Internal::Image& image, HICON& bi
 	return true;
 }
 
+static POINT CenteredPosition(int windowWidth, int windowHeight) {
+	MONITORINFO monitor = {};
+	monitor.cbSize = sizeof(monitor);
+	GetMonitorInfoW(MonitorFromPoint(POINT{ 0, 0 }, MONITOR_DEFAULTTOPRIMARY), &monitor);
+
+	RECT work = monitor.rcWork;
+	int workWidth = work.right - work.left;
+	int workHeight = work.bottom - work.top;
+
+	POINT position;
+	position.x = work.left + (std::max)(0, (workWidth - windowWidth) / 2);
+	position.y = work.top + (std::max)(0, (workHeight - windowHeight) / 2);
+	return position;
+}
+
 namespace Engine {
 	struct Window::Impl {
 		HWND hwnd = nullptr;
@@ -152,10 +168,14 @@ namespace Engine {
 		RECT rect = { 0, 0, width, height };
 		AdjustWindowRect(&rect, style, FALSE);
 
+		int windowWidth = rect.right - rect.left;
+		int windowHeight = rect.bottom - rect.top;
+		POINT position = CenteredPosition(windowWidth, windowHeight);
+
 		std::wstring wideTitle = ToWide(title);
 		m_Impl->hwnd = CreateWindowExW(0, kClassName, wideTitle.c_str(), style,
-			CW_USEDEFAULT, CW_USEDEFAULT,
-			rect.right - rect.left, rect.bottom - rect.top,
+			position.x, position.y,
+			windowWidth, windowHeight,
 			nullptr, nullptr, GetModuleHandleW(nullptr),
 			&m_Impl->shouldClose);
 
