@@ -83,6 +83,7 @@ install(DIRECTORY Engine/
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/MacEngine
     COMPONENT MacEngine
     FILES_MATCHING PATTERN "*.h"
+    PATTERN "ThirdParty" EXCLUDE
 )
 
 install(EXPORT MacEngineTargets

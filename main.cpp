@@ -14,6 +14,9 @@ int main() {
     Window window = Window(800, 300, "Text input test");
     window.SetBackgroundColor({30, 100, 40, 150});
     window.SetResizable(true);
+    window.SetMiniaturizable(true);
+    window.SetMiniaturizable(false);
+    //window.SetClosable(false);
 
     std::string text;
     

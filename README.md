@@ -242,6 +242,7 @@ Found a bug or have an idea? Please open an [issue](https://github.com/xGetrey/M
 ## Credits
 
 - Built-in font: [font8x8](https://github.com/dhepper/font8x8) by Daniel Hepper (public domain)
+- Image loading: [stb_image](https://github.com/nothings/stb) by Sean Barrett (public domain / MIT)
 
 ## License
 

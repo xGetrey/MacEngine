@@ -10,7 +10,10 @@
 #include "../../../../Core/Input/Input.h"
 #include "../../../../Core/Display/DisplayMetrics.h"
 #include "../../../../Renderer/Renderer.h"
+#include "../../../../Core/Window/DefaultIconData.h"
+#include "../../../../Core/Image/Image.h"
 #include <windows.h>
+#include <iostream>
 #include <string>
 
 static const wchar_t* kClassName = L"MacEngineWindow";
@@ -64,9 +67,80 @@ static void SetStyle(HWND hwnd, LONG_PTR bits, bool enable) {
 	SetWindowPos(hwnd, nullptr, 0, 0, 0, 0, SWP_FRAMECHANGED | SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
+static HICON CreateIconFromImage(const Engine::Internal::Image& image) {
+	BITMAPV5HEADER header = {};
+	header.bV5Size = sizeof(header);
+	header.bV5Width = image.width;
+	header.bV5Height = -image.height;
+	header.bV5Planes = 1;
+	header.bV5BitCount = 32;
+	header.bV5Compression = BI_BITFIELDS;
+	header.bV5RedMask = 0x00FF0000;
+	header.bV5GreenMask = 0x0000FF00;
+	header.bV5BlueMask = 0x000000FF;
+	header.bV5AlphaMask = 0xFF000000;
+
+	void* bits = nullptr;
+	HDC screen = GetDC(nullptr);
+	HBITMAP color = CreateDIBSection(screen, reinterpret_cast<BITMAPINFO*>(&header), DIB_RGB_COLORS, &bits, nullptr, 0);
+	ReleaseDC(nullptr, screen);
+	if (!color) return nullptr;
+
+	auto* destination = static_cast<uint8_t*>(bits);
+	for (size_t i = 0; i < image.rgba.size(); i += 4) {
+		destination[i + 0] = image.rgba[i + 2];
+		destination[i + 1] = image.rgba[i + 1];
+		destination[i + 2] = image.rgba[i + 0];
+		destination[i + 3] = image.rgba[i + 3];
+	}
+
+	HBITMAP mask = CreateBitmap(image.width, image.height, 1, 1, nullptr);
+	if (!mask) {
+		DeleteObject(color);
+		return nullptr;
+	}
+
+	ICONINFO info = {};
+	info.fIcon = TRUE;
+	info.hbmMask = mask;
+	info.hbmColor = color;
+	HICON icon = CreateIconIndirect(&info);
+
+	DeleteObject(color);
+	DeleteObject(mask);
+	return icon;
+}
+
+static HICON CreateSizedIcon(const Engine::Internal::Image& image, int width, int height) {
+	Engine::Internal::Image sized;
+	if (!Engine::Internal::Image_Resize(image, width, height, sized)) return nullptr;
+	return CreateIconFromImage(sized);
+}
+
+static bool ApplyIcon(HWND hwnd, const Engine::Internal::Image& image, HICON& bigIcon, HICON& smallIcon) {
+	HICON newBig = CreateSizedIcon(image, GetSystemMetrics(SM_CXICON), GetSystemMetrics(SM_CYICON));
+	HICON newSmall = CreateSizedIcon(image, GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON));
+	if (!newBig || !newSmall) {
+		if (newBig) DestroyIcon(newBig);
+		if (newSmall) DestroyIcon(newSmall);
+		return false;
+	}
+
+	SendMessageW(hwnd, WM_SETICON, ICON_BIG, reinterpret_cast<LPARAM>(newBig));
+	SendMessageW(hwnd, WM_SETICON, ICON_SMALL, reinterpret_cast<LPARAM>(newSmall));
+
+	if (bigIcon) DestroyIcon(bigIcon);
+	if (smallIcon) DestroyIcon(smallIcon);
+	bigIcon = newBig;
+	smallIcon = newSmall;
+	return true;
+}
+
 namespace Engine {
 	struct Window::Impl {
 		HWND hwnd = nullptr;
+		HICON bigIcon = nullptr;
+		HICON smallIcon = nullptr;
 		bool shouldClose = false;
 	};
 
@@ -85,6 +159,11 @@ namespace Engine {
 			nullptr, nullptr, GetModuleHandleW(nullptr),
 			&m_Impl->shouldClose);
 
+		Internal::Image defaultIcon;
+		if (Internal::Image_LoadFromMemory(Internal::kDefaultIcon, sizeof(Internal::kDefaultIcon), defaultIcon)) {
+			ApplyIcon(m_Impl->hwnd, defaultIcon, m_Impl->bigIcon, m_Impl->smallIcon);
+		}
+
 		ShowWindow(m_Impl->hwnd, SW_SHOW);
 
 		Internal::Renderer_Init(m_Impl->hwnd);
@@ -94,9 +173,19 @@ namespace Engine {
 
 	Window::~Window() {
 		s_Instance = nullptr;
-		if (m_Impl && m_Impl->hwnd) {
+		if (!m_Impl) return;
+
+		if (m_Impl->hwnd) {
 			DestroyWindow(m_Impl->hwnd);
 			m_Impl->hwnd = nullptr;
+		}
+		if (m_Impl->bigIcon) {
+			DestroyIcon(m_Impl->bigIcon);
+			m_Impl->bigIcon = nullptr;
+		}
+		if (m_Impl->smallIcon) {
+			DestroyIcon(m_Impl->smallIcon);
+			m_Impl->smallIcon = nullptr;
 		}
 	}
 
@@ -139,11 +228,14 @@ namespace Engine {
 	}
 
 	void Window::SetClosable(bool closable) {
-		(void)closable;
+		if (!m_Impl || !m_Impl->hwnd) return;
+		HMENU menu = GetSystemMenu(m_Impl->hwnd, FALSE);
+		EnableMenuItem(menu, SC_CLOSE, MF_BYCOMMAND | (closable ? MF_ENABLED : MF_GRAYED));
 	}
 
 	void Window::SetMiniaturizable(bool miniaturizable) {
-		(void)miniaturizable;
+		if (!m_Impl || !m_Impl->hwnd) return;
+		SetStyle(m_Impl->hwnd, WS_MINIMIZEBOX, miniaturizable);
 	}
 
 	bool Window::IsResizable() const {
@@ -152,16 +244,27 @@ namespace Engine {
 	}
 
 	bool Window::IsClosable() const {
-		return false;
+		if (!m_Impl || !m_Impl->hwnd) return false;
+		HMENU menu = GetSystemMenu(m_Impl->hwnd, FALSE);
+		UINT state = GetMenuState(menu, SC_CLOSE, MF_BYCOMMAND);
+		return (state & MF_GRAYED) == 0;
 	}
 
 	bool Window::IsMiniaturizable() const {
-		return false;
+		if (!m_Impl || !m_Impl->hwnd) return false;
+		return HasStyle(m_Impl->hwnd, WS_MINIMIZEBOX);
 	}
 
 	bool Window::SetIcon(const std::string filepath) {
-		(void)filepath;
-		return false;
+		if (!m_Impl || !m_Impl->hwnd) return false;
+
+		Internal::Image image;
+		if (!Internal::Image_LoadFromFile(filepath, image) ||
+			!ApplyIcon(m_Impl->hwnd, image, m_Impl->bigIcon, m_Impl->smallIcon)) {
+			std::cout << "Could not set the icon!" << std::endl;
+			return false;
+		}
+		return true;
 	}
 
 	Window::Window(Window&&) noexcept = default;

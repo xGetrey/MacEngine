@@ -15,7 +15,7 @@
 #include "../../../../Core/Time/Time.h"
 #include "../../../../Core/Display/DisplayMetrics.h"
 #include "../../../../Renderer/Renderer.h"
-#include "DefaultIconData.h"
+#include "../../../../Core/Window/DefaultIconData.h"
 
 @interface EngineWindowDelegate : NSObject <NSWindowDelegate>
 @property (nonatomic, assign) bool* shouldClosePtr;
