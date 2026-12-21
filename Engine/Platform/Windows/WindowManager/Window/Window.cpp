@@ -12,6 +12,7 @@
 #include "../../../../Renderer/Renderer.h"
 #include "../../../../Core/Window/DefaultIconData.h"
 #include "../../../../Core/Image/Image.h"
+#include "../../Input/WinKeyMap.h"
 #include <windows.h>
 #include <algorithm>
 #include <iostream>
@@ -36,6 +37,18 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 		auto* shouldClose = reinterpret_cast<bool*>(GetWindowLongPtrW(hwnd, GWLP_USERDATA));
 		if (shouldClose) *shouldClose = true;
 		return 0;
+	}
+	if (msg == WM_KEYDOWN || msg == WM_KEYUP || msg == WM_SYSKEYDOWN || msg == WM_SYSKEYUP) {
+		bool down = (msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN);
+		unsigned int virtualKey = static_cast<unsigned int>(wParam);
+		unsigned int code = (lParam >> 16) & 0xFF;
+		if (lParam & (1 << 24)) code |= 0x100;
+
+		//std::cout << std::hex << code << " " << virtualKey << " " << down << std::endl;
+		Engine::Key key = down ? Engine::LogicalKeyDown(virtualKey, code) : Engine::LogicalKeyUp(virtualKey, code);
+		Engine::Internal::Input_SetKey(key, down);
+		Engine::Internal::Input_SetPhysicalKey(Engine::TranslateKey(code), down);
+		if (down) Engine::Internal::Input_SetKeyRepeated(key);
 	}
 	return DefWindowProcW(hwnd, msg, wParam, lParam);
 }
