@@ -44,11 +44,19 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lPara
 		unsigned int code = (lParam >> 16) & 0xFF;
 		if (lParam & (1 << 24)) code |= 0x100;
 
-		//std::cout << std::hex << code << " " << virtualKey << " " << down << std::endl;
 		Engine::Key key = down ? Engine::LogicalKeyDown(virtualKey, code) : Engine::LogicalKeyUp(virtualKey, code);
 		Engine::Internal::Input_SetKey(key, down);
 		Engine::Internal::Input_SetPhysicalKey(Engine::TranslateKey(code), down);
 		if (down) Engine::Internal::Input_SetKeyRepeated(key);
+
+		if (key == Engine::Key::LeftControl) {
+			Engine::Internal::Input_SetKey(Engine::Key::LeftCommand, down);
+			Engine::Internal::Input_SetPhysicalKey(Engine::Key::LeftCommand, down);
+		}
+		if (key == Engine::Key::RightControl) {
+			Engine::Internal::Input_SetKey(Engine::Key::RightCommand, down);
+			Engine::Internal::Input_SetPhysicalKey(Engine::Key::RightCommand, down);
+		}
 	}
 	return DefWindowProcW(hwnd, msg, wParam, lParam);
 }

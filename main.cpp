@@ -89,6 +89,10 @@ int main() {
         if (IsKeyPressed(Key::Num1)) SetSoundVolume(sub, 0.2f);
         if (IsKeyPressed(Key::Num2)) SetSoundVolume(sub, 1.0f);
 
+        if (IsKeyDown(Key::LeftCommand) && IsKeyPressed(Key::S)) {
+            std::cout << "Save" << std::endl;
+        }
+
         BeginDraw();
         DrawText("Type something:", {20.0f, 40.0f}, 24.0f, Color(180, 180, 180, 255));
         DrawText(text + "_", {20.0f, 100.0f}, 32.0f, Color(255, 255, 255, 255));
