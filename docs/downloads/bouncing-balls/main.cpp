@@ -1,5 +1,6 @@
 #include <MacEngine/MacEngine.h>
 #include <cstdlib>
+#include <ctime>
 #include <string>
 #include <vector>
 
@@ -19,6 +20,9 @@ float RandomRange(float min, float max) {
 }
 
 int main() {
+    // Seed the random numbers with the current time, so every run is different.
+    std::srand(static_cast<unsigned>(std::time(nullptr)));
+
     Window window = Window(900, 600, "Bouncing balls");
     window.SetBackgroundColor(Color(20, 24, 40));
 

@@ -10,6 +10,11 @@ W, H = 1200, 630
 TEXT = {
     "en": ("2D games on macOS, in C++.", "A small game framework rendered with Metal.", "macOS 13+  ·  C++20  ·  zlib license"),
     "hu": ("2D játékok macOS-re, C++-ban.", "Egy kis játékkeretrendszer Metal rendereléssel.", "macOS 13+  ·  C++20  ·  zlib licenc"),
+    "de": ("2D-Spiele für macOS, in C++.", "Ein kleines Spiele-Framework mit Metal-Rendering.", "macOS 13+  ·  C++20  ·  zlib-Lizenz"),
+    "fr": ("Des jeux 2D sur macOS, en C++.", "Un petit framework de jeu, rendu avec Metal.", "macOS 13+  ·  C++20  ·  licence zlib"),
+    "it": ("Giochi 2D su macOS, in C++.", "Un piccolo framework per giochi, con rendering Metal.", "macOS 13+  ·  C++20  ·  licenza zlib"),
+    "pl": ("Gry 2D na macOS, w C++.", "Mały framework do gier z renderowaniem Metal.", "macOS 13+  ·  C++20  ·  licencja zlib"),
+    "es": ("Juegos 2D en macOS, en C++.", "Un pequeño framework de juegos con renderizado Metal.", "macOS 13+  ·  C++20  ·  licencia zlib"),
 }
 
 

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl" data-root="../../" data-lang-root="../../pl/" data-search-index="../../assets/js/search-pl.js?v=d6ddfa96a2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Odtwarzanie efektów dźwiękowych w C++ – dokumentacja MacEngine</title>
+<meta name="description" content="Wczytuj i odtwarzaj efekty dźwiękowe WAV, MP3, AIFF i M4A, wstrzymuj je, zatrzymuj i zmieniaj głośność w swojej grze MacEngine.">
+<meta name="author" content="xGetrey">
+<meta name="theme-color" content="#0a0d1b">
+<meta name="color-scheme" content="dark light">
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.querySelector('meta[name="theme-color"]').content="#f6f7fb"}}catch(e){}</script>
+<meta property="og:site_name" content="MacEngine">
+<meta property="og:title" content="Odtwarzanie efektów dźwiękowych w C++ – dokumentacja MacEngine">
+<meta property="og:description" content="Wczytuj i odtwarzaj efekty dźwiękowe WAV, MP3, AIFF i M4A, wstrzymuj je, zatrzymuj i zmieniaj głośność w swojej grze MacEngine.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="hu_HU"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://macengine.dev/assets/img/og-pl.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MacEngine – gry 2D na macOS, w C++">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Odtwarzanie efektów dźwiękowych w C++ – dokumentacja MacEngine">
+<meta name="twitter:description" content="Wczytuj i odtwarzaj efekty dźwiękowe WAV, MP3, AIFF i M4A, wstrzymuj je, zatrzymuj i zmieniaj głośność w swojej grze MacEngine.">
+<meta name="twitter:image" content="https://macengine.dev/assets/img/og-pl.png">
+<link rel="canonical" href="https://macengine.dev/pl/docs/sound">
+<link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound">
+<link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound">
+<link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound">
+<link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound">
+<link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound">
+<link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound">
+<link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound">
+<link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound">
+<meta property="og:url" content="https://macengine.dev/pl/docs/sound">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://macengine.dev/#website", "name": "MacEngine", "url": "https://macengine.dev/", "inLanguage": ["en", "hu", "de", "fr", "it", "pl", "es"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://macengine.dev/pl/docs/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "TechArticle", "@id": "https://macengine.dev/pl/docs/sound#page", "url": "https://macengine.dev/pl/docs/sound", "name": "Odtwarzanie efektów dźwiękowych w C++ – dokumentacja MacEngine", "headline": "Odtwarzanie efektów dźwiękowych w C++ – dokumentacja MacEngine", "description": "Wczytuj i odtwarzaj efekty dźwiękowe WAV, MP3, AIFF i M4A, wstrzymuj je, zatrzymuj i zmieniaj głośność w swojej grze MacEngine.", "inLanguage": "pl", "isPartOf": {"@id": "https://macengine.dev/#website"}, "about": {"@id": "https://macengine.dev/#software"}, "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "xGetrey"}, "image": "https://macengine.dev/assets/img/og-pl.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MacEngine", "item": "https://macengine.dev/pl/"}, {"@type": "ListItem", "position": 2, "name": "Dokumentacja", "item": "https://macengine.dev/pl/docs/"}, {"@type": "ListItem", "position": 3, "name": "Dźwięk", "item": "https://macengine.dev/pl/docs/sound"}]}]}</script>
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/style.css?v=dc489862f3">
+<link rel="stylesheet" href="../../assets/css/mobile.css?v=6e33b9a05f" media="(max-width: 1100px), (hover: none)">
+</head>
+<body>
+<a class="skip-link" href="#main" title="Przejdź do głównej treści">Przejdź do treści</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../pl/" title="Strona główna MacEngine"><img src="../../assets/img/logo-56.webp" width="28" height="28" alt="Logo MacEngine">MacEngine <span class="version">v0.3.0</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Główne">
+      <a href="../../pl/docs/" aria-current="page" title="Dokumentacja MacEngine – framework do gier 2D w C++ na macOS">Dokumentacja</a>
+      <a href="../../pl/examples" title="Przykłady MacEngine: Pong, sprite’y i kamera w C++">Przykłady</a>
+      <a href="../../pl/changelog" title="Historia zmian i informacje o wydaniach MacEngine">Co nowego</a>
+      <a href="https://github.com/xGetrey/MacEngine/releases/latest" target="_blank" rel="noopener" title="Pobierz MacEngine 0.3.0 z GitHuba (otwiera się w nowej karcie)">Pobierz</a>
+      <a href="https://github.com/xGetrey/MacEngine" target="_blank" rel="noopener" title="Kod źródłowy MacEngine na GitHubie (otwiera się w nowej karcie)">GitHub</a>
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="Szukaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Szukaj</span><kbd>⌘K</kbd></button>
+      <div class="header-tools">
+        <button class="theme-btn" type="button" aria-label="Przełącz na tryb jasny" title="Przełącz na tryb jasny"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+        <details class="lang-menu"><summary aria-label="Język: Polski" title="Język"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span>PL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="../../docs/sound" hreflang="en" lang="en" title="English"><span class="lang-code">EN</span>English</a></li><li><a href="../../hu/docs/sound" hreflang="hu" lang="hu" title="Magyar"><span class="lang-code">HU</span>Magyar</a></li><li><a href="../../de/docs/sound" hreflang="de" lang="de" title="Deutsch"><span class="lang-code">DE</span>Deutsch</a></li><li><a href="../../fr/docs/sound" hreflang="fr" lang="fr" title="Français"><span class="lang-code">FR</span>Français</a></li><li><a href="../../it/docs/sound" hreflang="it" lang="it" title="Italiano"><span class="lang-code">IT</span>Italiano</a></li><li><a href="../../pl/docs/sound" hreflang="pl" lang="pl" title="Polski" aria-current="true"><span class="lang-code">PL</span>Polski</a></li><li><a href="../../es/docs/sound" hreflang="es" lang="es" title="Español"><span class="lang-code">ES</span>Español</a></li></ul></details>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="docs-layout">
+<aside class="docs-sidebar"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-panel"><span>Dokumentacja:</span><strong>Dźwięk</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="docs-nav-panel" id="docs-nav-panel"><label class="version-select"><span>Wersja</span><select aria-label="Wersja dokumentacji"><option value="" selected>0.3 (najnowsza)</option></select></label><nav aria-label="Dokumentacja"><p class="nav-title">Dokumentacja</p><ul><li><a href="../../pl/docs/getting-started" title="Pierwsze kroki z MacEngine: instalacja i pierwsza gra">Pierwsze kroki</a></li><li><a href="../../pl/docs/window" title="Okno, główna pętla, pasek menu i FPS – dokumentacja MacEngine">Okno i aplikacja</a></li><li><a href="../../pl/docs/drawing" title="Rysowanie kształtów, tekstur i tekstu w C++ – dokumentacja MacEngine">Rysowanie</a></li><li><a href="../../pl/docs/sprites" title="Sprite’y, sprite sheety i animacja w C++ – dokumentacja MacEngine">Sprite’y<span class="badge-new">Nowość</span></a></li><li><a href="../../pl/docs/input" title="Klawiatura, mysz i wpisywanie tekstu w C++ – dokumentacja MacEngine">Wejście</a></li><li><a href="../../pl/docs/sound" aria-current="page" title="Odtwarzanie efektów dźwiękowych w C++ – dokumentacja MacEngine">Dźwięk</a></li><li><a href="../../pl/docs/camera" title="Kamera 2D: podążanie, przybliżanie i obrót – dokumentacja MacEngine">Kamera</a></li><li><a href="../../pl/docs/math" title="Vector2 i Rect: wektory i kolizje – dokumentacja MacEngine">Vector2 i Rect</a></li><li><a href="../../pl/docs/api" title="Dokumentacja API MacEngine: wszystkie funkcje i typy">Lista API</a></li><li><a href="../../pl/docs/faq" title="FAQ MacEngine: instalacja, CMake i częste problemy">FAQ</a></li></ul></nav></div></aside>
+<main class="docs-content" id="main">
+<div class="breadcrumb"><a href="../../pl/docs/" title="Dokumentacja MacEngine – framework do gier 2D w C++ na macOS">Dokumentacja</a> / Dźwięk</div>
+<h1>Dźwięk</h1>
+<p class="intro">Wczytywanie i odtwarzanie efektów dźwiękowych.</p>
+<h2 id="basics">Odtwarzanie dźwięków<a class="heading-anchor" href="#basics" aria-hidden="true" title="Link do tej sekcji: Odtwarzanie dźwięków">#</a></h2><p>MacEngine potrafi wczytywać pliki WAV, MP3, AIFF i M4A. Dźwięk jest wczytywany w całości do pamięci, więc od razu jest gotowy do odtworzenia.</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Sound</span> jump = <span class="tok-fn">LoadSound</span>(<span class="tok-str">"jump.wav"</span>);</span><span class="ln" style="--i:0"><span class="tok-fn">SetSoundVolume</span>(jump, <span class="tok-num">0.5f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">while</span> (!window.<span class="tok-fn">ShouldClose</span>()) {</span><span class="ln" style="--i:4">    window.<span class="tok-fn">PollEvents</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-kw">if</span> (<span class="tok-fn">IsKeyPressed</span>(<span class="tok-ty">Key</span>::Space)) <span class="tok-fn">PlaySound</span>(jump);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-fn">BeginDraw</span>();</span><span class="ln" style="--i:4">    <span class="tok-fn">EndDraw</span>();</span><span class="ln" style="--i:0">}</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-fn">UnloadSound</span>(jump);</span></code></pre></div><p>Każde wywołanie <code>PlaySound</code> rozpoczyna nowe odtwarzanie, więc ten sam dźwięk może nakładać się sam na siebie, na przykład przy szybkim strzelaniu. Jednocześnie może grać do 64 dźwięków. Gdy wszystkie 64 są zajęte, kolejne <code>PlaySound</code> zatrzymuje odtwarzanie, które skończyłoby się najwcześniej, i zajmuje jego miejsce. Wstrzymane dźwięki zachowują swoje miejsce.</p><h2 id="functions">Funkcje<a class="heading-anchor" href="#functions" aria-hidden="true" title="Link do tej sekcji: Funkcje">#</a></h2><div class="table-wrap"><table><thead><tr><th>Funkcja</th><th>Co robi</th></tr></thead><tbody><tr><td><code>LoadSound(path)</code></td><td>Wczytuje plik dźwiękowy. Jeśli się nie uda, <code>sound.id</code> wynosi <code>0</code>.</td></tr><tr><td><code>UnloadSound(sound)</code></td><td>Zwalnia dźwięk</td></tr><tr><td><code>PlaySound(sound)</code></td><td>Odtwarza dźwięk</td></tr><tr><td><code>StopSound(sound)</code></td><td>Zatrzymuje każde odtwarzanie tego dźwięku</td></tr><tr><td><code>PauseSound(sound)</code>, <code>ResumeSound(sound)</code></td><td>Wstrzymuje każde odtwarzanie tego dźwięku i je wznawia</td></tr><tr><td><code>IsSoundPlaying(sound)</code></td><td>Czy dźwięk jest teraz słyszalny. <code>false</code> podczas wstrzymania.</td></tr><tr><td><code>SetSoundVolume(sound, volume)</code></td><td>Głośność od <code>0.0</code> do <code>1.0</code>. Inne wartości są przycinane do tego zakresu. Zmienia też już trwające odtwarzania.</td></tr><tr><td><code>StopAllSounds()</code></td><td>Zatrzymuje wszystko</td></tr></tbody></table></div><p><code>sound.length</code> to długość dźwięku w sekundach.</p><h2 id="music">Muzyka w tle<a class="heading-anchor" href="#music" aria-hidden="true" title="Link do tej sekcji: Muzyka w tle">#</a></h2><p>Nie ma jeszcze zapętlania ani strumieniowania. Krótką muzykę możesz uruchomić ponownie, gdy się skończy:</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Sound</span> music = <span class="tok-fn">LoadSound</span>(<span class="tok-str">"music.mp3"</span>);</span><span class="ln" style="--i:0"><span class="tok-fn">SetSoundVolume</span>(music, <span class="tok-num">0.3f</span>);</span><span class="ln" style="--i:0"><span class="tok-kw">bool</span> musicPaused = <span class="tok-kw">false</span>;</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">while</span> (!window.<span class="tok-fn">ShouldClose</span>()) {</span><span class="ln" style="--i:4">    window.<span class="tok-fn">PollEvents</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-kw">if</span> (<span class="tok-fn">IsKeyPressed</span>(<span class="tok-ty">Key</span>::M)) {</span><span class="ln" style="--i:8">        musicPaused = !musicPaused;</span><span class="ln" style="--i:8">        <span class="tok-kw">if</span> (musicPaused) <span class="tok-fn">PauseSound</span>(music);</span><span class="ln" style="--i:8">        <span class="tok-kw">else</span> <span class="tok-fn">ResumeSound</span>(music);</span><span class="ln" style="--i:4">    }</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-kw">if</span> (!musicPaused &amp;&amp; !<span class="tok-fn">IsSoundPlaying</span>(music)) <span class="tok-fn">PlaySound</span>(music);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-fn">BeginDraw</span>();</span><span class="ln" style="--i:4">    <span class="tok-fn">EndDraw</span>();</span><span class="ln" style="--i:0">}</span></code></pre></div><p><code>IsSoundPlaying</code> zwraca <code>false</code> również wtedy, gdy muzyka jest wstrzymana. Dlatego przykład zapamiętuje <code>musicPaused</code>: bez tego muzyka uruchomiłaby się drugi raz w trakcie pauzy.</p><div class="note "><strong>Uwaga</strong><p>Długie pliki muzyczne zajmują dużo pamięci, bo są wczytywane w całości. Strumieniowanie dźwięku jest w planach.</p></div>
+<nav class="pager" aria-label="Strony"><a class="prev" href="../../pl/docs/input" title="Klawiatura, mysz i wpisywanie tekstu w C++ – dokumentacja MacEngine"><span>← Wstecz</span>Wejście</a><a class="next" href="../../pl/docs/camera" title="Kamera 2D: podążanie, przybliżanie i obrót – dokumentacja MacEngine"><span>Dalej →</span>Kamera</a></nav>
+</main>
+<aside class="docs-toc"><nav aria-label="Na tej stronie"><p class="nav-title">Na tej stronie</p><ul><li class=""><a href="#basics" title="Przejdź do: Odtwarzanie dźwięków">Odtwarzanie dźwięków</a></li><li class=""><a href="#functions" title="Przejdź do: Funkcje">Funkcje</a></li><li class=""><a href="#music" title="Przejdź do: Muzyka w tle">Muzyka w tle</a></li></ul></nav></aside>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <p>MacEngine · licencja zlib</p>
+      <p>Wbudowana czcionka: <a href="https://github.com/dhepper/font8x8" target="_blank" rel="noopener" title="font8x8, czcionka z domeny publicznej, na której opiera się tekst MacEngine (otwiera się w nowej karcie)">font8x8</a> autorstwa Daniela Heppera (domena publiczna)</p>
+    </div>
+    <nav aria-label="Stopka">
+      <a href="../../pl/docs/" title="Dokumentacja MacEngine – framework do gier 2D w C++ na macOS">Dokumentacja</a>
+      <a href="../../pl/examples" title="Przykłady MacEngine: Pong, sprite’y i kamera w C++">Przykłady</a>
+      <a href="../../pl/changelog" title="Historia zmian i informacje o wydaniach MacEngine">Co nowego</a>
+      <a href="../../pl/docs/faq" title="FAQ MacEngine: instalacja, CMake i częste problemy">FAQ</a>
+      <a href="https://github.com/xGetrey/MacEngine/issues" target="_blank" rel="noopener" title="Zgłoś błąd lub zaproponuj funkcję na GitHubie (otwiera się w nowej karcie)">Zgłoś błąd</a>
+      <a href="https://github.com/xGetrey/MacEngine" target="_blank" rel="noopener" title="Kod źródłowy MacEngine na GitHubie (otwiera się w nowej karcie)">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<div class="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Szukaj">
+    <div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="search-input" placeholder="Szukaj w dokumentacji…" aria-label="Szukaj" autocomplete="off" spellcheck="false"><kbd>Esc</kbd><button class="search-close" type="button">Zamknij</button></div>
+    <ul class="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Brak wyników.</p>
+    <p class="search-hint">Wpisz nazwę funkcji lub temat, np. <code>DrawText</code> albo „dźwięk”.</p>
+  </div>
+</div>
+<script type="application/json" id="ui-strings">{"copy": "Kopiuj", "copied": "Skopiowano", "types": {"page": "Strona", "section": "Temat", "api": "API", "example": "Przykład", "faq": "FAQ", "release": "Wydanie"}, "groups": ["Dokładne dopasowanie", "Tematy", "Więcej wyników"], "try": "Spróbuj: ", "suggestions": ["pozycja", "kolizja", "animacja", "wczytanie obrazu", "dźwięk", "tekst", "mysz", "klawiatura", "kamera", "Vector2", "DrawText", "instalacja"], "themeDark": "Przełącz na tryb ciemny", "themeLight": "Przełącz na tryb jasny"}</script>
+<script src="../../assets/js/main.js?v=df26e122e7" defer></script>
+</body>
+</html>

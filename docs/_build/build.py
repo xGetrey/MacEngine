@@ -13,6 +13,11 @@ DOMAIN = "macengine.dev"
 SITE_URL = f"https://{DOMAIN}/"
 VERSIONS = [("0.3", "")]
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import i18n
+from i18n import LANGS, LANG_NAMES, LOCALES, make_T, tr
+i18n.VERSION = VERSION
+
 # ---------------------------------------------------------------- highlighting
 
 CPP_KW = set("""
@@ -140,6 +145,10 @@ ICONS = {
     "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
     "code": '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
     "book": '<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/>',
+    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',
+    "chevron": '<path d="M6 9l6 6 6-6"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "moon": '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
     "github": None,
 }
 
@@ -161,12 +170,12 @@ MAC_ONLY_API = {"menuSection", "menuItem", "BuildMenubar", "Window::SetIcon"}
 
 
 def platform_badge(lang):
-    title = "Only on macOS for now" if lang == "en" else "Egyelőre csak macOS-en"
+    title = tr(lang, "Only on macOS for now", "Egyelőre csak macOS-en")
     return f'<span class="badge-platform" title="{title}">macOS</span>'
 
 
 def new_badge(lang):
-    return f'<span class="badge-new">{"New" if lang == "en" else "Új"}</span>'
+    return f'<span class="badge-new">{tr(lang, "New", "Új")}</span>'
 
 
 DOC_PAGES = [
@@ -190,10 +199,10 @@ class Doc:
         self.toc = []
 
     def T(self, en, hu):
-        return en if self.lang == "en" else hu
+        return tr(self.lang, en, hu)
 
-    def h2(self, id, en, hu):
-        text = self.T(en, hu)
+    def h2(self, id, en, hu, suffix=""):
+        text = self.T(en, hu) + suffix
         self.toc.append(("h2", id, text))
         self.parts.append(f'<h2 id="{id}">{text}<a class="heading-anchor" href="#{id}" aria-hidden="true">#</a></h2>')
 
@@ -203,7 +212,7 @@ class Doc:
         self.parts.append(f'<h3 id="{id}">{text}<a class="heading-anchor" href="#{id}" aria-hidden="true">#</a></h3>')
 
     def p(self, en, hu):
-        self.parts.append(f"<p>{self.T(en, hu)}</p>")
+        self.parts.append(f"<p>{en if hu is None else self.T(en, hu)}</p>")
 
     def raw(self, s):
         self.parts.append(s)
@@ -212,7 +221,7 @@ class Doc:
         self.parts.append(code(src, lang, title))
 
     def table(self, headers_en, headers_hu, rows):
-        headers = self.T(headers_en, headers_hu)
+        headers = [self.T(en, hu) for en, hu in zip(headers_en, headers_hu)]
         conv = []
         for r in rows:
             conv.append([c if isinstance(c, str) else self.T(*c) for c in r])
@@ -355,19 +364,38 @@ while (!window.ShouldClose()) {
     d.p("<code>GetWidth()</code> and <code>GetHeight()</code> return the window size from anywhere, without needing the <code>window</code> variable:",
         "A <code>GetWidth()</code> és a <code>GetHeight()</code> bárhonnan visszaadja az ablak méretét, a <code>window</code> változó nélkül is:")
     d.code("""Vector2 center = Vector2(GetWidth() / 2.0f, GetHeight() / 2.0f);""")
+    d.p("The window size is in points, not in physical pixels. On a Retina screen one point is 2 × 2 pixels, but you don’t have to care about that: drawing and the mouse use the same points. <code>SetClearColor(color)</code> does the same as <code>window.SetBackgroundColor(color)</code>.",
+        "Az ablak mérete pontban van, nem fizikai pixelben. Retina kijelzőn egy pont 2 × 2 pixel, de ezzel nem kell foglalkoznod: a rajzolás és az egér is ugyanezeket a pontokat használja. A <code>SetClearColor(color)</code> ugyanazt csinálja, mint a <code>window.SetBackgroundColor(color)</code>.")
 
-    d.h2("menubar", "Menu bar" + platform_badge("en"), "Menüsor" + platform_badge("hu"))
+    d.h2("menubar", "Menu bar", "Menüsor", platform_badge(d.lang))
     d.p("MacEngine can add menus to the native macOS menu bar. Build a menu with <code>menuSection</code> and <code>menuItem</code>, register it with <code>registerMenu()</code>, then call <code>BuildMenubar()</code> once after all menus are registered.",
         "A MacEngine menüket tud adni a macOS saját menüsorához. Egy menüt a <code>menuSection</code> és a <code>menuItem</code> függvényekkel építesz fel, a <code>registerMenu()</code> hívással regisztrálod, és miután minden menü kész, egyszer meghívod a <code>BuildMenubar()</code>-t.")
     d.code("""bool paused = false;
+bool restart = false;
 
 menuSection("Game")
     .Item(menuItem("Pause").shortcut("p").onClick([&]() { paused = !paused; }))
     .Separator()
-    .Item(menuItem("Restart").shortcut("r").onClick([&]() { paused = false; }))
+    .Item(menuItem("Restart").shortcut("r").onClick([&]() { restart = true; }))
     .registerMenu();
 
-BuildMenubar();""")
+BuildMenubar();
+
+while (!window.ShouldClose()) {
+    window.PollEvents();
+
+    if (restart) {
+        score = 0;
+        playerPos = Vector2(400.0f, 300.0f);
+        paused = false;
+        restart = false;
+    }
+
+    BeginDraw();
+    EndDraw();
+}""")
+    d.p("The click functions run inside <code>PollEvents()</code>. Setting a flag like <code>restart</code> and handling it in the loop keeps your game code in one place.",
+        "A kattintásra lefutó függvények a <code>PollEvents()</code>-on belül futnak le. Ha csak beállítasz egy jelzőt (pl. <code>restart</code>), és a ciklusban kezeled, a játék kódja egy helyen marad.")
     d.table(*H_METHOD, [
         ["<code>menuSection(title)</code>", ("Start a new menu", "Új menü kezdése")],
         ["<code>.Item(item)</code>", ("Add an item to the menu", "Elem hozzáadása a menühöz")],
@@ -376,14 +404,15 @@ BuildMenubar();""")
         ["<code>menuItem(title)</code>", ("Create a menu item", "Menüelem létrehozása")],
         ["<code>.shortcut(key)</code>", ("Keyboard shortcut: <kbd>⌘</kbd> + <code>key</code>", "Gyorsbillentyű: <kbd>⌘</kbd> + <code>key</code>")],
         ["<code>.onClick(function)</code>", ("Function to run when the item is clicked", "A kattintáskor lefutó függvény")],
+        ["<code>BuildMenubar()</code>", ("Put all registered menus into the menu bar. Call it once, after the last <code>registerMenu()</code>.", "Az összes regisztrált menüt beteszi a menüsorba. Egyszer hívd meg, az utolsó <code>registerMenu()</code> után.")],
     ])
 
     d.h2("time", "Time and FPS", "Idő és FPS")
     d.table(*H_FUNC, [
         ["<code>GetDeltaTime()</code>", ("Seconds since the last frame. Multiply movement by it.", "Az előző képkocka óta eltelt idő másodpercben. A mozgást ezzel szorozd.")],
         ["<code>GetFPS()</code>", ("Frames per second", "Képkocka másodpercenként")],
-        ["<code>SetTargetFps(fps)</code>", ("Limit the frame rate. The lowest value is 10.", "Korlátozza a képkockasebességet. A legkisebb érték 10.")],
-        ["<code>GetTargetFps()</code>", ("The current limit", "A jelenlegi korlát")],
+        ["<code>SetTargetFps(fps)</code>", ("Limit the frame rate. Values below 10 become 10.", "Korlátozza a képkockasebességet. A 10 alatti értékből 10 lesz.")],
+        ["<code>GetTargetFps()</code>", ("The current limit. <code>0</code> means no limit, this is the default.", "A jelenlegi korlát. A <code>0</code> azt jelenti, hogy nincs korlát, ez az alapállapot.")],
         ["<code>DrawFPS(position)</code>", ("Draw the FPS counter on screen", "Kirajzolja az FPS-számlálót")],
     ])
     d.code("""SetTargetFps(60);
@@ -395,26 +424,48 @@ while (!window.ShouldClose()) {
     DrawFPS({10.0f, 10.0f});
     EndDraw();
 }""")
+    d.p("Without a limit the game runs at the refresh rate of the display (60&nbsp;Hz, 120&nbsp;Hz, …). In 0.3 the limit cannot be turned off again after <code>SetTargetFps</code>: <code>0</code> also becomes 10.",
+        "Korlát nélkül a játék a kijelző frissítési gyakoriságával fut (60&nbsp;Hz, 120&nbsp;Hz, …). A 0.3-ban a <code>SetTargetFps</code> után a korlát nem kapcsolható ki újra: a <code>0</code>-ból is 10 lesz.")
 
     d.h2("antialiasing", "Antialiasing", "Élsimítás")
     d.p("MacEngine smooths the edges of shapes with MSAA. The default is 4 samples. More samples look smoother but cost more. Use <code>1</code> to turn it off.",
         "A MacEngine MSAA-val simítja az alakzatok széleit. Az alapérték 4 minta. Több minta szebb, de lassabb. Az <code>1</code> kikapcsolja.")
     d.code("""SetAntialiasing(8);
 int samples = GetAntialiasing();""")
+    d.p("The possible sample counts are <code>1</code>, <code>2</code>, <code>4</code> and <code>8</code>. Other numbers are rounded down to the nearest one the Mac supports (for example <code>6</code> becomes <code>4</code>, <code>16</code> becomes <code>8</code>). The change takes effect at the next <code>EndDraw()</code>, and <code>GetAntialiasing()</code> returns the value that is really used.",
+        "A lehetséges mintaszám <code>1</code>, <code>2</code>, <code>4</code> és <code>8</code>. Más számokat a legközelebbi kisebb, a Mac által támogatott értékre kerekít (pl. a <code>6</code>-ból <code>4</code>, a <code>16</code>-ból <code>8</code> lesz). A változás a következő <code>EndDraw()</code>-nál lép életbe, és a <code>GetAntialiasing()</code> a ténylegesen használt értéket adja vissza.")
+
+    d.h2("screen", "Screen information", "Képernyő adatai", platform_badge(d.lang))
+    d.p("<code>DisplayMetrics</code> tells you about the main screen (the one with the active window). Sizes are in points, like the window size.",
+        "A <code>DisplayMetrics</code> a fő képernyő adatait adja meg (amelyiken az aktív ablak van). A méretek pontban vannak, ahogy az ablak mérete is.")
+    d.code("""float hz = DisplayMetrics.GetDisplayHz();
+int screenWidth = DisplayMetrics.GetWidth();""")
+    d.table(*H_METHOD, [
+        ["<code>GetWidth()</code>, <code>GetHeight()</code>", ("Size of the whole screen", "A teljes képernyő mérete")],
+        ["<code>GetVisibleWidth()</code>, <code>GetVisibleHeight()</code>", ("Size without the menu bar and the Dock", "A méret a menüsor és a Dock nélkül")],
+        ["<code>GetScaleFactor()</code>", ("<code>2</code> on Retina screens, <code>1</code> on normal ones", "Retina kijelzőn <code>2</code>, normál kijelzőn <code>1</code>")],
+        ["<code>GetDisplayHz()</code>", ("Refresh rate of the screen (for example <code>60</code> or <code>120</code>)", "A képernyő frissítési gyakorisága (pl. <code>60</code> vagy <code>120</code>)")],
+        ["<code>GetDisplayID()</code>", ("Name of the screen, like “Built-in Retina Display”", "A képernyő neve, pl. „Built-in Retina Display”")],
+        ["<code>isHDRSupported()</code>", ("Whether the screen can show HDR", "Tud-e HDR-t megjeleníteni a képernyő")],
+    ])
 
 
 def page_drawing(d, link):
     d.h2("frame", "Drawing a frame", "Egy képkocka rajzolása")
     d.p("Everything you draw goes between <code>BeginDraw()</code> and <code>EndDraw()</code>. <code>EndDraw()</code> puts the finished frame on the screen. Things are drawn in order, so what you draw later is on top.",
         "Mindent a <code>BeginDraw()</code> és az <code>EndDraw()</code> között rajzolsz. Az <code>EndDraw()</code> teszi ki a kész képet a képernyőre. A rajzolás sorrendben történik, ami később jön, az kerül felülre.")
-    d.p("Positions are in pixels. <code>(0, 0)</code> is the top-left corner of the window, <code>x</code> grows to the right and <code>y</code> grows down.",
-        "A pozíciók pixelben vannak. A <code>(0, 0)</code> az ablak bal felső sarka, az <code>x</code> jobbra, az <code>y</code> lefelé nő.")
+    d.p("Positions are in points. On a normal screen a point is one pixel, on a Retina screen it is 2 × 2 pixels, so your game looks the same size on both. <code>(0, 0)</code> is the top-left corner of the window, <code>x</code> grows to the right and <code>y</code> grows down.",
+        "A pozíciók pontban vannak. Normál kijelzőn egy pont egy pixel, Retina kijelzőn 2 × 2 pixel, így a játék mindkettőn ugyanakkorának látszik. A <code>(0, 0)</code> az ablak bal felső sarka, az <code>x</code> jobbra, az <code>y</code> lefelé nő.")
+    d.p("<code>EndDraw()</code> calls <code>Present()</code>, which sends the frame to the screen. You don’t need to call <code>Present()</code> yourself.",
+        "Az <code>EndDraw()</code> meghívja a <code>Present()</code>-et, ami kiküldi a képet a képernyőre. A <code>Present()</code>-et nem kell magadnak meghívnod.")
 
     d.h2("colors", "Colors", "Színek")
     d.p("A <code>Color</code> is made from red, green, blue and alpha values from <code>0</code> to <code>255</code>. Alpha is optional, the default is <code>255</code> (fully visible).",
         "A <code>Color</code> piros, zöld, kék és alfa értékből áll, mindegyik <code>0</code> és <code>255</code> között. Az alfa elhagyható, alapértéke <code>255</code> (teljesen látható).")
     d.code("""Color yellow = Color(255, 200, 0);
 Color seeThrough = Color(255, 255, 255, 120);""")
+    d.p("Inside, a color is stored as four <code>float</code> fields from <code>0.0</code> to <code>1.0</code>: <code>red</code>, <code>green</code>, <code>blue</code> and <code>alpha</code>. If you change a field directly, use this range: <code>color.alpha = 0.5f;</code> is half transparent. <code>Color()</code> with no values is black and fully visible.",
+        "Belül a szín négy <code>float</code> mezőben van tárolva, <code>0.0</code> és <code>1.0</code> között: <code>red</code>, <code>green</code>, <code>blue</code> és <code>alpha</code>. Ha egy mezőt közvetlenül módosítasz, ezt a tartományt használd: a <code>color.alpha = 0.5f;</code> félig átlátszó. Az érték nélküli <code>Color()</code> fekete, és teljesen látszik.")
 
     d.h2("shapes", "Shapes", "Alakzatok")
     d.code("""DrawRect(Rect(50.0f, 50.0f, 200.0f, 100.0f), Color(90, 120, 255));
@@ -426,11 +477,13 @@ DrawPolygon({650.0f, 300.0f}, 60.0f, 6, Color(150, 230, 170));""")
         ["<code>DrawRect(rect, color)</code>", ("Filled rectangle", "Kitöltött téglalap")],
         ["<code>DrawRectLines(rect, color, thickness = 1)</code>", ("Rectangle outline", "Téglalap körvonala")],
         ["<code>DrawCircle(center, radius, color)</code>", ("Filled circle", "Kitöltött kör")],
-        ["<code>DrawSemicircle(center, radius, rotate, color)</code>", ("Half circle, rotated by <code>rotate</code> degrees", "Félkör, <code>rotate</code> fokkal elforgatva")],
+        ["<code>DrawSemicircle(center, radius, rotate, color)</code>", ("Half circle. With <code>rotate = 0</code> the round side faces down, and <code>rotate</code> turns it clockwise in degrees (<code>180</code>: round side up).", "Félkör. <code>rotate = 0</code> esetén a kerek oldala lefelé néz, a <code>rotate</code> az óramutató járása szerint forgatja fokban (<code>180</code>: kerek oldal felfelé).")],
         ["<code>DrawLine(from, to, color, thickness = 1)</code>", ("Line", "Vonal")],
         ["<code>DrawRoundedLine(from, to, color, thickness = 1)</code>", ("Line with rounded ends", "Lekerekített végű vonal")],
-        ["<code>DrawPolygon(center, size, vertices, color)</code>", ("Regular polygon (triangle, hexagon, …)", "Szabályos sokszög (háromszög, hatszög, …)")],
+        ["<code>DrawPolygon(center, size, vertices, color)</code>", ("Regular polygon (triangle, hexagon, …). <code>size</code> is the radius: the distance from the center to each corner. A triangle points up, a square stands on its side. Nothing is drawn with fewer than 3 corners or a <code>size</code> below 1.", "Szabályos sokszög (háromszög, hatszög, …). A <code>size</code> a sugár: a középpont és a csúcsok távolsága. A háromszög csúcsa felfelé néz, a négyzet az oldalán áll. 3-nál kevesebb csúcs vagy 1-nél kisebb <code>size</code> esetén nem rajzol semmit.")],
     ])
+    d.p("<code>thickness</code> is in points. Always use a radius greater than <code>0</code>.",
+        "A <code>thickness</code> pontban értendő. A sugár mindig legyen <code>0</code>-nál nagyobb.")
 
     d.h2("textures", "Textures", "Textúrák")
     d.p("A <code>Texture</code> is an image loaded into the GPU. MacEngine can load PNG and JPG files. Load textures before the main loop and unload them when you are done.",
@@ -452,9 +505,26 @@ UnloadTexture(ship);""")
         ["<code>LoadTextureFromPixels(rgba, width, height)</code>", ("Make a texture from RGBA bytes", "Textúra RGBA bájtokból")],
         ["<code>UnloadTexture(texture)</code>", ("Free the texture", "A textúra felszabadítása")],
         ["<code>DrawTexture(texture, position, tint)</code>", ("Draw with the top-left corner at <code>position</code>", "Kirajzolás, a bal felső sarok a <code>position</code>-nél")],
-        ["<code>DrawTextureEx(texture, position, rotation, scale, tint)</code>", ("Draw rotated (degrees) and scaled", "Kirajzolás forgatva (fokban) és nagyítva")],
+        ["<code>DrawTextureEx(texture, position, rotation, scale, tint)</code>", ("Draw rotated (degrees, clockwise) and scaled. It turns around the top-left corner.", "Kirajzolás forgatva (fokban, az óramutató járása szerint) és nagyítva. A bal felső sarok körül forog.")],
         ["<code>DrawTexturePro(texture, source, dest, origin, rotation, tint)</code>", ("Draw part of a texture (<code>source</code>) into a rectangle (<code>dest</code>). A negative source width or height flips the image.", "A textúra egy részét (<code>source</code>) rajzolja egy téglalapba (<code>dest</code>). Negatív forrásszélesség vagy -magasság tükrözi a képet.")],
     ])
+    d.h3("texture-pro", "DrawTexturePro step by step", "A DrawTexturePro lépésről lépésre")
+    d.ul([
+        ("<code>source</code>: which part of the image to use, in pixels of the image. <code>Rect(0, 0, texture.width, texture.height)</code> is the whole image.",
+         "<code>source</code>: a kép melyik részét használja, a kép pixeleiben. A <code>Rect(0, 0, texture.width, texture.height)</code> az egész kép."),
+        ("<code>dest</code>: where and how big to draw it on the screen. Its size stretches the image.",
+         "<code>dest</code>: hova és mekkorában rajzolja a képernyőre. A mérete megnyújtja a képet."),
+        ("<code>origin</code>: a point inside <code>dest</code>, measured from its top-left corner in points. This point is placed at <code>dest.x, dest.y</code>, and the image turns around it. <code>(0, 0)</code> means the top-left corner, <code>(dest.width / 2, dest.height / 2)</code> means the center.",
+         "<code>origin</code>: egy pont a <code>dest</code>-en belül, a bal felső sarkától mérve, pontban. Ez a pont kerül a <code>dest.x, dest.y</code> helyre, és a kép e körül forog. A <code>(0, 0)</code> a bal felső sarok, a <code>(dest.width / 2, dest.height / 2)</code> a közép."),
+        ("<code>rotation</code>: degrees, clockwise.", "<code>rotation</code>: fokban, az óramutató járása szerint."),
+    ])
+    d.code("""Rect source = Rect(0.0f, 0.0f, ship.width, ship.height);
+Rect dest = Rect(400.0f, 300.0f, 64.0f, 64.0f);
+Vector2 origin = Vector2(32.0f, 32.0f);
+
+DrawTexturePro(ship, source, dest, origin, angle, Color(255, 255, 255));""")
+    d.p("This draws the ship 64 × 64 big with its center at <code>(400, 300)</code>, turning around its center.",
+        "Ez 64 × 64-es méretben rajzolja ki a hajót úgy, hogy a közepe a <code>(400, 300)</code> pontra kerül, és a közepe körül forog.")
     d.p("The <code>tint</code> color multiplies the image. White leaves it unchanged.",
         "A <code>tint</code> szín megszorozza a képet. A fehér nem változtat rajta.")
     d.note(
@@ -463,8 +533,8 @@ UnloadTexture(ship);""")
         "tip")
 
     d.h2("text", "Text", "Szöveg")
-    d.p("MacEngine has a built-in bitmap font, so you can draw text without loading anything. It supports UTF-8, including accented letters like <code>á</code>, <code>ő</code> and <code>ű</code>.",
-        "A MacEngine-ben van beépített bitmap betűtípus, így semmit sem kell betöltened a szövegrajzoláshoz. Támogatja az UTF-8-at, az ékezetes betűket is (<code>á</code>, <code>ő</code>, <code>ű</code>).")
+    d.p("MacEngine has a built-in bitmap font, so you can draw text without loading anything. Text is read as UTF-8. The font has the English letters, numbers, punctuation and the Hungarian accented letters (<code>á é í ó ö ő ú ü ű</code> and their capitals). Any other character, like <code>ä</code>, <code>ñ</code>, Cyrillic letters or emoji, is drawn as <code>?</code>.",
+        "A MacEngine-ben van beépített bitmap betűtípus, így semmit sem kell betöltened a szövegrajzoláshoz. A szöveget UTF-8-ként olvassa. A betűtípusban az angol betűk, a számok, az írásjelek és a magyar ékezetes betűk vannak (<code>á é í ó ö ő ú ü ű</code> és a nagybetűik). Minden más karakter, például az <code>ä</code>, az <code>ñ</code>, a cirill betűk vagy az emojik, <code>?</code> jelként jelenik meg.")
     d.code("""DrawText("Score: " + std::to_string(score), {20.0f, 20.0f}, 24.0f, Color(255, 255, 255));
 
 Vector2 size = MeasureText("Game over", 48.0f);
@@ -499,12 +569,14 @@ tree.draw({400.0f, 300.0f});""")
         ["<code>origin</code>", ("Pivot point from <code>0</code> to <code>1</code>. The default <code>(0.5, 0.5)</code> is the center, so the position passed to <code>draw()</code> is the center of the sprite.", "Forgáspont <code>0</code> és <code>1</code> között. Az alapérték <code>(0.5, 0.5)</code> a közép, így a <code>draw()</code>-nak átadott pozíció a sprite közepe.")],
         ["<code>tint</code>", ("Color multiplier. Default is white (no change).", "Színszorzó. Alapból fehér (nem változtat).")],
         ["<code>flipX</code>, <code>flipY</code>", ("Mirror the image", "A kép tükrözése")],
+        ["<code>texture</code>", ("The texture the sprite draws from", "A textúra, amiből a sprite rajzol")],
+        ["<code>source</code>", ("The part of the texture that is drawn. The whole image for <code>Sprite(texture)</code>, one cell for <code>Sprite(sheet, row, column)</code>.", "A textúra kirajzolt része. <code>Sprite(texture)</code> esetén az egész kép, <code>Sprite(sheet, row, column)</code> esetén egy cella.")],
     ])
     d.table(*H_METHOD, [
         ["<code>draw(position)</code>", ("Draw the sprite", "A sprite kirajzolása")],
         ["<code>setScale(scale)</code>", ("Set the size to the original size times <code>scale</code>", "A méretet az eredeti méret <code>scale</code>-szeresére állítja")],
         ["<code>resetSize()</code>", ("Set the size back to the original size", "Visszaállítja az eredeti méretet")],
-        ["<code>lookAt(position, target, offset)</code>", ("Rotate toward <code>target</code>. <code>offset</code> is in degrees and is useful if the image does not face right (e.g. <code>90</code> for an image facing up).", "A <code>target</code> felé forgatja. Az <code>offset</code> fokban van, akkor hasznos, ha a kép nem jobbra néz (pl. <code>90</code>, ha felfelé néz).")],
+        ["<code>lookAt(position, target, offset = 0)</code>", ("Rotate toward <code>target</code>. <code>offset</code> is in degrees and is added to the angle. Leave it out if the image faces right. Use <code>90</code> for an image facing up.", "A <code>target</code> felé forgatja. Az <code>offset</code> fokban van, és hozzáadódik a szöghöz. Hagyd el, ha a kép jobbra néz. Felfelé néző képhez <code>90</code> kell.")],
         ["<code>getBounds(position)</code>", ("Axis-aligned <code>Rect</code> around the sprite, rotation included", "A sprite köré illő, tengelyekkel párhuzamos <code>Rect</code>, a forgatással együtt")],
     ])
     d.p("A sprite does not own its texture. Many sprites can share one texture, so call <code>UnloadTexture</code> yourself when you no longer need it.",
@@ -540,7 +612,7 @@ Sprite icon = Sprite(sheet, 2, 0);""")
     d.p("<code>Sprite(sheet, row, column)</code> makes a sprite from a single cell. Rows and columns start at <code>0</code>.",
         "A <code>Sprite(sheet, row, column)</code> egyetlen cellából készít sprite-ot. A sorok és oszlopok <code>0</code>-tól számozódnak.")
     d.table(*H_METHOD, [
-        ["<code>cellWidth()</code>, <code>cellHeight()</code>", ("Size of one cell in pixels", "Egy cella mérete pixelben")],
+        ["<code>cellWidth()</code>, <code>cellHeight()</code>", ("Size of one cell in pixels of the image: the image size divided by the columns or rows, rounded down to a whole number", "Egy cella mérete a kép pixeleiben: a kép mérete osztva az oszlopok vagy sorok számával, lefelé kerekítve egész számra")],
         ["<code>getCell(row, column)</code>", ("The <code>Rect</code> of a cell inside the image", "Egy cella <code>Rect</code>-je a képen belül")],
     ])
 
@@ -567,17 +639,21 @@ while (!window.ShouldClose()) {
 }""")
     d.p("<code>addClip(name, row, frameCount, fps, loop = true)</code> adds a clip. Call <code>update()</code> once per frame to advance the animation.",
         "Az <code>addClip(name, row, frameCount, fps, loop = true)</code> hozzáad egy klipet. Az <code>update()</code>-et minden képkockánál egyszer hívd meg, ez lépteti az animációt.")
-    d.p("<code>play(name)</code> can be called every frame: if the clip is already playing, it keeps going instead of restarting. A clip that has finished (not looping) restarts when you play it again.",
-        "A <code>play(name)</code> minden képkockánál hívható: ha a klip már megy, folytatódik, nem indul újra. Egy véget ért (nem ismétlődő) klip újraindul, ha megint lejátszod.")
+    d.p("<code>play(name)</code> can be called every frame: if the clip is already playing, it keeps going instead of restarting. A clip that has finished (not looping) restarts when you play it again. If there is no clip with that name, nothing happens and the current clip keeps playing. Adding a clip with a name that already exists does nothing either.",
+        "A <code>play(name)</code> minden képkockánál hívható: ha a klip már megy, folytatódik, nem indul újra. Egy véget ért (nem ismétlődő) klip újraindul, ha megint lejátszod. Ha nincs ilyen nevű klip, nem történik semmi, és a jelenlegi klip megy tovább. Ha olyan névvel adsz hozzá klipet, ami már létezik, az sem csinál semmit.")
+    d.p("A new <code>AnimatedSprite</code> shows the top-left cell of the sheet and plays nothing until you call <code>play()</code>.",
+        "Egy új <code>AnimatedSprite</code> a sheet bal felső celláját mutatja, és nem játszik le semmit, amíg nem hívod meg a <code>play()</code>-t.")
     d.table(["Member / method", "Meaning"], ["Tag / metódus", "Jelentés"], [
         ["<code>play(name)</code>", ("Start a clip", "Klip indítása")],
         ["<code>stop()</code>", ("Stop and go back to the first frame", "Leállítás és vissza az első képkockára")],
         ["<code>pause()</code>, <code>resume()</code>", ("Pause and continue where it stopped", "Szüneteltetés és folytatás ott, ahol megállt")],
-        ["<code>isPlaying()</code>", ("Whether the animation is running", "Fut-e az animáció")],
-        ["<code>isFinished()</code>", ("Whether a non-looping clip reached its last frame", "Egy nem ismétlődő klip elérte-e az utolsó képkockát")],
-        ["<code>setFrame(frame)</code>", ("Jump to a frame of the current clip", "Ugrás a jelenlegi klip egy képkockájára")],
-        ["<code>speed</code>", ("Speed multiplier. <code>2</code> is twice as fast, <code>0.5</code> is half speed.", "Sebességszorzó. A <code>2</code> kétszer olyan gyors, a <code>0.5</code> fele olyan gyors.")],
+        ["<code>isPlaying()</code>", ("<code>true</code> from <code>play()</code> or <code>resume()</code> until <code>stop()</code> or <code>pause()</code>. It stays <code>true</code> when a non-looping clip has finished, use <code>isFinished()</code> for that.", "A <code>play()</code> vagy a <code>resume()</code> után <code>true</code>, a <code>stop()</code> vagy a <code>pause()</code> után <code>false</code>. Akkor is <code>true</code> marad, ha egy nem ismétlődő klip véget ért, arra az <code>isFinished()</code> való.")],
+        ["<code>isFinished()</code>", ("Whether a non-looping clip is showing its last frame. Always <code>false</code> for looping clips.", "Egy nem ismétlődő klip az utolsó képkockáját mutatja-e. Ismétlődő klipnél mindig <code>false</code>.")],
+        ["<code>setFrame(frame)</code>", ("Jump to a frame of the current clip. Numbers that are too big or below <code>0</code> are moved to the last or the first frame.", "Ugrás a jelenlegi klip egy képkockájára. A túl nagy vagy <code>0</code> alatti számból az utolsó vagy az első képkocka lesz.")],
+        ["<code>speed</code>", ("Speed multiplier. <code>2</code> is twice as fast, <code>0.5</code> is half speed, <code>0</code> stops the animation.", "Sebességszorzó. A <code>2</code> kétszer olyan gyors, a <code>0.5</code> fele olyan gyors, a <code>0</code> megállítja az animációt.")],
         ["<code>loopCount</code>", ("How many times a looping clip has played since <code>play()</code>", "Hányszor futott le egy ismétlődő klip a <code>play()</code> óta")],
+        ["<code>currentClip</code>, <code>currentFrame</code>", ("Index of the playing clip in <code>clips</code> (<code>-1</code> before the first <code>play()</code>) and of the shown frame. Read them, but change them with <code>play()</code> and <code>setFrame()</code>.", "A lejátszott klip sorszáma a <code>clips</code>-ben (az első <code>play()</code> előtt <code>-1</code>) és a mutatott képkocka sorszáma. Olvasd őket, de a <code>play()</code>-jel és a <code>setFrame()</code>-mel változtasd.")],
+        ["<code>clips</code>, <code>sheet</code>", ("The added clips (<code>AnimationClip</code>: <code>name</code>, <code>row</code>, <code>frameCount</code>, <code>fps</code>, <code>loop</code>) and the sprite sheet", "A hozzáadott klipek (<code>AnimationClip</code>: <code>name</code>, <code>row</code>, <code>frameCount</code>, <code>fps</code>, <code>loop</code>) és a sprite sheet")],
     ])
     d.p("Everything from <code>Sprite</code> works on animated sprites too (<code>tint</code>, <code>flipX</code>, <code>angle</code>, <code>lookAt</code>, …).",
         "Minden, ami a <code>Sprite</code>-nál működik, az animált sprite-oknál is működik (<code>tint</code>, <code>flipX</code>, <code>angle</code>, <code>lookAt</code>, …).")
@@ -655,10 +731,18 @@ zoom += GetScrollY() * 0.1f;""")
     ])
     d.p("Buttons: <code>MouseButton::Left</code>, <code>MouseButton::Right</code>, <code>MouseButton::Middle</code>.",
         "Gombok: <code>MouseButton::Left</code>, <code>MouseButton::Right</code>, <code>MouseButton::Middle</code>.")
+    d.ul([
+        ("<b>Position:</b> <code>(0, 0)</code> is the top-left corner of the window, <code>x</code> grows to the right, <code>y</code> grows down. It uses the same points as drawing, so you can compare it with your shapes directly. The position is updated when the mouse moves or a button is pressed. It is screen-based, so with a camera use <code>ScreenToWorld</code>.",
+         "<b>Pozíció:</b> a <code>(0, 0)</code> az ablak bal felső sarka, az <code>x</code> jobbra, az <code>y</code> lefelé nő. Ugyanazokat a pontokat használja, mint a rajzolás, így közvetlenül összevetheted az alakzataiddal. A pozíció akkor frissül, ha az egér mozog, vagy megnyomnak egy gombot. A képernyőhöz képest értendő, kamerával használd a <code>ScreenToWorld</code>-et."),
+        ("<b>Movement:</b> <code>GetMouseDeltaX/Y</code> are positive when the mouse moves right or down. They also work while a button is held (dragging).",
+         "<b>Mozgás:</b> a <code>GetMouseDeltaX/Y</code> pozitív, ha az egér jobbra vagy lefelé mozdul. Gombot nyomva tartva (húzás közben) is működik."),
+        ("<b>Scrolling:</b> <code>GetScrollY()</code> is positive when you scroll up (the direction that moves a web page toward its top) and negative when you scroll down. The direction follows the macOS “Natural scrolling” setting. A mouse wheel usually gives small steps (about <code>1</code> per notch), a trackpad gives bigger, smoother numbers. <code>0</code> when there was no scrolling.",
+         "<b>Görgetés:</b> a <code>GetScrollY()</code> pozitív, ha felfelé görgetsz (amerre egy weboldal a teteje felé mozdul), és negatív, ha lefelé. Az irány a macOS „Természetes görgetés” beállítását követi. Egérgörgő általában kis lépéseket ad (bevágásonként kb. <code>1</code>), a trackpad nagyobb, egyenletesebb számokat. Ha nem volt görgetés, <code>0</code>."),
+    ])
 
     d.h2("text-input", "Text input", "Szövegbevitel")
-    d.p("For names, chat or a console, use the typed text instead of single keys. It follows the user’s keyboard layout, so accented letters work too.",
-        "Névhez, chathez vagy konzolhoz ne egyes gombokat figyelj, hanem a begépelt szöveget. Ez a felhasználó billentyűzetkiosztását követi, így az ékezetes betűk is működnek.")
+    d.p("For names, chat or a console, use the typed text instead of single keys. It follows the user’s keyboard layout, so accented letters work too. Control keys like <kbd>Enter</kbd>, <kbd>Backspace</kbd> or the arrows are not part of the text, check them with <code>IsKeyPressed</code>.",
+        "Névhez, chathez vagy konzolhoz ne egyes gombokat figyelj, hanem a begépelt szöveget. Ez a felhasználó billentyűzetkiosztását követi, így az ékezetes betűk is működnek. A vezérlőgombok, például az <kbd>Enter</kbd>, a <kbd>Backspace</kbd> vagy a nyilak, nincsenek benne a szövegben, ezeket az <code>IsKeyPressed</code>-del figyeld.")
     d.code("""std::string name;
 
 while (!window.ShouldClose()) {
@@ -679,6 +763,9 @@ while (!window.ShouldClose()) {
         ["<code>PopUtf8(text)</code>", ("Remove the last character (not just the last byte)", "Az utolsó karakter törlése (nem csak az utolsó bájté)")],
         ["<code>Utf8Length(text)</code>", ("Number of characters. <code>text.size()</code> counts bytes, and <code>á</code> is 2 bytes.", "A karakterek száma. A <code>text.size()</code> bájtokat számol, és az <code>á</code> 2 bájt.")],
     ])
+    d.note(
+        f'<strong>Note</strong><p>Text input accepts every character, but the <a href="{link("drawing")}#text">built-in font</a> can only draw English and Hungarian letters. Other characters (<code>ä</code>, <code>ñ</code>, Cyrillic, emoji) are drawn as <code>?</code>.</p>',
+        f'<strong>Megjegyzés</strong><p>A szövegbevitel minden karaktert elfogad, de a <a href="{link("drawing")}#text">beépített betűtípus</a> csak az angol és a magyar betűket tudja kirajzolni. A többi karakter (<code>ä</code>, <code>ñ</code>, cirill, emoji) <code>?</code> jelként jelenik meg.</p>')
 
 
 def page_sound(d, link):
@@ -698,18 +785,18 @@ while (!window.ShouldClose()) {
 }
 
 UnloadSound(jump);""")
-    d.p("Each <code>PlaySound</code> call starts a new playback, so the same sound can overlap with itself, for example when shooting quickly. Up to 64 sounds can play at the same time.",
-        "Minden <code>PlaySound</code> hívás új lejátszást indít, így ugyanaz a hang önmagára is rászólhat, például gyors lövöldözésnél. Egyszerre legfeljebb 64 hang szólhat.")
+    d.p("Each <code>PlaySound</code> call starts a new playback, so the same sound can overlap with itself, for example when shooting quickly. Up to 64 sounds can play at the same time. If all 64 are busy, the next <code>PlaySound</code> stops the playback that would end soonest and uses its place. Paused sounds keep their place.",
+        "Minden <code>PlaySound</code> hívás új lejátszást indít, így ugyanaz a hang önmagára is rászólhat, például gyors lövöldözésnél. Egyszerre legfeljebb 64 hang szólhat. Ha mind a 64 foglalt, a következő <code>PlaySound</code> leállítja azt a lejátszást, amelyik a leghamarabb véget érne, és annak a helyét használja. A szüneteltetett hangok megtartják a helyüket.")
 
     d.h2("functions", "Functions", "Függvények")
     d.table(*H_FUNC, [
-        ["<code>LoadSound(path)</code>", ("Load a sound file", "Hangfájl betöltése")],
+        ["<code>LoadSound(path)</code>", ("Load a sound file. If it fails, <code>sound.id</code> is <code>0</code>.", "Hangfájl betöltése. Ha nem sikerül, a <code>sound.id</code> <code>0</code> lesz.")],
         ["<code>UnloadSound(sound)</code>", ("Free the sound", "A hang felszabadítása")],
         ["<code>PlaySound(sound)</code>", ("Play the sound", "A hang lejátszása")],
         ["<code>StopSound(sound)</code>", ("Stop every playback of this sound", "A hang minden lejátszásának leállítása")],
-        ["<code>PauseSound(sound)</code>, <code>ResumeSound(sound)</code>", ("Pause and continue", "Szüneteltetés és folytatás")],
-        ["<code>IsSoundPlaying(sound)</code>", ("Whether the sound is playing", "Szól-e éppen a hang")],
-        ["<code>SetSoundVolume(sound, volume)</code>", ("Volume from <code>0.0</code> to <code>1.0</code>", "Hangerő <code>0.0</code> és <code>1.0</code> között")],
+        ["<code>PauseSound(sound)</code>, <code>ResumeSound(sound)</code>", ("Pause every playback of this sound, and continue them", "A hang minden lejátszásának szüneteltetése és folytatása")],
+        ["<code>IsSoundPlaying(sound)</code>", ("Whether the sound can be heard right now. <code>false</code> while it is paused.", "Hallható-e éppen a hang. Szüneteltetés alatt <code>false</code>.")],
+        ["<code>SetSoundVolume(sound, volume)</code>", ("Volume from <code>0.0</code> to <code>1.0</code>. Other values are clamped. It also changes playbacks that are already running.", "Hangerő <code>0.0</code> és <code>1.0</code> között. A tartományon kívüli értékek a határra kerülnek. A már szóló lejátszásokra is hat.")],
         ["<code>StopAllSounds()</code>", ("Stop everything", "Minden hang leállítása")],
     ])
     d.p("<code>sound.length</code> is the length of the sound in seconds.",
@@ -720,8 +807,24 @@ UnloadSound(jump);""")
         "Ismétlés és streamelés még nincs. Rövid zenét újraindíthatsz, amikor véget ér:")
     d.code("""Sound music = LoadSound("music.mp3");
 SetSoundVolume(music, 0.3f);
+bool musicPaused = false;
 
-if (!IsSoundPlaying(music)) PlaySound(music);""")
+while (!window.ShouldClose()) {
+    window.PollEvents();
+
+    if (IsKeyPressed(Key::M)) {
+        musicPaused = !musicPaused;
+        if (musicPaused) PauseSound(music);
+        else ResumeSound(music);
+    }
+
+    if (!musicPaused && !IsSoundPlaying(music)) PlaySound(music);
+
+    BeginDraw();
+    EndDraw();
+}""")
+    d.p("<code>IsSoundPlaying</code> is also <code>false</code> while the music is paused. That is why the example remembers <code>musicPaused</code>: without it, the music would start a second time during the pause.",
+        "Az <code>IsSoundPlaying</code> akkor is <code>false</code>, amikor a zene szünetel. Ezért jegyzi meg a példa a <code>musicPaused</code> értékét: enélkül a zene szünet közben másodszor is elindulna.")
     d.note(
         "<strong>Note</strong><p>Long music files use a lot of memory because they are loaded fully. Audio streaming is on the roadmap.</p>",
         "<strong>Megjegyzés</strong><p>A hosszú zenefájlok sok memóriát foglalnak, mert teljesen betöltődnek. A streamelés a tervek között van.</p>")
@@ -732,12 +835,12 @@ def page_camera(d, link):
     d.p("A <code>Camera2D</code> lets you move, zoom and rotate the view of your world. Everything drawn between <code>BeginCamera()</code> and <code>EndCamera()</code> goes through the camera. Things drawn outside it, like the score, stay fixed on the screen.",
         "A <code>Camera2D</code>-vel mozgathatod, nagyíthatod és forgathatod a világ nézetét. Ami a <code>BeginCamera()</code> és az <code>EndCamera()</code> között van, az a kamerán keresztül rajzolódik ki. Ami kívül, például a pontszám, az a képernyőn marad egy helyben.")
     d.code("""Camera2D camera;
-camera.offset = Vector2(GetWidth() / 2.0f, GetHeight() / 2.0f);
 camera.zoom = 2.0f;
 
 while (!window.ShouldClose()) {
     window.PollEvents();
 
+    camera.offset = Vector2(GetWidth() / 2.0f, GetHeight() / 2.0f);
     camera.target = playerPos;
 
     BeginDraw();
@@ -753,9 +856,9 @@ while (!window.ShouldClose()) {
 }""")
     d.table(*H_MEMBER, [
         ["<code>target</code>", ("The point in the world the camera looks at", "A világ pontja, amire a kamera néz")],
-        ["<code>offset</code>", ("Where <code>target</code> appears on the screen. Use the window center to keep the player in the middle.", "Hol jelenjen meg a <code>target</code> a képernyőn. Az ablak közepével a játékos középen marad.")],
-        ["<code>zoom</code>", ("<code>1</code> is normal, <code>2</code> is twice as big", "Az <code>1</code> a normál, a <code>2</code> kétszer akkora")],
-        ["<code>rotation</code>", ("Rotation in degrees", "Forgatás fokban")],
+        ["<code>offset</code>", ("Where <code>target</code> appears on the screen. Use the window center to keep the player in the middle. Set it every frame, so it stays right when the window is resized. Default: <code>(0, 0)</code>, the top-left corner.", "Hol jelenjen meg a <code>target</code> a képernyőn. Az ablak közepével a játékos középen marad. Minden képkockában állítsd be, így átméretezés után is jó marad. Alapérték: <code>(0, 0)</code>, a bal felső sarok.")],
+        ["<code>zoom</code>", ("<code>1</code> is normal (default), <code>2</code> is twice as big, <code>0.5</code> is half. Keep it above <code>0</code>.", "Az <code>1</code> a normál (alapérték), a <code>2</code> kétszer akkora, a <code>0.5</code> fele akkora. Mindig legyen <code>0</code>-nál nagyobb.")],
+        ["<code>rotation</code>", ("Rotation of the view in degrees, around <code>offset</code>. Positive values turn the world clockwise on the screen. Default: <code>0</code>.", "A nézet forgatása fokban, az <code>offset</code> körül. Pozitív értéknél a világ az óramutató járása szerint fordul el a képernyőn. Alapérték: <code>0</code>.")],
     ])
 
     d.h2("converting", "Screen and world positions", "Képernyő- és világkoordináták")
@@ -778,22 +881,50 @@ pos += velocity * GetDeltaTime();
 
 Vector2 toMouse = (GetMousePos() - pos).normalized();
 float distance = pos.distance(GetMousePos());""")
-    d.p("The operators <code>+ - * /</code> work with another vector or with a number. Most operations come in two forms: one that changes the vector (<code>normalize()</code>) and one that returns a new vector (<code>normalized()</code>).",
-        "A <code>+ - * /</code> műveletek működnek másik vektorral és számmal is. A legtöbb műveletnek két változata van: az egyik megváltoztatja a vektort (<code>normalize()</code>), a másik új vektort ad vissza (<code>normalized()</code>).")
-    d.table(*H_METHOD, [
-        ["<code>length()</code>, <code>squaredLength()</code>", ("Length of the vector", "A vektor hossza")],
-        ["<code>distance(other)</code>, <code>squaredDistance(other)</code>", ("Distance to another point", "Távolság egy másik ponttól")],
-        ["<code>normalize()</code>, <code>normalized()</code>", ("Same direction, length 1", "Ugyanaz az irány, 1 hosszú")],
-        ["<code>dot(other)</code>, <code>cross(other)</code>", ("Dot and cross product", "Skaláris és vektoriális szorzat")],
-        ["<code>lerp(other, t)</code>", ("Point between two vectors (<code>t</code> from 0 to 1)", "Pont két vektor között (<code>t</code> 0 és 1 között)")],
-        ["<code>rotate(degrees)</code>, <code>rotated(degrees)</code>", ("Rotate around <code>(0, 0)</code>", "Forgatás a <code>(0, 0)</code> körül")],
-        ["<code>angle()</code>", ("Direction of the vector", "A vektor iránya")],
-        ["<code>perpendicular()</code>", ("Vector at 90 degrees", "Rá merőleges vektor")],
-        ["<code>add</code>, <code>subtract</code>, <code>scale</code>, <code>divide</code>, <code>negate</code>", ("Change the vector (same as <code>+= -= *= /=</code>)", "A vektor módosítása (mint a <code>+= -= *= /=</code>)")],
-        ["<code>added</code>, <code>subtracted</code>, <code>scaled</code>, <code>divided</code>, <code>negated</code>", ("Return a new vector", "Új vektort adnak vissza")],
-        ["<code>equal</code>, <code>equalX</code>, <code>equalY</code>", ("Compare two vectors", "Két vektor összehasonlítása")],
-        ["<code>set(x, y)</code>, <code>copy()</code>, <code>toString()</code>", ("Set, copy, print", "Beállítás, másolás, kiírás")],
+    d.p("Most operations come in two forms: one that changes the vector itself (<code>normalize()</code>) and one that leaves it alone and returns a new vector (<code>normalized()</code>). Angles are in degrees. Because <code>y</code> grows down on the screen, positive angles turn <b>clockwise</b>: <code>0</code> points right, <code>90</code> points down.",
+        "A legtöbb műveletnek két változata van: az egyik magát a vektort változtatja meg (<code>normalize()</code>), a másik nem nyúl hozzá, hanem új vektort ad vissza (<code>normalized()</code>). A szögek fokban vannak. Mivel a képernyőn az <code>y</code> lefelé nő, a pozitív szög az <b>óramutató járása szerint</b> fordít: a <code>0</code> jobbra, a <code>90</code> lefelé mutat.")
+
+    d.h3("vector2-operators", "Operators", "Műveleti jelek")
+    d.table(["Operator", "What it does"], ["Művelet", "Mit csinál"], [
+        ["<code>a + b</code>, <code>a - b</code>", ("Add or subtract two vectors", "Két vektor összeadása vagy kivonása")],
+        ["<code>a * b</code>, <code>a / b</code>", ("Multiply or divide part by part: <code>(a.x * b.x, a.y * b.y)</code>", "Szorzás vagy osztás tagonként: <code>(a.x * b.x, a.y * b.y)</code>")],
+        ["<code>v * 2.0f</code>, <code>v / 2.0f</code>, <code>v + 1.0f</code>, <code>v - 1.0f</code>", ("The number is used for both <code>x</code> and <code>y</code>", "A szám az <code>x</code>-re és az <code>y</code>-ra is vonatkozik")],
+        ["<code>2.0f * v</code>, <code>2.0f / v</code>, <code>2.0f + v</code>, <code>2.0f - v</code>", ("The same with the number on the left. <code>2.0f - v</code> is <code>(2 - v.x, 2 - v.y)</code>.", "Ugyanez a számmal a bal oldalon. A <code>2.0f - v</code> eredménye <code>(2 - v.x, 2 - v.y)</code>.")],
+        ["<code>-v</code>", ("The opposite direction: <code>(-v.x, -v.y)</code>", "Az ellenkező irány: <code>(-v.x, -v.y)</code>")],
+        ["<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>", ("Change the vector, with another vector or a number", "A vektor módosítása másik vektorral vagy számmal")],
     ])
+
+    d.h3("vector2-methods", "Methods", "Metódusok")
+    d.table(*H_METHOD, [
+        ["<code>Vector2()</code>, <code>Vector2(x, y)</code>", ("Make a vector. Without values it is <code>(0, 0)</code>.", "Vektor létrehozása. Értékek nélkül <code>(0, 0)</code>.")],
+        ["<code>length()</code>", ("Length of the vector", "A vektor hossza")],
+        ["<code>squaredLength()</code>", ("Length × length. Faster, good for comparing: <code>v.squaredLength() &lt; 100.0f</code> means shorter than 10.", "Hossz × hossz. Gyorsabb, összehasonlításra jó: a <code>v.squaredLength() &lt; 100.0f</code> azt jelenti, hogy rövidebb 10-nél.")],
+        ["<code>distance(other)</code>", ("Distance to another point", "Távolság egy másik ponttól")],
+        ["<code>squaredDistance(other)</code>", ("Distance × distance, faster for comparing", "Távolság × távolság, összehasonlításra gyorsabb")],
+        ["<code>normalized()</code>", ("A new vector with the same direction and length 1. <code>(0, 0)</code> stays <code>(0, 0)</code>.", "Új vektor ugyanabba az irányba, 1 hosszal. A <code>(0, 0)</code>-ból <code>(0, 0)</code> marad.")],
+        ["<code>normalize()</code>", ("The same, but changes this vector", "Ugyanez, de ezt a vektort változtatja meg")],
+        ["<code>dot(other)</code>", ("Dot product: <code>x * other.x + y * other.y</code>. Positive if the two point roughly the same way, <code>0</code> if they are at a right angle, negative if they point away from each other.", "Skaláris szorzat: <code>x * other.x + y * other.y</code>. Pozitív, ha a kettő nagyjából egy irányba mutat, <code>0</code>, ha merőlegesek, negatív, ha ellentétes irányba néznek.")],
+        ["<code>cross(other)</code>", ("A number: <code>x * other.y - y * other.x</code>. Positive if <code>other</code> is clockwise from this vector on the screen, negative if counterclockwise.", "Egy szám: <code>x * other.y - y * other.x</code>. Pozitív, ha az <code>other</code> a képernyőn az óramutató járása szerint van ettől a vektortól, negatív, ha ellentétesen.")],
+        ["<code>lerp(other, t)</code>", ("A point between this and <code>other</code>. <code>t = 0</code> gives this vector, <code>t = 1</code> gives <code>other</code>, <code>0.5</code> the middle.", "Egy pont e vektor és az <code>other</code> között. A <code>t = 0</code> ezt a vektort adja, a <code>t = 1</code> az <code>other</code>-t, a <code>0.5</code> a közepet.")],
+        ["<code>rotated(degrees)</code>", ("A new vector turned around <code>(0, 0)</code>, clockwise on the screen", "Új vektor a <code>(0, 0)</code> körül elforgatva, a képernyőn az óramutató járása szerint")],
+        ["<code>rotate(degrees)</code>", ("The same, but changes this vector", "Ugyanez, de ezt a vektort változtatja meg")],
+        ["<code>angle()</code>", ("Direction in degrees, from <code>-180</code> to <code>180</code>. <code>0</code> is right, <code>90</code> is down, <code>-90</code> is up.", "Az irány fokban, <code>-180</code> és <code>180</code> között. A <code>0</code> jobbra, a <code>90</code> lefelé, a <code>-90</code> felfelé.")],
+        ["<code>perpendicular()</code>", ("<code>(-y, x)</code>: the same vector turned 90 degrees clockwise on the screen", "<code>(-y, x)</code>: ugyanez a vektor 90 fokkal elforgatva, a képernyőn az óramutató járása szerint")],
+        ["<code>add(other)</code>, <code>subtract(other)</code>", ("Change this vector, like <code>+=</code> and <code>-=</code> with a vector", "Ezt a vektort módosítja, mint a <code>+=</code> és a <code>-=</code> vektorral")],
+        ["<code>scale(other)</code>, <code>divide(other)</code>", ("Change this vector, like <code>*=</code> and <code>/=</code> with a vector (part by part)", "Ezt a vektort módosítja, mint a <code>*=</code> és a <code>/=</code> vektorral (tagonként)")],
+        ["<code>negate()</code>", ("Turn this vector to the opposite direction, like <code>v = -v</code>", "Ezt a vektort ellenkező irányba fordítja, mint a <code>v = -v</code>")],
+        ["<code>added(other)</code>, <code>subtracted(other)</code>, <code>scaled(other)</code>, <code>divided(other)</code>", ("Return a new vector, like <code>+ - * /</code> with a vector", "Új vektort adnak vissza, mint a <code>+ - * /</code> vektorral")],
+        ["<code>negated()</code>", ("Return the opposite vector, like <code>-v</code>", "Az ellentétes vektort adja vissza, mint a <code>-v</code>")],
+        ["<code>equal(other)</code>", ("Whether <code>x</code> and <code>y</code> are exactly the same", "Pontosan egyezik-e az <code>x</code> és az <code>y</code>")],
+        ["<code>equalX(other)</code>, <code>equalY(other)</code>", ("Compare only <code>x</code>, or only <code>y</code>, exactly", "Csak az <code>x</code>-et, vagy csak az <code>y</code>-t hasonlítja össze, pontos egyezésre")],
+        ["<code>set(x, y)</code>", ("Set both values", "Mindkét érték beállítása")],
+        ["<code>copy()</code>", ("Return a copy (the same as <code>Vector2 b = a;</code>)", "Másolatot ad vissza (ugyanaz, mint a <code>Vector2 b = a;</code>)")],
+        ["<code>toString()</code>", ("Text for printing, like <code>x: 1.000000, y: 2.000000</code>", "Szöveg kiíráshoz, például <code>x: 1.000000, y: 2.000000</code>")],
+    ])
+    d.note(
+        "<strong>Comparing floats</strong><p><code>equal</code> checks for exactly the same numbers. After calculations, values are often a tiny bit off (<code>0.30000001</code> instead of <code>0.3</code>). To check if two points are close, use <code>a.distance(b) &lt; 0.01f</code>.</p>",
+        "<strong>Tizedes számok összehasonlítása</strong><p>Az <code>equal</code> pontosan egyező számokat keres. Számolás után az értékek gyakran egy kicsit eltérnek (<code>0.3</code> helyett <code>0.30000001</code>). Ha azt akarod tudni, hogy két pont közel van-e egymáshoz, használd ezt: <code>a.distance(b) &lt; 0.01f</code>.</p>",
+        "tip")
 
     d.h2("rect", "Rect", "Rect")
     d.p("A <code>Rect</code> is a rectangle: a position (top-left corner) and a size. It is used for drawing rectangles and for simple collision checks.",
@@ -801,19 +932,29 @@ float distance = pos.distance(GetMousePos());""")
     d.code("""Rect paddle = Rect(20.0f, 250.0f, 20.0f, 100.0f);
 Rect ball = Rect(ballPos, 16.0f, 16.0f);
 
-if (paddle.intersects(ball)) ballSpeed.x = -ballSpeed.x;
+if (paddle.intersects(ball) && ballSpeed.x < 0.0f) ballSpeed.x = -ballSpeed.x;
 
 paddle.setY(GetMouseY() - paddle.height / 2.0f);""")
+    d.p("The paddle is on the left, so the ball only bounces back if it moves to the left (<code>ballSpeed.x &lt; 0</code>). Without this check the ball can get stuck: if it still overlaps the paddle in the next frame, its direction would flip back again and again.",
+        "Az ütő a bal oldalon van, ezért a labda csak akkor pattan vissza, ha balra mozog (<code>ballSpeed.x &lt; 0</code>). Enélkül a labda beragadhat: ha a következő képkockában még mindig átfedi az ütőt, az iránya újra és újra visszafordulna.")
     d.table(*H_METHOD, [
-        ["<code>left()</code>, <code>right()</code>, <code>top()</code>, <code>bottom()</code>", ("Edges of the rectangle", "A téglalap szélei")],
+        ["<code>Rect()</code>", ("A rectangle at <code>(0, 0)</code> with size <code>0 × 0</code>", "Téglalap a <code>(0, 0)</code> pontban, <code>0 × 0</code> mérettel")],
+        ["<code>Rect(x, y, width, height)</code>, <code>Rect(pos, width, height)</code>", ("A rectangle with its top-left corner at <code>(x, y)</code> or <code>pos</code>", "Téglalap, aminek a bal felső sarka az <code>(x, y)</code> vagy a <code>pos</code> pontban van")],
+        ["<code>left()</code>, <code>right()</code>", ("<code>x</code> of the left and the right edge", "A bal és a jobb szél <code>x</code> értéke")],
+        ["<code>top()</code>, <code>bottom()</code>", ("<code>y</code> of the top and the bottom edge", "A felső és az alsó szél <code>y</code> értéke")],
         ["<code>center()</code>", ("Center point", "Középpont")],
-        ["<code>contains(point)</code>", ("Whether a point is inside", "Benne van-e egy pont")],
-        ["<code>intersects(other)</code>", ("Whether two rectangles overlap", "Átfedi-e egymást két téglalap")],
-        ["<code>getX()</code>, <code>getY()</code>, <code>getPos()</code>, <code>getWidth()</code>, <code>getHeight()</code>", ("Read position and size", "Pozíció és méret lekérdezése")],
-        ["<code>setPos</code>, <code>setX</code>, <code>setY</code>, <code>setWidth</code>, <code>setHeight</code>, <code>setSize</code>", ("Change position and size. They can be chained: <code>r.setX(10).setY(20)</code>", "Pozíció és méret módosítása. Láncolhatók: <code>r.setX(10).setY(20)</code>")],
+        ["<code>contains(point)</code>", ("Whether a point is inside. A point exactly on the edge does not count.", "Benne van-e egy pont. A pont pontosan a szélén nem számít bele.")],
+        ["<code>intersects(other)</code>", ("Whether two rectangles overlap. Rectangles that only touch at an edge do not count.", "Átfedi-e egymást két téglalap. Ha csak a szélük ér össze, az nem számít.")],
+        ["<code>getX()</code>, <code>getY()</code>", ("Position of the top-left corner", "A bal felső sarok helye")],
+        ["<code>getPos()</code>", ("Top-left corner as a <code>Vector2</code>", "A bal felső sarok <code>Vector2</code>-ként")],
+        ["<code>getWidth()</code>, <code>getHeight()</code>", ("Size", "Méret")],
+        ["<code>setX(x)</code>, <code>setY(y)</code>", ("Move the rectangle", "A téglalap mozgatása")],
+        ["<code>setPos(x, y)</code>, <code>setPos(pos)</code>", ("Move the top-left corner", "A bal felső sarok áthelyezése")],
+        ["<code>setWidth(width)</code>, <code>setHeight(height)</code>", ("Change the size, the top-left corner stays", "A méret módosítása, a bal felső sarok marad")],
+        ["<code>setSize(width, height)</code>", ("Change both sizes", "Mindkét méret módosítása")],
     ])
-    d.p("You can also use the fields <code>pos</code>, <code>width</code> and <code>height</code> directly.",
-        "A <code>pos</code>, <code>width</code> és <code>height</code> mezőket közvetlenül is használhatod.")
+    d.p("The <code>set…</code> methods return the rectangle, so they can be chained: <code>r.setX(10.0f).setY(20.0f)</code>. You can also use the fields <code>pos</code>, <code>width</code> and <code>height</code> directly.",
+        "A <code>set…</code> metódusok visszaadják a téglalapot, így láncolhatók: <code>r.setX(10.0f).setY(20.0f)</code>. A <code>pos</code>, <code>width</code> és <code>height</code> mezőket közvetlenül is használhatod.")
 
 
 def page_faq(d, link):
@@ -874,10 +1015,11 @@ if (player.id == 0) {
     d.h2("general", "General", "Általános")
 
     d.h3("windows", "Does MacEngine work on Windows or Linux?", "Működik a MacEngine Windowson vagy Linuxon?")
-    d.p("Not yet. Windows support with an OpenGL renderer is planned for 0.4, and the name stays MacEngine. Linux may come later.",
-        "Még nem. A Windows támogatás OpenGL rendererrel a 0.4-es verzióban jön, a név marad MacEngine. A Linux később jöhet.")
-    d.p(f'Parts marked with {platform_badge(d.lang)} use features that only macOS has. They may work differently or be missing on other systems.',
-        f'A {platform_badge(d.lang)} jelölésű részek olyan dolgokat használnak, amik csak macOS-en vannak. Más rendszeren máshogy működhetnek, vagy hiányozhatnak.')
+    d.p("Not yet. Work on Windows support with an OpenGL renderer has started, it comes in 0.4. The name stays MacEngine. Linux may come later.",
+        "Még nem. A Windows támogatás OpenGL rendererrel már elkezdődött, a 0.4-es verzióban jön. A név marad MacEngine. A Linux később jöhet.")
+    d.p(d.T('Parts marked with {badge} use features that only macOS has. They may work differently or be missing on other systems.',
+            'A {badge} jelölésű részek olyan dolgokat használnak, amik csak macOS-en vannak. Más rendszeren máshogy működhetnek, vagy hiányozhatnak.').replace("{badge}", platform_badge(d.lang)),
+        None)
 
     d.h3("gamepad", "Is there gamepad support?", "Van kontroller támogatás?")
     d.p("Not yet. It is on the roadmap.", "Még nincs, de a tervek között van.")
@@ -899,133 +1041,201 @@ API_KINDS = {
     "member": ("Member", "Tag"),
 }
 
+# (name, kind, page, anchor, C++ signature). Keep it in sync with the public headers.
 API_ENTRIES = [
-    ("Window", "type", "window", "create"),
-    ("Window::ShouldClose", "method", "window", "create"),
-    ("Window::PollEvents", "method", "window", "create"),
-    ("Window::SetBackgroundColor", "method", "window", "settings"),
-    ("Window::SetResizable", "method", "window", "settings"),
-    ("Window::SetClosable", "method", "window", "settings"),
-    ("Window::SetMiniaturizable", "method", "window", "settings"),
-    ("Window::IsResizable", "method", "window", "settings"),
-    ("Window::IsClosable", "method", "window", "settings"),
-    ("Window::IsMiniaturizable", "method", "window", "settings"),
-    ("Window::GetWindowWidth", "method", "window", "settings"),
-    ("Window::GetWindowHeight", "method", "window", "settings"),
-    ("Window::SetIcon", "method", "window", "settings"),
-    ("GetWidth", "fn", "window", "settings"),
-    ("GetHeight", "fn", "window", "settings"),
-    ("menuSection", "fn", "window", "menubar"),
-    ("menuItem", "fn", "window", "menubar"),
-    ("BuildMenubar", "fn", "window", "menubar"),
-    ("GetDeltaTime", "fn", "window", "time"),
-    ("GetFPS", "fn", "window", "time"),
-    ("SetTargetFps", "fn", "window", "time"),
-    ("GetTargetFps", "fn", "window", "time"),
-    ("DrawFPS", "fn", "window", "time"),
-    ("SetAntialiasing", "fn", "window", "antialiasing"),
-    ("GetAntialiasing", "fn", "window", "antialiasing"),
-    ("BeginDraw", "fn", "drawing", "frame"),
-    ("EndDraw", "fn", "drawing", "frame"),
-    ("Color", "type", "drawing", "colors"),
-    ("DrawRect", "fn", "drawing", "shapes"),
-    ("DrawRectLines", "fn", "drawing", "shapes"),
-    ("DrawCircle", "fn", "drawing", "shapes"),
-    ("DrawSemicircle", "fn", "drawing", "shapes"),
-    ("DrawLine", "fn", "drawing", "shapes"),
-    ("DrawRoundedLine", "fn", "drawing", "shapes"),
-    ("DrawPolygon", "fn", "drawing", "shapes"),
-    ("Texture", "type", "drawing", "textures"),
-    ("LoadTexture", "fn", "drawing", "textures"),
-    ("LoadTextureFromPixels", "fn", "drawing", "textures"),
-    ("UnloadTexture", "fn", "drawing", "textures"),
-    ("DrawTexture", "fn", "drawing", "textures"),
-    ("DrawTextureEx", "fn", "drawing", "textures"),
-    ("DrawTexturePro", "fn", "drawing", "textures"),
-    ("Font", "type", "drawing", "text"),
-    ("DrawText", "fn", "drawing", "text"),
-    ("DrawTextEx", "fn", "drawing", "text"),
-    ("MeasureText", "fn", "drawing", "text"),
-    ("MeasureTextEx", "fn", "drawing", "text"),
-    ("GetDefaultFont", "fn", "drawing", "text"),
-    ("Sprite", "type", "sprites", "sprite"),
-    ("Sprite::draw", "method", "sprites", "sprite"),
-    ("Sprite::setScale", "method", "sprites", "sprite"),
-    ("Sprite::resetSize", "method", "sprites", "sprite"),
-    ("Sprite::lookAt", "method", "sprites", "sprite"),
-    ("Sprite::getBounds", "method", "sprites", "sprite"),
-    ("SpriteSheet", "type", "sprites", "sprite-sheet"),
-    ("SpriteSheet::cellWidth", "method", "sprites", "sprite-sheet"),
-    ("SpriteSheet::cellHeight", "method", "sprites", "sprite-sheet"),
-    ("SpriteSheet::getCell", "method", "sprites", "sprite-sheet"),
-    ("AnimatedSprite", "type", "sprites", "animated-sprite"),
-    ("AnimatedSprite::addClip", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::play", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::update", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::stop", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::pause", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::resume", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::isPlaying", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::isFinished", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::setFrame", "method", "sprites", "animated-sprite"),
-    ("AnimatedSprite::speed", "member", "sprites", "animated-sprite"),
-    ("AnimatedSprite::loopCount", "member", "sprites", "animated-sprite"),
-    ("IsKeyDown", "fn", "input", "keyboard"),
-    ("IsKeyPressed", "fn", "input", "keyboard"),
-    ("IsKeyReleased", "fn", "input", "keyboard"),
-    ("IsKeyPressedRepeat", "fn", "input", "keyboard"),
-    ("IsPhysicalKeyDown", "fn", "input", "keyboard"),
-    ("IsPhysicalKeyPressed", "fn", "input", "keyboard"),
-    ("IsPhysicalKeyReleased", "fn", "input", "keyboard"),
-    ("Key", "enum", "input", "keys"),
-    ("MouseButton", "enum", "input", "mouse"),
-    ("IsMouseButtonDown", "fn", "input", "mouse"),
-    ("IsMouseButtonPressed", "fn", "input", "mouse"),
-    ("IsMouseButtonReleased", "fn", "input", "mouse"),
-    ("GetMousePos", "fn", "input", "mouse"),
-    ("GetMouseX", "fn", "input", "mouse"),
-    ("GetMouseY", "fn", "input", "mouse"),
-    ("GetMouseDeltaX", "fn", "input", "mouse"),
-    ("GetMouseDeltaY", "fn", "input", "mouse"),
-    ("GetScrollX", "fn", "input", "mouse"),
-    ("GetScrollY", "fn", "input", "mouse"),
-    ("GetTextPressed", "fn", "input", "text-input"),
-    ("GetCharPressed", "fn", "input", "text-input"),
-    ("AppendUtf8", "fn", "input", "text-input"),
-    ("PopUtf8", "fn", "input", "text-input"),
-    ("Utf8Length", "fn", "input", "text-input"),
-    ("Sound", "type", "sound", "basics"),
-    ("LoadSound", "fn", "sound", "functions"),
-    ("UnloadSound", "fn", "sound", "functions"),
-    ("PlaySound", "fn", "sound", "functions"),
-    ("StopSound", "fn", "sound", "functions"),
-    ("PauseSound", "fn", "sound", "functions"),
-    ("ResumeSound", "fn", "sound", "functions"),
-    ("IsSoundPlaying", "fn", "sound", "functions"),
-    ("SetSoundVolume", "fn", "sound", "functions"),
-    ("StopAllSounds", "fn", "sound", "functions"),
-    ("Camera2D", "type", "camera", "basics"),
-    ("Camera2D::ScreenToWorld", "method", "camera", "converting"),
-    ("Camera2D::WorldToScreen", "method", "camera", "converting"),
-    ("BeginCamera", "fn", "camera", "basics"),
-    ("EndCamera", "fn", "camera", "basics"),
-    ("Vector2", "type", "math", "vector2"),
-    ("Vector2::length", "method", "math", "vector2"),
-    ("Vector2::distance", "method", "math", "vector2"),
-    ("Vector2::normalized", "method", "math", "vector2"),
-    ("Vector2::normalize", "method", "math", "vector2"),
-    ("Vector2::dot", "method", "math", "vector2"),
-    ("Vector2::cross", "method", "math", "vector2"),
-    ("Vector2::lerp", "method", "math", "vector2"),
-    ("Vector2::rotate", "method", "math", "vector2"),
-    ("Vector2::rotated", "method", "math", "vector2"),
-    ("Vector2::angle", "method", "math", "vector2"),
-    ("Vector2::perpendicular", "method", "math", "vector2"),
-    ("Rect", "type", "math", "rect"),
-    ("Rect::contains", "method", "math", "rect"),
-    ("Rect::intersects", "method", "math", "rect"),
-    ("Rect::center", "method", "math", "rect"),
-    ("Rect::left / right / top / bottom", "method", "math", "rect"),
+    ("Window", "type", "window", "create", "class Window"),
+    ("Window::Window", "method", "window", "create", "Window(int width, int height, const std::string& title)"),
+    ("Window::Get", "method", "window", "settings", "static Window& Get()"),
+    ("Window::ShouldClose", "method", "window", "create", "bool ShouldClose() const"),
+    ("Window::PollEvents", "method", "window", "create", "void PollEvents()"),
+    ("Window::SetBackgroundColor", "method", "window", "settings", "void SetBackgroundColor(const Color& color)"),
+    ("Window::SetResizable", "method", "window", "settings", "void SetResizable(bool resizable)"),
+    ("Window::SetClosable", "method", "window", "settings", "void SetClosable(bool closable)"),
+    ("Window::SetMiniaturizable", "method", "window", "settings", "void SetMiniaturizable(bool miniaturizable)"),
+    ("Window::IsResizable", "method", "window", "settings", "bool IsResizable() const"),
+    ("Window::IsClosable", "method", "window", "settings", "bool IsClosable() const"),
+    ("Window::IsMiniaturizable", "method", "window", "settings", "bool IsMiniaturizable() const"),
+    ("Window::GetWindowWidth", "method", "window", "settings", "int GetWindowWidth() const"),
+    ("Window::GetWindowHeight", "method", "window", "settings", "int GetWindowHeight() const"),
+    ("Window::SetIcon", "method", "window", "settings", "bool SetIcon(const std::string filepath)"),
+    ("GetWidth", "fn", "window", "settings", "int GetWidth()"),
+    ("GetHeight", "fn", "window", "settings", "int GetHeight()"),
+    ("SetClearColor", "fn", "window", "settings", "void SetClearColor(const Color& color)"),
+    ("menuSection", "fn", "window", "menubar", "MenuData menuSection(std::string title)"),
+    ("menuItem", "fn", "window", "menubar", "MenuItemData menuItem(std::string title)"),
+    ("MenuData::Item", "method", "window", "menubar", "MenuData& Item(MenuItemData item)"),
+    ("MenuData::Separator", "method", "window", "menubar", "MenuData& Separator()"),
+    ("MenuData::registerMenu", "method", "window", "menubar", "MenuData& registerMenu()"),
+    ("MenuItemData::shortcut", "method", "window", "menubar", "MenuItemData& shortcut(std::string shortcut)"),
+    ("MenuItemData::onClick", "method", "window", "menubar", "MenuItemData& onClick(std::function<void()> func)"),
+    ("BuildMenubar", "fn", "window", "menubar", "void BuildMenubar()"),
+    ("GetDeltaTime", "fn", "window", "time", "float GetDeltaTime()"),
+    ("GetFPS", "fn", "window", "time", "int GetFPS()"),
+    ("SetTargetFps", "fn", "window", "time", "void SetTargetFps(int fps)"),
+    ("GetTargetFps", "fn", "window", "time", "int GetTargetFps()"),
+    ("DrawFPS", "fn", "window", "time", "void DrawFPS(Vector2 position)"),
+    ("SetAntialiasing", "fn", "window", "antialiasing", "void SetAntialiasing(int samples)"),
+    ("GetAntialiasing", "fn", "window", "antialiasing", "int GetAntialiasing()"),
+    ("DisplayMetrics", "type", "window", "screen", "DisplayMetrics (global object)"),
+    ("DisplayMetrics.GetWidth", "method", "window", "screen", "static int GetWidth()"),
+    ("DisplayMetrics.GetHeight", "method", "window", "screen", "static int GetHeight()"),
+    ("DisplayMetrics.GetVisibleWidth", "method", "window", "screen", "static int GetVisibleWidth()"),
+    ("DisplayMetrics.GetVisibleHeight", "method", "window", "screen", "static int GetVisibleHeight()"),
+    ("DisplayMetrics.GetScaleFactor", "method", "window", "screen", "static float GetScaleFactor()"),
+    ("DisplayMetrics.GetDisplayHz", "method", "window", "screen", "static float GetDisplayHz()"),
+    ("DisplayMetrics.GetDisplayID", "method", "window", "screen", "static std::string GetDisplayID()"),
+    ("DisplayMetrics.isHDRSupported", "method", "window", "screen", "static bool isHDRSupported()"),
+    ("BeginDraw", "fn", "drawing", "frame", "void BeginDraw()"),
+    ("EndDraw", "fn", "drawing", "frame", "void EndDraw()"),
+    ("Present", "fn", "drawing", "frame", "void Present()"),
+    ("Color", "type", "drawing", "colors", "struct Color { float red, green, blue, alpha; }"),
+    ("Color::Color", "method", "drawing", "colors", "Color(uint8_t red, uint8_t green, uint8_t blue, uint8_t alpha = 255)"),
+    ("DrawRect", "fn", "drawing", "shapes", "void DrawRect(const Rect& rect, const Color& color)"),
+    ("DrawRectLines", "fn", "drawing", "shapes", "void DrawRectLines(const Rect& rect, const Color& color, int thickness = 1)"),
+    ("DrawCircle", "fn", "drawing", "shapes", "void DrawCircle(Vector2 center, float radius, const Color& color)"),
+    ("DrawSemicircle", "fn", "drawing", "shapes", "void DrawSemicircle(Vector2 center, float radius, float rotate, const Color& color)"),
+    ("DrawLine", "fn", "drawing", "shapes", "void DrawLine(Vector2 from, Vector2 to, const Color& color, int thickness = 1)"),
+    ("DrawRoundedLine", "fn", "drawing", "shapes", "void DrawRoundedLine(Vector2 from, Vector2 to, const Color& color, int thickness = 1)"),
+    ("DrawPolygon", "fn", "drawing", "shapes", "void DrawPolygon(Vector2 center, float size, int vertices, const Color& color)"),
+    ("Texture", "type", "drawing", "textures", "struct Texture { uint32_t id; int width; int height; }"),
+    ("LoadTexture", "fn", "drawing", "textures", "Texture LoadTexture(const char* path)"),
+    ("LoadTextureFromPixels", "fn", "drawing", "textures", "Texture LoadTextureFromPixels(const uint8_t* rgba, int width, int height)"),
+    ("UnloadTexture", "fn", "drawing", "textures", "void UnloadTexture(Texture& texture)"),
+    ("DrawTexture", "fn", "drawing", "textures", "void DrawTexture(const Texture& texture, Vector2 position, const Color& color)"),
+    ("DrawTextureEx", "fn", "drawing", "textures", "void DrawTextureEx(const Texture& texture, Vector2 position, float rotation, float scale, const Color& color)"),
+    ("DrawTexturePro", "fn", "drawing", "texture-pro", "void DrawTexturePro(const Texture& texture, Rect source, Rect dest, Vector2 origin, float rotation, const Color& color)"),
+    ("Font", "type", "drawing", "text", "struct Font { Texture texture; int glyphWidth, glyphHeight, columns; std::vector<uint32_t> extraGlyphs; }"),
+    ("DrawText", "fn", "drawing", "text", "void DrawText(const std::string& text, Vector2 position, float fontSize, const Color& color)"),
+    ("DrawTextEx", "fn", "drawing", "text", "void DrawTextEx(const Font& font, const std::string& text, Vector2 position, float fontSize, float spacing, const Color& color)"),
+    ("MeasureText", "fn", "drawing", "text", "Vector2 MeasureText(const std::string& text, float fontSize)"),
+    ("MeasureTextEx", "fn", "drawing", "text", "Vector2 MeasureTextEx(const Font& font, const std::string& text, float fontSize, float spacing)"),
+    ("GetDefaultFont", "fn", "drawing", "text", "const Font& GetDefaultFont()"),
+    ("Sprite", "type", "sprites", "sprite", "struct Sprite"),
+    ("Sprite::Sprite", "method", "sprites", "sprite", "Sprite(Texture texture) · Sprite(const SpriteSheet& sheet, int row, int column)"),
+    ("Sprite::width / height", "member", "sprites", "sprite", "float width, height"),
+    ("Sprite::angle", "member", "sprites", "sprite", "float angle"),
+    ("Sprite::origin", "member", "sprites", "sprite", "Vector2 origin"),
+    ("Sprite::tint", "member", "sprites", "sprite", "Color tint"),
+    ("Sprite::flipX / flipY", "member", "sprites", "sprite", "bool flipX, flipY"),
+    ("Sprite::texture", "member", "sprites", "sprite", "Texture texture"),
+    ("Sprite::source", "member", "sprites", "sprite", "Rect source"),
+    ("Sprite::draw", "method", "sprites", "sprite", "virtual void draw(Vector2 position) const"),
+    ("Sprite::setScale", "method", "sprites", "sprite", "void setScale(float scale)"),
+    ("Sprite::resetSize", "method", "sprites", "sprite", "void resetSize()"),
+    ("Sprite::lookAt", "method", "sprites", "sprite", "void lookAt(Vector2 position, Vector2 target, float offset = 0.0f)"),
+    ("Sprite::getBounds", "method", "sprites", "sprite", "Rect getBounds(Vector2 position) const"),
+    ("SpriteSheet", "type", "sprites", "sprite-sheet", "struct SpriteSheet { Texture texture; int rows; int columns; }"),
+    ("SpriteSheet::SpriteSheet", "method", "sprites", "sprite-sheet", "SpriteSheet(Texture texture, int rows, int columns)"),
+    ("SpriteSheet::cellWidth", "method", "sprites", "sprite-sheet", "float cellWidth() const"),
+    ("SpriteSheet::cellHeight", "method", "sprites", "sprite-sheet", "float cellHeight() const"),
+    ("SpriteSheet::getCell", "method", "sprites", "sprite-sheet", "Rect getCell(int row, int column) const"),
+    ("AnimatedSprite", "type", "sprites", "animated-sprite", "struct AnimatedSprite : Sprite"),
+    ("AnimatedSprite::AnimatedSprite", "method", "sprites", "animated-sprite", "AnimatedSprite(const SpriteSheet& sheet)"),
+    ("AnimationClip", "type", "sprites", "animated-sprite", "struct AnimationClip { std::string name; int row; int frameCount; float fps; bool loop; }"),
+    ("AnimatedSprite::addClip", "method", "sprites", "animated-sprite", "void addClip(const std::string& name, int row, int frameCount, float fps, bool loop = true)"),
+    ("AnimatedSprite::play", "method", "sprites", "animated-sprite", "void play(const std::string& name)"),
+    ("AnimatedSprite::update", "method", "sprites", "animated-sprite", "void update()"),
+    ("AnimatedSprite::stop", "method", "sprites", "animated-sprite", "void stop()"),
+    ("AnimatedSprite::pause", "method", "sprites", "animated-sprite", "void pause()"),
+    ("AnimatedSprite::resume", "method", "sprites", "animated-sprite", "void resume()"),
+    ("AnimatedSprite::isPlaying", "method", "sprites", "animated-sprite", "bool isPlaying() const"),
+    ("AnimatedSprite::isFinished", "method", "sprites", "animated-sprite", "bool isFinished() const"),
+    ("AnimatedSprite::setFrame", "method", "sprites", "animated-sprite", "void setFrame(int frame)"),
+    ("AnimatedSprite::speed", "member", "sprites", "animated-sprite", "float speed = 1.0f"),
+    ("AnimatedSprite::loopCount", "member", "sprites", "animated-sprite", "int loopCount"),
+    ("AnimatedSprite::currentClip / currentFrame", "member", "sprites", "animated-sprite", "int currentClip = -1, currentFrame = 0"),
+    ("AnimatedSprite::clips / sheet", "member", "sprites", "animated-sprite", "std::vector<AnimationClip> clips; SpriteSheet sheet"),
+    ("IsKeyDown", "fn", "input", "keyboard", "bool IsKeyDown(Key key)"),
+    ("IsKeyPressed", "fn", "input", "keyboard", "bool IsKeyPressed(Key key)"),
+    ("IsKeyReleased", "fn", "input", "keyboard", "bool IsKeyReleased(Key key)"),
+    ("IsKeyPressedRepeat", "fn", "input", "keyboard", "bool IsKeyPressedRepeat(Key key)"),
+    ("IsPhysicalKeyDown", "fn", "input", "keyboard", "bool IsPhysicalKeyDown(Key key)"),
+    ("IsPhysicalKeyPressed", "fn", "input", "keyboard", "bool IsPhysicalKeyPressed(Key key)"),
+    ("IsPhysicalKeyReleased", "fn", "input", "keyboard", "bool IsPhysicalKeyReleased(Key key)"),
+    ("Key", "enum", "input", "keys", "enum class Key"),
+    ("MouseButton", "enum", "input", "mouse", "enum class MouseButton { Left, Right, Middle }"),
+    ("IsMouseButtonDown", "fn", "input", "mouse", "bool IsMouseButtonDown(MouseButton button)"),
+    ("IsMouseButtonPressed", "fn", "input", "mouse", "bool IsMouseButtonPressed(MouseButton button)"),
+    ("IsMouseButtonReleased", "fn", "input", "mouse", "bool IsMouseButtonReleased(MouseButton button)"),
+    ("GetMousePos", "fn", "input", "mouse", "Vector2 GetMousePos()"),
+    ("GetMouseX", "fn", "input", "mouse", "float GetMouseX()"),
+    ("GetMouseY", "fn", "input", "mouse", "float GetMouseY()"),
+    ("GetMouseDeltaX", "fn", "input", "mouse", "float GetMouseDeltaX()"),
+    ("GetMouseDeltaY", "fn", "input", "mouse", "float GetMouseDeltaY()"),
+    ("GetScrollX", "fn", "input", "mouse", "float GetScrollX()"),
+    ("GetScrollY", "fn", "input", "mouse", "float GetScrollY()"),
+    ("GetTextPressed", "fn", "input", "text-input", "std::string GetTextPressed()"),
+    ("GetCharPressed", "fn", "input", "text-input", "uint32_t GetCharPressed()"),
+    ("AppendUtf8", "fn", "input", "text-input", "void AppendUtf8(std::string& text, uint32_t codepoint)"),
+    ("PopUtf8", "fn", "input", "text-input", "void PopUtf8(std::string& text)"),
+    ("Utf8Length", "fn", "input", "text-input", "int Utf8Length(const std::string& text)"),
+    ("Sound", "type", "sound", "basics", "struct Sound { uint32_t id; float length; }"),
+    ("LoadSound", "fn", "sound", "functions", "Sound LoadSound(const char* path)"),
+    ("UnloadSound", "fn", "sound", "functions", "void UnloadSound(Sound sound)"),
+    ("PlaySound", "fn", "sound", "functions", "void PlaySound(Sound sound)"),
+    ("StopSound", "fn", "sound", "functions", "void StopSound(Sound sound)"),
+    ("PauseSound", "fn", "sound", "functions", "void PauseSound(Sound sound)"),
+    ("ResumeSound", "fn", "sound", "functions", "void ResumeSound(Sound sound)"),
+    ("IsSoundPlaying", "fn", "sound", "functions", "bool IsSoundPlaying(Sound sound)"),
+    ("SetSoundVolume", "fn", "sound", "functions", "void SetSoundVolume(Sound sound, float volume)"),
+    ("StopAllSounds", "fn", "sound", "functions", "void StopAllSounds()"),
+    ("Camera2D", "type", "camera", "basics", "struct Camera2D { Vector2 target; Vector2 offset; float rotation = 0; float zoom = 1; }"),
+    ("Camera2D::ScreenToWorld", "method", "camera", "converting", "Vector2 ScreenToWorld(Vector2 position) const"),
+    ("Camera2D::WorldToScreen", "method", "camera", "converting", "Vector2 WorldToScreen(Vector2 position) const"),
+    ("BeginCamera", "fn", "camera", "basics", "void BeginCamera(const Camera2D& camera)"),
+    ("EndCamera", "fn", "camera", "basics", "void EndCamera()"),
+    ("Vector2", "type", "math", "vector2", "struct Vector2 { float x; float y; }"),
+    ("Vector2::Vector2", "method", "math", "vector2-methods", "Vector2() · Vector2(float x, float y)"),
+    ("Vector2 operators", "method", "math", "vector2-operators", "+ - * / += -= *= /= with Vector2 or float, unary -"),
+    ("Vector2::length", "method", "math", "vector2-methods", "float length() const"),
+    ("Vector2::squaredLength", "method", "math", "vector2-methods", "float squaredLength() const"),
+    ("Vector2::distance", "method", "math", "vector2-methods", "float distance(Vector2 other) const"),
+    ("Vector2::squaredDistance", "method", "math", "vector2-methods", "float squaredDistance(Vector2 other) const"),
+    ("Vector2::normalized", "method", "math", "vector2-methods", "Vector2 normalized() const"),
+    ("Vector2::normalize", "method", "math", "vector2-methods", "Vector2& normalize()"),
+    ("Vector2::dot", "method", "math", "vector2-methods", "float dot(Vector2 other) const"),
+    ("Vector2::cross", "method", "math", "vector2-methods", "float cross(Vector2 other) const"),
+    ("Vector2::lerp", "method", "math", "vector2-methods", "Vector2 lerp(Vector2 other, float t) const"),
+    ("Vector2::rotate", "method", "math", "vector2-methods", "Vector2& rotate(float degrees)"),
+    ("Vector2::rotated", "method", "math", "vector2-methods", "Vector2 rotated(float degrees) const"),
+    ("Vector2::angle", "method", "math", "vector2-methods", "float angle() const"),
+    ("Vector2::perpendicular", "method", "math", "vector2-methods", "Vector2 perpendicular() const"),
+    ("Vector2::add", "method", "math", "vector2-methods", "Vector2& add(Vector2 other)"),
+    ("Vector2::subtract", "method", "math", "vector2-methods", "Vector2& subtract(Vector2 other)"),
+    ("Vector2::scale", "method", "math", "vector2-methods", "Vector2& scale(Vector2 other)"),
+    ("Vector2::divide", "method", "math", "vector2-methods", "Vector2& divide(Vector2 other)"),
+    ("Vector2::negate", "method", "math", "vector2-methods", "Vector2& negate()"),
+    ("Vector2::added", "method", "math", "vector2-methods", "Vector2 added(Vector2 other) const"),
+    ("Vector2::subtracted", "method", "math", "vector2-methods", "Vector2 subtracted(Vector2 other) const"),
+    ("Vector2::scaled", "method", "math", "vector2-methods", "Vector2 scaled(Vector2 other) const"),
+    ("Vector2::divided", "method", "math", "vector2-methods", "Vector2 divided(Vector2 other) const"),
+    ("Vector2::negated", "method", "math", "vector2-methods", "Vector2 negated() const"),
+    ("Vector2::equal", "method", "math", "vector2-methods", "bool equal(Vector2 other) const"),
+    ("Vector2::equalX", "method", "math", "vector2-methods", "bool equalX(Vector2 other) const"),
+    ("Vector2::equalY", "method", "math", "vector2-methods", "bool equalY(Vector2 other) const"),
+    ("Vector2::set", "method", "math", "vector2-methods", "void set(float x, float y)"),
+    ("Vector2::copy", "method", "math", "vector2-methods", "Vector2 copy() const"),
+    ("Vector2::toString", "method", "math", "vector2-methods", "std::string toString() const"),
+    ("Rect", "type", "math", "rect", "struct Rect { Vector2 pos; float width; float height; }"),
+    ("Rect::Rect", "method", "math", "rect", "Rect() · Rect(float x, float y, float width, float height) · Rect(Vector2 pos, float width, float height)"),
+    ("Rect::left", "method", "math", "rect", "float left() const"),
+    ("Rect::right", "method", "math", "rect", "float right() const"),
+    ("Rect::top", "method", "math", "rect", "float top() const"),
+    ("Rect::bottom", "method", "math", "rect", "float bottom() const"),
+    ("Rect::center", "method", "math", "rect", "Vector2 center() const"),
+    ("Rect::contains", "method", "math", "rect", "bool contains(Vector2 point) const"),
+    ("Rect::intersects", "method", "math", "rect", "bool intersects(const Rect& other) const"),
+    ("Rect::getX", "method", "math", "rect", "float getX() const"),
+    ("Rect::getY", "method", "math", "rect", "float getY() const"),
+    ("Rect::getPos", "method", "math", "rect", "const Vector2& getPos() const"),
+    ("Rect::getWidth", "method", "math", "rect", "float getWidth() const"),
+    ("Rect::getHeight", "method", "math", "rect", "float getHeight() const"),
+    ("Rect::setX", "method", "math", "rect", "Rect& setX(float x)"),
+    ("Rect::setY", "method", "math", "rect", "Rect& setY(float y)"),
+    ("Rect::setPos", "method", "math", "rect", "Rect& setPos(float x, float y) · Rect& setPos(Vector2 pos)"),
+    ("Rect::setWidth", "method", "math", "rect", "Rect& setWidth(float width)"),
+    ("Rect::setHeight", "method", "math", "rect", "Rect& setHeight(float height)"),
+    ("Rect::setSize", "method", "math", "rect", "Rect& setSize(float width, float height)"),
 ]
 
 
@@ -1035,15 +1245,15 @@ def page_api(d, link):
     d.raw(f'<div class="api-filter"><input type="search" id="api-filter" placeholder="{label}" aria-label="{label}" autocomplete="off" spellcheck="false"><span id="api-count"></span></div>')
     d.h2("all", "All functions and types", "Az összes függvény és típus")
     rows = []
-    for name, kind, slug, anchor in sorted(API_ENTRIES, key=lambda e: e[0].lower()):
-        badge = platform_badge(d.lang) if name in MAC_ONLY_API else ""
-        rows.append([f'<a href="{link(slug)}#{anchor}"><code>{html.escape(name)}</code></a>{badge}',
+    for name, kind, slug, anchor, sig in sorted(API_ENTRIES, key=lambda e: e[0].lower()):
+        badge = platform_badge(d.lang) if name in MAC_ONLY_API or name.startswith(("DisplayMetrics", "MenuData", "MenuItemData")) else ""
+        rows.append([f'<a href="{link(slug)}#{anchor}"><code>{html.escape(name)}</code></a>{badge}'
+                     f'<code class="api-sig">{html.escape(sig)}</code>',
                      API_KINDS[kind], titles[slug]])
     d.parts.append('<div id="api-table">')
     d.table(["Name", "Kind", "Topic"], ["Név", "Fajta", "Téma"], rows)
     d.parts.append('</div>')
-    d.p('<span id="api-empty" hidden>' + d.T("Nothing matches. Try the search in the header.", "Nincs találat. Próbáld a fejlécben lévő keresést.") + '</span>',
-        '<span id="api-empty" hidden>' + d.T("Nothing matches. Try the search in the header.", "Nincs találat. Próbáld a fejlécben lévő keresést.") + '</span>')
+    d.p('<span id="api-empty" hidden>' + d.T("Nothing matches. Try the search in the header.", "Nincs találat. Próbáld a fejlécben lévő keresést.") + '</span>', None)
 
 
 PAGE_FUNCS = {
@@ -1207,25 +1417,32 @@ SEO = {
 ALL_SLUGS = ["home", "docs"] + [s for s, _, _ in DOC_PAGES] + ["examples", "changelog"]
 
 
-def abs_url(lang, slug):
-    path = page_path(lang, slug)
+def clean_path(path):
+    """docs/window.html -> docs/window, hu/index.html -> hu/. GitHub Pages serves
+    window.html for /docs/window and index.html for a folder."""
     if path.endswith("index.html"):
-        path = path[: -len("index.html")]
-    return SITE_URL + path
+        return path[: -len("index.html")]
+    if path.endswith(".html"):
+        return path[: -len(".html")]
+    return path
+
+
+def abs_url(lang, slug):
+    return SITE_URL + clean_path(page_path(lang, slug))
 
 
 def seo_for(lang, slug):
     t_en, t_hu, d_en, d_hu = SEO[slug]
-    return (t_en, d_en) if lang == "en" else (t_hu, d_hu)
+    return tr(lang, t_en, t_hu), tr(lang, d_en, d_hu)
 
 
 def short_title(lang, slug):
     for s, en, hu in DOC_PAGES:
         if s == slug:
-            return en if lang == "en" else hu
+            return tr(lang, en, hu)
     names = {"home": ("MacEngine", "MacEngine"), "docs": ("Docs", "Dokumentáció"),
              "examples": ("Examples", "Példák"), "changelog": ("What’s new", "Újdonságok")}
-    return names[slug][0 if lang == "en" else 1]
+    return tr(lang, *names[slug])
 
 
 def breadcrumb(lang, slug):
@@ -1259,15 +1476,15 @@ def faq_entities(body):
 
 
 def jsonld(lang, slug, title, description, body):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     url = abs_url(lang, slug)
-    in_lang = "en" if lang == "en" else "hu"
+    in_lang = lang
     website = {
         "@type": "WebSite",
         "@id": SITE_URL + "#website",
         "name": "MacEngine",
         "url": SITE_URL,
-        "inLanguage": ["en", "hu"],
+        "inLanguage": LANGS,
         "potentialAction": {
             "@type": "SearchAction",
             "target": {"@type": "EntryPoint", "urlTemplate": abs_url(lang, "docs") + "?q={search_term_string}"},
@@ -1339,13 +1556,13 @@ def build_sitemap():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for slug in ALL_SLUGS:
-        for lang in ("en", "hu"):
+        for lang in LANGS:
             prio = "1.0" if slug == "home" else ("0.8" if slug in ("docs", "getting-started", "examples") else "0.6")
             lines.append("  <url>")
             lines.append(f"    <loc>{abs_url(lang, slug)}</loc>")
             lines.append(f"    <lastmod>{BUILD_DATE}</lastmod>")
             lines.append(f"    <priority>{prio}</priority>")
-            for alt in ("en", "hu"):
+            for alt in LANGS:
                 lines.append(f'    <xhtml:link rel="alternate" hreflang="{alt}" href="{abs_url(alt, slug)}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{abs_url("en", slug)}"/>')
             lines.append("  </url>")
@@ -1367,7 +1584,7 @@ def build_manifest():
         "name": "MacEngine",
         "short_name": "MacEngine",
         "description": SEO["home"][2],
-        "start_url": "./index.html",
+        "start_url": "./",
         "display": "browser",
         "background_color": "#0a0d1b",
         "theme_color": "#0a0d1b",
@@ -1390,7 +1607,7 @@ def build_llms():
               f"- [Examples]({abs_url('en', 'examples')}): {SEO['examples'][2]}",
               f"- [What's new]({abs_url('en', 'changelog')}): {SEO['changelog'][2]}",
               f"- [Source code]({REPO})",
-              f"- [Hungarian version]({abs_url('hu', 'home')})", ""]
+              ] + [f"- [{LANG_NAMES[l]} version]({abs_url(l, 'home')})" for l in LANGS if l != "en"] + [""]
     return "llms.txt", "\n".join(lines)
 
 
@@ -1409,7 +1626,7 @@ TOP_VIDEO = {"sprites": "sprites", "examples": "pong"}
 
 
 def video(name, w, h, alt, lang):
-    label = "English" if lang == "en" else "Magyar"
+    label = LANG_NAMES[lang]
     return (f'<video src="{{ASSETS}}video/{name}.mp4" poster="{{ASSETS}}video/{name}.webp" width="{w}" height="{h}" '
             f'style="aspect-ratio: {w} / {h}" muted loop playsinline preload="none" data-autoplay aria-label="{html.escape(alt)}" title="{html.escape(alt)}">'
             f'<track kind="captions" src="{{ASSETS}}video/{name}.{lang}.vtt" srclang="{lang}" label="{label}"></video>')
@@ -1419,7 +1636,8 @@ def build_video_captions():
     files = []
     for name, (seconds, en, hu) in VIDEO_CAPTIONS.items():
         end = f"00:00:{seconds:06.3f}"
-        for lang, text in (("en", en), ("hu", hu)):
+        for lang in LANGS:
+            text = tr(lang, en, hu)
             files.append((f"assets/video/{name}.{lang}.vtt", f"WEBVTT\n\n00:00:00.000 --> {end}\n{text}\n"))
     return files
 
@@ -1433,7 +1651,7 @@ def rel_prefix(path):
 
 
 def page_path(lang, slug):
-    base = "" if lang == "en" else "hu/"
+    base = "" if lang == "en" else f"{lang}/"
     if slug == "home":
         return base + "index.html"
     if slug == "docs":
@@ -1445,21 +1663,36 @@ def page_path(lang, slug):
 
 def href(from_path, to_path):
     prefix = rel_prefix(from_path)
-    return prefix + to_path
+    return (prefix + clean_path(to_path)) or "./"
+
+
+CURRENT_ATTR = ' aria-current="true"'
 
 
 def layout(lang, slug, path, title, description, body, active):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     A = rel_prefix(path) + "assets/"
-    other = "hu" if lang == "en" else "en"
-    other_path = page_path(other, slug)
     home = href(path, page_path(lang, "home"))
     docs = href(path, page_path(lang, "docs"))
     start = href(path, page_path(lang, "getting-started"))
-    en_link = href(path, page_path("en", slug))
-    hu_link = href(path, page_path("hu", slug))
-    switch = (f'<span aria-current="true">EN</span><a href="{hu_link}" hreflang="hu" lang="hu">HU</a>' if lang == "en"
-              else f'<a href="{en_link}" hreflang="en" lang="en">EN</a><span aria-current="true">HU</span>')
+    lang_items = "".join(
+        f'<li><a href="{href(path, page_path(l, slug))}" hreflang="{l}" lang="{l}" title="{LANG_NAMES[l]}"'
+        f'{" aria-current=\"true\"" if l == lang else ""}><span class="lang-code">{l.upper()}</span>{LANG_NAMES[l]}</a></li>'
+        for l in LANGS)
+    switch = (f'<details class="lang-menu"><summary aria-label="{T("Language", "Nyelv")}: {LANG_NAMES[lang]}" title="{T("Language", "Nyelv")}">'
+              f'{icon("globe")}<span>{lang.upper()}</span>{icon("chevron")}</summary>'
+              f'<ul class="lang-list">{lang_items}</ul></details>')
+    ui = {
+        "copy": T("Copy", "Másolás"), "copied": T("Copied", "Másolva"),
+        "types": {"page": T("Page", "Oldal"), "section": T("Topic", "Téma"), "api": T("API", "Függvény"),
+                  "example": T("Example", "Példa"), "faq": T("FAQ", "GYIK"), "release": T("Release", "Kiadás")},
+        "groups": [T("Exact match", "Pontos találat"), T("Topics", "Témák"), T("More results", "További találatok")],
+        "try": T("Try: ", "Próbáld ki: "),
+        "suggestions": T("position|collision|animation|load image|sound|text|mouse|keyboard|camera|Vector2|DrawText|install",
+                         "pozíció|ütközés|animáció|kép betöltése|hang|szöveg|egér|billentyű|kamera|Vector2|DrawText|telepítés").split("|"),
+        "themeDark": T("Switch to dark mode", "Váltás sötét módra"), "themeLight": T("Switch to light mode", "Váltás világos módra"),
+    }
+    ui_json = json.dumps(ui, ensure_ascii=False).replace("</", "<\\/")
 
     def cur(name):
         return ' aria-current="page"' if active == name else ""
@@ -1476,15 +1709,14 @@ def layout(lang, slug, path, title, description, body, active):
     alternates = ""
     if canonical:
         alternates = (f'<link rel="canonical" href="{canonical}">\n'
-                      f'<link rel="alternate" hreflang="en" href="{abs_url("en", slug)}">\n'
-                      f'<link rel="alternate" hreflang="hu" href="{abs_url("hu", slug)}">\n'
-                      f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", slug)}">\n'
+                      + "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(l, slug)}">\n' for l in LANGS)
+                      + f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", slug)}">\n'
                       f'<meta property="og:url" content="{canonical}">\n'
                       + jsonld(lang, slug, title, description, body))
     examples = href(path, page_path(lang, "examples"))
     changelog = href(path, page_path(lang, "changelog"))
     return f"""<!DOCTYPE html>
-<html lang="{lang}" data-root="{root}" data-lang-root="{root}{'' if lang == 'en' else 'hu/'}" data-search-index="{A}js/search-{lang}.js">
+<html lang="{lang}" data-root="{root}" data-lang-root="{root}{'' if lang == 'en' else lang + '/'}" data-search-index="{A}js/search-{lang}.js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1492,13 +1724,14 @@ def layout(lang, slug, path, title, description, body, active):
 <meta name="description" content="{html.escape(description)}">
 <meta name="author" content="{AUTHOR}">
 <meta name="theme-color" content="#0a0d1b">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>try{{if(localStorage.getItem("theme")==="light"){{document.documentElement.setAttribute("data-theme","light");document.querySelector('meta[name="theme-color"]').content="#f6f7fb"}}}}catch(e){{}}</script>
 <meta property="og:site_name" content="MacEngine">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(description)}">
 <meta property="og:type" content="{og_type}">
-<meta property="og:locale" content="{T("en_US", "hu_HU")}">
-<meta property="og:locale:alternate" content="{T("hu_HU", "en_US")}">
+<meta property="og:locale" content="{LOCALES[lang]}">
+{"".join(f'<meta property="og:locale:alternate" content="{LOCALES[l]}">' for l in LANGS if l != lang)}
 <meta property="og:image" content="{SITE_URL}assets/img/og-{lang}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -1529,7 +1762,10 @@ def layout(lang, slug, path, title, description, body, active):
       <a href="{RELEASE}">{T("Download", "Letöltés")}</a>
       <a href="{REPO}">GitHub</a>
       <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="{T("Search", "Keresés")}">{icon("search")}<span>{T("Search", "Keresés")}</span><kbd>⌘K</kbd></button>
-      <div class="lang-switch" aria-label="{T("Language", "Nyelv")}">{switch}</div>
+      <div class="header-tools">
+        <button class="theme-btn" type="button" aria-label="{T("Switch to light mode", "Váltás világos módra")}" title="{T("Switch to light mode", "Váltás világos módra")}">{icon("sun")}{icon("moon")}</button>
+        {switch}
+      </div>
     </nav>
   </div>
 </header>
@@ -1558,6 +1794,7 @@ def layout(lang, slug, path, title, description, body, active):
     <p class="search-hint">{T("Type a function name or a topic, e.g. <code>DrawText</code> or “sound”.", "Írj be egy függvénynevet vagy témát, pl. <code>DrawText</code> vagy „hang”.")}</p>
   </div>
 </div>
+<script type="application/json" id="ui-strings">{ui_json}</script>
 <script src="{A}js/main.js" defer></script>
 </body>
 </html>
@@ -1565,7 +1802,7 @@ def layout(lang, slug, path, title, description, body, active):
 
 
 def sidebar(lang, path, current):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     items = []
     for slug, en, hu in DOC_PAGES:
         c = ' aria-current="page"' if slug == current else ""
@@ -1584,7 +1821,7 @@ def sidebar(lang, path, current):
 
 
 def build_doc(lang, slug, en_title, hu_title, index):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     path = page_path(lang, slug)
     d = Doc(lang)
     link = (lambda s: href(path, page_path(lang, s)))
@@ -1620,7 +1857,7 @@ def build_doc(lang, slug, en_title, hu_title, index):
 
 
 def build_docs_index(lang):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     path = page_path(lang, "docs")
     cards = []
     for slug, en, hu in DOC_PAGES:
@@ -1638,7 +1875,7 @@ def build_docs_index(lang):
 <p class="intro">{intro}</p>
 <h2 class="visually-hidden">{T("Topics", "Témák")}</h2>
 <div class="docs-cards">{"".join(cards)}</div>
-{note(T('<strong>Platform</strong><p>Parts marked with ' + platform_badge("en") + ' use features that only macOS has. Windows support comes in 0.4.</p>', '<strong>Platform</strong><p>A ' + platform_badge("hu") + ' jelölésű részek olyan dolgokat használnak, amik csak macOS-en vannak. A Windows támogatás a 0.4-ben jön.</p>'))}
+{note(T('<strong>Platform</strong><p>Parts marked with {badge} use features that only macOS has. Work on Windows support has started, it comes in 0.4.</p>', '<strong>Platform</strong><p>A {badge} jelölésű részek olyan dolgokat használnak, amik csak macOS-en vannak. A Windows támogatás már készül, a 0.4-ben jön.</p>').replace("{badge}", platform_badge(lang)))}
 {note(T('<strong>Version</strong><p>These docs are for MacEngine ' + VERSION + '. The API may still change before 1.0.</p>', '<strong>Verzió</strong><p>Ez a dokumentáció a MacEngine ' + VERSION + ' verzióhoz készült. Az API az 1.0 előtt még változhat.</p>'))}
 </main>
 </div>"""
@@ -1648,7 +1885,7 @@ def build_docs_index(lang):
 
 
 def build_home(lang):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     path = page_path(lang, "home")
     L = (lambda s: href(path, page_path(lang, s)))
 
@@ -1792,7 +2029,7 @@ cmake --build build
       <li><span class="ver">0.1</span><p>{T("Window, shapes, textures, text, camera, keyboard and mouse input", "Ablak, alakzatok, textúrák, szöveg, kamera, billentyűzet és egér")}</p></li>
       <li><span class="ver">0.2</span><p>{T("Sound effects, text input", "Hangeffektek, szövegbevitel")}</p></li>
       <li class="current"><span class="ver">0.3</span><span class="tag now">{T("current", "jelenlegi")}</span><p>{T("Sprites, sprite sheets and animated sprites", "Sprite-ok, sprite sheetek és animált sprite-ok")}</p></li>
-      <li class="planned"><span class="ver">0.4</span><span class="tag">{T("planned", "tervezett")}</span><p>{T("Windows support with an OpenGL renderer. The name stays MacEngine.", "Windows támogatás OpenGL rendererrel. A név marad MacEngine.")}</p></li>
+      <li class="started"><span class="ver">0.4</span><span class="tag started">{T("in progress", "elkezdve")}</span><p>{T("Windows support with an OpenGL renderer. The name stays MacEngine.", "Windows támogatás OpenGL rendererrel. A név marad MacEngine.")}</p></li>
       <li class="later"><span class="ver">{T("Later", "Később")}</span><p>{T("Gamepad support, texture filter choice (nearest / linear), tilemaps, a debug view for loaded textures, sounds and sprites, maybe Linux support and audio streaming", "Kontroller támogatás, textúraszűrés választása (nearest / linear), tilemapek, hibakereső nézet a betöltött textúrákhoz, hangokhoz és sprite-okhoz, talán Linux támogatás és hangstreamelés")}</p></li>
     </ul>
   </div>
@@ -1872,8 +2109,8 @@ EXAMPLES = [
     {
         "id": "name-input", "file": "name-input.cpp",
         "title": ("Name input", "Névbeírás"),
-        "desc": ("A text box for the player’s name with a blinking cursor and a letter limit. Works with accented letters. Text input, UTF-8 helpers and centered text with <code>MeasureText</code>.",
-                 "Szövegmező a játékos nevéhez, villogó kurzorral és betűlimittel. Az ékezetes betűk is működnek. Szövegbevitel, UTF-8 segédfüggvények és középre igazított szöveg a <code>MeasureText</code>-tel."),
+        "desc": ("A text box for the player’s name with a blinking cursor and a letter limit. Hungarian accented letters work too (the built-in font has no other accented letters). Text input, UTF-8 helpers and centered text with <code>MeasureText</code>.",
+                 "Szövegmező a játékos nevéhez, villogó kurzorral és betűlimittel. A magyar ékezetes betűk is működnek (más ékezetes betű nincs a beépített betűtípusban). Szövegbevitel, UTF-8 segédfüggvények és középre igazított szöveg a <code>MeasureText</code>-tel."),
         "controls": [(("type", "gépelés"), ("name", "név")), ("<kbd>Backspace</kbd>", ("delete", "törlés")), ("<kbd>Enter</kbd>", ("done", "kész")), ("<kbd>Esc</kbd>", ("back", "vissza"))],
         "needs": None,
         "docs": ["input", "drawing"],
@@ -1898,7 +2135,7 @@ def example_source(ex):
 
 
 def build_examples(lang):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     path = page_path(lang, "examples")
     d = Doc(lang)
     L = (lambda s: href(path, page_path(lang, s)))
@@ -1907,7 +2144,7 @@ def build_examples(lang):
     d.p(f'Each example is one <code>main.cpp</code>. Put it in a folder with this <code>CMakeLists.txt</code>, then build it like in <a href="{L("getting-started")}#first-program">Getting started</a>. Every example builds with MacEngine {VERSION}. The ZIP button gives you a ready folder with the code, the <code>CMakeLists.txt</code> and any images it needs.',
         f'Minden példa egyetlen <code>main.cpp</code>. Tedd egy mappába ezzel a <code>CMakeLists.txt</code>-vel, és fordítsd le úgy, mint az <a href="{L("getting-started")}#first-program">Első lépések</a> oldalon. Minden példa lefordul a MacEngine {VERSION} verzióval. A ZIP gombbal egy kész mappát kapsz a kóddal, a <code>CMakeLists.txt</code>-vel és a szükséges képekkel.')
     d.code(EXAMPLE_CMAKE, "cmake", "CMakeLists.txt")
-    d.parts.append(f'<p><a class="btn btn-secondary btn-small" href="{{ROOT}}examples/CMakeLists.txt" download>{icon("download")}CMakeLists.txt</a></p>')
+    d.parts.append(f'<p><a class="btn btn-secondary btn-small" href="{{ROOT}}downloads/CMakeLists.txt" download>{icon("download")}CMakeLists.txt</a></p>')
 
     for ex in EXAMPLES:
         d.h2(ex["id"], *ex["title"])
@@ -1927,10 +2164,10 @@ def build_examples(lang):
             d.raw(f'<figure class="asset-preview"><img src="{{ASSETS}}img/{preview}" alt="{asset}" loading="lazy">'
                   f'<figcaption><code>{asset}</code> · {T(*caption)}</figcaption></figure>')
         d.code(example_source(ex), "cpp", "main.cpp")
-        buttons = [f'<a class="btn btn-primary btn-small" href="{{ROOT}}examples/{ex["id"]}.zip" download>{icon("download")}{T("Download everything (ZIP)", "Minden letöltése (ZIP)")}</a>',
-                   f'<a class="btn btn-secondary btn-small" href="{{ROOT}}examples/{ex["id"]}/main.cpp" download="main.cpp">{icon("download")}main.cpp</a>']
+        buttons = [f'<a class="btn btn-primary btn-small" href="{{ROOT}}downloads/{ex["id"]}.zip" download>{icon("download")}{T("Download everything (ZIP)", "Minden letöltése (ZIP)")}</a>',
+                   f'<a class="btn btn-secondary btn-small" href="{{ROOT}}downloads/{ex["id"]}/main.cpp" download="main.cpp">{icon("download")}main.cpp</a>']
         for asset, _, _ in ex.get("assets", []):
-            buttons.append(f'<a class="btn btn-secondary btn-small" href="{{ROOT}}examples/{ex["id"]}/{asset}" download="{asset}">{icon("download")}{asset}</a>')
+            buttons.append(f'<a class="btn btn-secondary btn-small" href="{{ROOT}}downloads/{ex["id"]}/{asset}" download="{asset}">{icon("download")}{asset}</a>')
         d.parts.append('<p class="download-row">' + "".join(buttons) + '</p>')
 
     title = T("Examples", "Példák")
@@ -1986,15 +2223,33 @@ EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Au
              "October", "November", "December"]
 
 
+MONTHS = {
+    "en": EN_MONTHS,
+    "hu": HU_MONTHS,
+    "de": ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+    "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+    "it": ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    "pl": ["stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+}
+
+
 def nice_date(lang, iso):
     y, m, dd = (int(x) for x in iso.split("-"))
+    month = MONTHS[lang][m - 1]
     if lang == "en":
-        return f"{EN_MONTHS[m - 1]} {dd}, {y}"
-    return f"{y}. {HU_MONTHS[m - 1]} {dd}."
+        return f"{month} {dd}, {y}"
+    if lang == "hu":
+        return f"{y}. {month} {dd}."
+    if lang == "de":
+        return f"{dd}. {month} {y}"
+    if lang == "es":
+        return f"{dd} de {month} de {y}"
+    return f"{dd} {month} {y}"
 
 
 def build_changelog(lang):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     path = page_path(lang, "changelog")
     d = Doc(lang)
     L = (lambda s: href(path, page_path(lang, s)))
@@ -2008,15 +2263,15 @@ def build_changelog(lang):
         d.ul(rel["items"])
         d.parts.append(f'<p class="release-links"><a href="{REPO}/releases/tag/v{rel["version"]}">{T("Release on GitHub", "Kiadás a GitHubon")} →</a>'
                        f'<a href="{L(rel["docs"])}">{T("Docs", "Dokumentáció")} →</a></p>')
-    d.note(T("<strong>Coming next</strong><p>0.4 will add Windows support with an OpenGL renderer. The name stays MacEngine.</p>",
-             "<strong>Ezután jön</strong><p>A 0.4 Windows támogatást hoz OpenGL rendererrel. A név marad MacEngine.</p>"), "", "tip")
+    d.note("<strong>Coming next</strong><p>Work on 0.4 has started. It adds Windows support with an OpenGL renderer. The name stays MacEngine.</p>",
+           "<strong>Ezután jön</strong><p>A 0.4 fejlesztése már elkezdődött. Windows támogatást hoz OpenGL rendererrel. A név marad MacEngine.</p>", "tip")
     title = T("What’s new", "Újdonságok")
     intro = T("Every MacEngine release, newest first.", "Az összes MacEngine kiadás, a legújabb van felül.")
     return path, simple_page(lang, "changelog", path, title, intro, d, "changelog")
 
 
 def simple_page(lang, slug, path, title, intro, d, active):
-    T = (lambda en, hu: en if lang == "en" else hu)
+    T = make_T(lang)
     toc_items = "".join(
         f'<li class="{"sub" if lvl == "h3" else ""}"><a href="#{i}">{t}</a></li>' for lvl, i, t in d.toc)
     toc = f'<aside class="docs-toc"><nav aria-label="{T("On this page", "Ezen az oldalon")}"><p class="nav-title">{T("On this page", "Ezen az oldalon")}</p><ul>{toc_items}</ul></nav></aside>'
@@ -2066,7 +2321,7 @@ def index_page(path, content):
     main_html = re.sub(r'<div class="breadcrumb">.*?</div>', "", main_html, flags=re.S)
     main_html = re.sub(r'<nav class="pager".*?</nav>', "", main_html, flags=re.S)
     page_title = strip_tags(re.search(r"<h1[^>]*>(.*?)</h1>", main_html, re.S).group(1))
-    rel = path.split("/", 1)[1] if path.startswith("hu/") else path
+    rel = path.split("/", 1)[1] if path.split("/", 1)[0] in LANGS else path
     slug = page_slug(rel)
     kind = {"examples": "example", "faq": "faq", "changelog": "release"}.get(slug, "section")
 
@@ -2082,10 +2337,10 @@ def index_page(path, content):
         heading = strip_tags(h.group(4))
         text = strip_tags(chunk)
         if level == "h1":
-            entries.append({"t": "page", "p": page_title, "h": page_title, "u": rel, "x": text[:400], "k": ""})
+            entries.append({"t": "page", "p": page_title, "h": page_title, "u": clean_path(rel) or "./", "x": text[:400], "k": ""})
             continue
         keywords = SECTION_KEYWORDS.get(f"{slug}#{anchor}", "")
-        url = f"{rel}#{anchor}"
+        url = f"{clean_path(rel)}#{anchor}"
         if slug != "api":
             entries.append({"t": kind, "p": page_title, "h": heading, "u": url, "x": text[:1500], "k": keywords})
 
@@ -2143,12 +2398,11 @@ def build_404():
   <p class="not-found-code">404</p>
   <h1>Page not found</h1>
   <p>This page does not exist, or it has moved.</p>
-  <p lang="hu" class="not-found-hu">Ez az oldal nem létezik, vagy elköltözött.</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="index.html">Home</a>
-    <a class="btn btn-secondary" href="docs/index.html">Docs</a>
-    <a class="btn btn-secondary" href="hu/index.html" lang="hu">Magyar főoldal</a>
+    <a class="btn btn-primary" href="./">Home</a>
+    <a class="btn btn-secondary" href="docs/">Docs</a>
   </div>
+  <p class="not-found-langs">{" · ".join(f'<a href="{l}/" lang="{l}" hreflang="{l}">{LANG_NAMES[l]}</a>' for l in LANGS if l != "en")}</p>
 </main>
 </body>
 </html>
@@ -2157,7 +2411,7 @@ def build_404():
 
 def main():
     pages = []
-    for lang in ("en", "hu"):
+    for lang in LANGS:
         lang_pages = [build_home(lang), build_docs_index(lang), build_examples(lang), build_changelog(lang)]
         for i, (slug, en, hu) in enumerate(DOC_PAGES):
             lang_pages.append(build_doc(lang, slug, en, hu, i))
@@ -2175,11 +2429,11 @@ def main():
     pages += build_video_captions()
     # Google Search Console ownership check. Keep this file, or the site loses its verified status.
     pages.append((GOOGLE_VERIFICATION, f"google-site-verification: {GOOGLE_VERIFICATION}"))
-    pages.append(("examples/CMakeLists.txt", EXAMPLE_CMAKE + "\n"))
+    pages.append(("downloads/CMakeLists.txt", EXAMPLE_CMAKE + "\n"))
     import runpy
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_assets.py"))
     for ex in EXAMPLES:
-        pages.append((f"examples/{ex['id']}/main.cpp", example_source(ex) + "\n"))
+        pages.append((f"downloads/{ex['id']}/main.cpp", example_source(ex) + "\n"))
     for path, content in pages:
         full = os.path.join(OUT, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -2189,21 +2443,21 @@ def main():
 
     import zipfile
     for ex in EXAMPLES:
-        folder = os.path.join(OUT, "examples", ex["id"])
+        folder = os.path.join(OUT, "downloads", ex["id"])
         # Fixed timestamps, so the ZIP only changes (in git too) when its content changes.
         def add(z, name, data):
             info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o644 << 16
             z.writestr(info, data)
-        with zipfile.ZipFile(os.path.join(OUT, "examples", ex["id"] + ".zip"), "w", zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(os.path.join(OUT, "downloads", ex["id"] + ".zip"), "w", zipfile.ZIP_DEFLATED) as z:
             add(z, f"{ex['id']}/CMakeLists.txt", EXAMPLE_CMAKE + "\n")
             with open(os.path.join(folder, "main.cpp"), "rb") as f:
                 add(z, f"{ex['id']}/main.cpp", f.read())
             for asset, _, _ in ex.get("assets", []):
                 with open(os.path.join(folder, asset), "rb") as f:
                     add(z, f"{ex['id']}/{asset}", f.read())
-        print("wrote", f"examples/{ex['id']}.zip")
+        print("wrote", f"downloads/{ex['id']}.zip")
 
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_og.py"))
     runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_media.py"))
@@ -2223,6 +2477,7 @@ def main():
                 big.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, "assets", "img", f"icon-{size}.png"), optimize=True)
     add_link_titles()
     add_cache_busting()
+    i18n.write_report()
 
 
 LINK_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.S)
@@ -2266,7 +2521,7 @@ def add_link_titles():
             return T(f"Download MacEngine {VERSION} from GitHub", f"MacEngine {VERSION} letöltése a GitHubról")
         m = re.search(r"/releases/tag/v([0-9.]+)", url)
         if m:
-            return T(f"MacEngine {m.group(1)} release on GitHub", f"A MacEngine {m.group(1)} kiadás a GitHubon")
+            return T("MacEngine {} release on GitHub", "A MacEngine {} kiadás a GitHubon").format(m.group(1))
         if url.startswith(ISSUES):
             return T("Report a bug or suggest a feature on GitHub", "Hibajelentés vagy ötlet beküldése a GitHubon")
         if url.endswith("/LICENSE"):
@@ -2276,10 +2531,10 @@ def add_link_titles():
         if "font8x8" in url:
             return T("font8x8, the public domain font MacEngine's text is based on", "font8x8, a közkincs betűtípus, amin a MacEngine szövege alapul")
         host = re.sub(r"^https?://", "", url).split("/")[0]
-        return T(f"Opens {host}", f"Megnyitja: {host}")
+        return T("Opens {}", "Megnyitja: {}").format(host)
 
     def link_title(src_rel, href, inner, attrs, info):
-        T = (lambda en, hu: en if info["lang"] == "en" else hu)
+        T = make_T(info["lang"])
         text = " ".join(strip_tags(inner).split())
         cls = re.search(r'class="([^"]*)"', attrs)
         cls = cls.group(1) if cls else ""
@@ -2287,7 +2542,7 @@ def add_link_titles():
             return T("Skip to the main content", "Ugrás a fő tartalomhoz")
         if "heading-anchor" in cls:
             heading = info["ids"].get(href.lstrip("#"), "")
-            return T(f"Link to this section: {heading}", f"Hivatkozás erre a szakaszra: {heading}")
+            return T("Link to this section: {}", "Hivatkozás erre a szakaszra: {}").format(heading)
         if href.startswith(SITE_URL):
             href = href[len(SITE_URL):] or "index.html"
             if href.endswith("/"):
@@ -2302,29 +2557,31 @@ def add_link_titles():
         target, _, anchor = href.partition("#")
         if not target:
             heading = info["ids"].get(anchor, text)
-            return T(f"Jump to: {heading}", f"Ugrás ide: {heading}")
+            return T("Jump to: {}", "Ugrás ide: {}").format(heading)
         target_rel = os.path.normpath(os.path.join(src_dir, target))
+        if target.endswith("/") or target in (".", "./"):
+            target_rel = os.path.normpath(os.path.join(target_rel, "index.html"))
+        elif "." not in os.path.basename(target_rel):
+            target_rel += ".html"
         if "download" in attrs or not target_rel.endswith(".html"):
             name = os.path.basename(target_rel)
             m = re.search(r'download="([^"]+)"', attrs)
             if m:
                 name = m.group(1)
             if name.endswith(".zip"):
-                return T(f"Download {name}: the complete example in one folder", f"{name} letöltése: a teljes példa egy mappában")
-            return T(f"Download {name}", f"{name} letöltése")
+                return T("Download {}: the complete example in one folder", "{} letöltése: a teljes példa egy mappában").format(name)
+            return T("Download {}", "{} letöltése").format(name)
         page = pages.get(target_rel)
         if not page:
             return text
         if "brand" in cls:
             return T("MacEngine home page", "MacEngine főoldal")
-        if 'hreflang=' in attrs:
-            return T("Magyar nyelvű változat", "English version of this page") if info["lang"] == "en" else T("Magyar nyelvű változat", "Az oldal angol nyelvű változata")
         if anchor and anchor in page["ids"]:
             return f"{page['ids'][anchor]} · {page['h1'] or page['title']}"
         return page["title"]
 
     for rel, info in pages.items():
-        T = (lambda en, hu, lang=info["lang"]: en if lang == "en" else hu)
+        T = make_T(info["lang"])
 
         def fix_link(m, rel=rel, info=info):
             attrs, inner = m.group(1), m.group(2)
@@ -2359,12 +2616,12 @@ def add_cache_busting():
     right away instead of an old cached copy."""
     import hashlib
     versions = {}
-    for rel in ("css/style.css", "css/mobile.css", "js/main.js", "js/search-en.js", "js/search-hu.js"):
+    for rel in ["css/style.css", "css/mobile.css", "js/main.js"] + [f"js/search-{l}.js" for l in LANGS]:
         with open(os.path.join(OUT, "assets", rel), "rb") as f:
             versions[rel] = hashlib.sha1(f.read()).hexdigest()[:10]
-    pattern = re.compile(r'assets/(css/style\.css|css/mobile\.css|js/main\.js|js/search-(?:en|hu)\.js)(\?v=[0-9a-f]+)?"')
+    pattern = re.compile(r'assets/(css/style\.css|css/mobile\.css|js/main\.js|js/search-[a-z]{2}\.js)(\?v=[0-9a-f]+)?"')
     for folder, _, files in os.walk(OUT):
-        if "/_build" in folder or "/examples" in folder:
+        if "/_build" in folder or "/downloads" in folder:
             continue
         for name in files:
             if not name.endswith(".html"):

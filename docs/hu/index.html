@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hu" data-root="../" data-lang-root="../hu/" data-search-index="../assets/js/search-hu.js?v=a537f6420a">
+<html lang="hu" data-root="../" data-lang-root="../hu/" data-search-index="../assets/js/search-hu.js?v=e02dd15fd1">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,13 +7,14 @@
 <meta name="description" content="Ingyenes, nyílt forráskódú 2D játékkeretrendszer macOS-re. Készíts játékot C++-ban egyszerű függvényekkel: rajzolás, sprite-ok, bemenet, hang.">
 <meta name="author" content="xGetrey">
 <meta name="theme-color" content="#0a0d1b">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.querySelector('meta[name="theme-color"]').content="#f6f7fb"}}catch(e){}</script>
 <meta property="og:site_name" content="MacEngine">
 <meta property="og:title" content="MacEngine – 2D játékkeretrendszer macOS-re, C++-ban">
 <meta property="og:description" content="Ingyenes, nyílt forráskódú 2D játékkeretrendszer macOS-re. Készíts játékot C++-ban egyszerű függvényekkel: rajzolás, sprite-ok, bemenet, hang.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="hu_HU">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="it_IT"><meta property="og:locale:alternate" content="pl_PL"><meta property="og:locale:alternate" content="es_ES">
 <meta property="og:image" content="https://macengine.dev/assets/img/og-hu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,31 +26,39 @@
 <link rel="canonical" href="https://macengine.dev/hu/">
 <link rel="alternate" hreflang="en" href="https://macengine.dev/">
 <link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/">
+<link rel="alternate" hreflang="de" href="https://macengine.dev/de/">
+<link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/">
+<link rel="alternate" hreflang="it" href="https://macengine.dev/it/">
+<link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/">
+<link rel="alternate" hreflang="es" href="https://macengine.dev/es/">
 <link rel="alternate" hreflang="x-default" href="https://macengine.dev/">
 <meta property="og:url" content="https://macengine.dev/hu/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://macengine.dev/#website", "name": "MacEngine", "url": "https://macengine.dev/", "inLanguage": ["en", "hu"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://macengine.dev/hu/docs/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "SoftwareApplication", "@id": "https://macengine.dev/#software", "name": "MacEngine", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "Game engine", "operatingSystem": "macOS 13 or later", "softwareVersion": "0.3.0", "description": "Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.", "url": "https://macengine.dev/", "downloadUrl": "https://github.com/xGetrey/MacEngine/releases/latest", "image": "https://macengine.dev/assets/img/og-en.png", "license": "https://github.com/xGetrey/MacEngine/blob/main/LICENSE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "xGetrey", "url": "https://github.com/xGetrey"}}, {"@type": "SoftwareSourceCode", "name": "MacEngine", "codeRepository": "https://github.com/xGetrey/MacEngine", "programmingLanguage": ["C++", "Objective-C++", "Metal"], "runtimePlatform": "macOS", "license": "https://github.com/xGetrey/MacEngine/blob/main/LICENSE"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://macengine.dev/#website", "name": "MacEngine", "url": "https://macengine.dev/", "inLanguage": ["en", "hu", "de", "fr", "it", "pl", "es"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://macengine.dev/hu/docs/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "SoftwareApplication", "@id": "https://macengine.dev/#software", "name": "MacEngine", "applicationCategory": "DeveloperApplication", "applicationSubCategory": "Game engine", "operatingSystem": "macOS 13 or later", "softwareVersion": "0.3.0", "description": "Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.", "url": "https://macengine.dev/", "downloadUrl": "https://github.com/xGetrey/MacEngine/releases/latest", "image": "https://macengine.dev/assets/img/og-en.png", "license": "https://github.com/xGetrey/MacEngine/blob/main/LICENSE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "xGetrey", "url": "https://github.com/xGetrey"}}, {"@type": "SoftwareSourceCode", "name": "MacEngine", "codeRepository": "https://github.com/xGetrey/MacEngine", "programmingLanguage": ["C++", "Objective-C++", "Metal"], "runtimePlatform": "macOS", "license": "https://github.com/xGetrey/MacEngine/blob/main/LICENSE"}]}</script>
 <link rel="manifest" href="../site.webmanifest">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="../assets/img/favicon-96.png" sizes="96x96">
 <link rel="icon" type="image/png" href="../assets/img/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="../assets/css/style.css?v=b1278a5efe">
-<link rel="stylesheet" href="../assets/css/mobile.css?v=89386ab370" media="(max-width: 1100px), (hover: none)">
+<link rel="stylesheet" href="../assets/css/style.css?v=dc489862f3">
+<link rel="stylesheet" href="../assets/css/mobile.css?v=6e33b9a05f" media="(max-width: 1100px), (hover: none)">
 </head>
 <body>
 <a class="skip-link" href="#main" title="Ugrás a fő tartalomhoz">Ugrás a tartalomra</a>
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="../hu/index.html" title="MacEngine főoldal"><img src="../assets/img/logo-56.webp" width="28" height="28" alt="MacEngine logó">MacEngine <span class="version">v0.3.0</span></a>
+    <a class="brand" href="../hu/" title="MacEngine főoldal"><img src="../assets/img/logo-56.webp" width="28" height="28" alt="MacEngine logó">MacEngine <span class="version">v0.3.0</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü">☰</button>
     <nav class="main-nav" id="main-nav" aria-label="Fő">
-      <a href="../hu/docs/index.html" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
-      <a href="../hu/examples.html" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
-      <a href="../hu/changelog.html" title="MacEngine újdonságok és kiadási jegyzetek">Újdonságok</a>
+      <a href="../hu/docs/" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
+      <a href="../hu/examples" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
+      <a href="../hu/changelog" title="MacEngine újdonságok és kiadási jegyzetek">Újdonságok</a>
       <a href="https://github.com/xGetrey/MacEngine/releases/latest" target="_blank" rel="noopener" title="MacEngine 0.3.0 letöltése a GitHubról (új lapon nyílik meg)">Letöltés</a>
       <a href="https://github.com/xGetrey/MacEngine" target="_blank" rel="noopener" title="A MacEngine forráskódja a GitHubon (új lapon nyílik meg)">GitHub</a>
       <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="Keresés"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Keresés</span><kbd>⌘K</kbd></button>
-      <div class="lang-switch" aria-label="Nyelv"><a href="../index.html" hreflang="en" lang="en" title="Az oldal angol nyelvű változata">EN</a><span aria-current="true">HU</span></div>
+      <div class="header-tools">
+        <button class="theme-btn" type="button" aria-label="Váltás világos módra" title="Váltás világos módra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+        <details class="lang-menu"><summary aria-label="Nyelv: Magyar" title="Nyelv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span>HU</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="../" hreflang="en" lang="en" title="English"><span class="lang-code">EN</span>English</a></li><li><a href="../hu/" hreflang="hu" lang="hu" title="Magyar" aria-current="true"><span class="lang-code">HU</span>Magyar</a></li><li><a href="../de/" hreflang="de" lang="de" title="Deutsch"><span class="lang-code">DE</span>Deutsch</a></li><li><a href="../fr/" hreflang="fr" lang="fr" title="Français"><span class="lang-code">FR</span>Français</a></li><li><a href="../it/" hreflang="it" lang="it" title="Italiano"><span class="lang-code">IT</span>Italiano</a></li><li><a href="../pl/" hreflang="pl" lang="pl" title="Polski"><span class="lang-code">PL</span>Polski</a></li><li><a href="../es/" hreflang="es" lang="es" title="Español"><span class="lang-code">ES</span>Español</a></li></ul></details>
+      </div>
     </nav>
   </div>
 </header>
@@ -57,12 +66,12 @@
 <section class="hero">
   <div class="container">
     <div>
-      <a class="hero-badge" href="../hu/changelog.html" title="MacEngine újdonságok és kiadási jegyzetek"><b>v0.3.0</b> Megérkeztek a sprite-ok és az animáció →</a>
+      <a class="hero-badge" href="../hu/changelog" title="MacEngine újdonságok és kiadási jegyzetek"><b>v0.3.0</b> Megérkeztek a sprite-ok és az animáció →</a>
       <h1>MacEngine<span class="line">2D játékok macOS&#8209;re, C++&#8209;ban.</span></h1>
       <p class="lead">Egy kis játékkeretrendszer Metal rendereléssel. Ablak, rajzolás, bemenet és hang, néhány egyszerű függvénnyel.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="https://github.com/xGetrey/MacEngine/releases/latest" target="_blank" rel="noopener" title="MacEngine 0.3.0 letöltése a GitHubról (új lapon nyílik meg)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Letöltés 0.3.0</a>
-        <a class="btn btn-secondary" href="../hu/docs/getting-started.html" title="MacEngine első lépések: telepítés és az első játékod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Első lépések</a>
+        <a class="btn btn-secondary" href="../hu/docs/getting-started" title="MacEngine első lépések: telepítés és az első játékod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg>Első lépések</a>
         <a class="btn btn-secondary" href="https://github.com/xGetrey/MacEngine" target="_blank" rel="noopener" title="A MacEngine forráskódja a GitHubon (új lapon nyílik meg)"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
       </div>
       <p class="hero-meta">macOS 13+ · Apple Silicon és Intel · C++20 · zlib licenc</p>
@@ -95,31 +104,31 @@
       <h2>Mi van benne</h2>
       <p>Minden, ami egy kis 2D játékhoz kell, és semmi, amit előbb hosszan tanulni kéne.</p>
     </div>
-    <div class="features"><a class="feature" href="../hu/docs/window.html" title="Ablak, fő ciklus, menüsor és FPS – MacEngine dokumentáció">
+    <div class="features"><a class="feature" href="../hu/docs/window" title="Ablak, fő ciklus, menüsor és FPS – MacEngine dokumentáció">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9" cy="6.5" r=".6" fill="currentColor"/></svg></div>
 <h3>Ablak és menüsor</h3>
-<p>Átméretezhető ablak, saját ikon és macOS menük gyorsbillentyűkkel.</p></a><a class="feature" href="../hu/docs/drawing.html" title="Alakzatok, textúrák és szöveg rajzolása C++-ban – MacEngine">
+<p>Átméretezhető ablak, saját ikon és macOS menük gyorsbillentyűkkel.</p></a><a class="feature" href="../hu/docs/drawing" title="Alakzatok, textúrák és szöveg rajzolása C++-ban – MacEngine">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="12" width="8" height="8" rx="1"/><circle cx="16.5" cy="7.5" r="4.5"/><path d="M14 20l3.5-6 3.5 6z"/></svg></div>
 <h3>Alakzatok</h3>
-<p>Téglalapok, körök, vonalak és sokszögek, MSAA élsimítással.</p></a><a class="feature" href="../hu/docs/drawing.html" title="Alakzatok, textúrák és szöveg rajzolása C++-ban – MacEngine">
+<p>Téglalapok, körök, vonalak és sokszögek, MSAA élsimítással.</p></a><a class="feature" href="../hu/docs/drawing" title="Alakzatok, textúrák és szöveg rajzolása C++-ban – MacEngine">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
 <h3>Textúrák és szöveg</h3>
-<p>PNG és JPG képek forgatással és nagyítással. Beépített betűtípus UTF-8-cal.</p></a><a class="feature" href="../hu/docs/sprites.html" title="Sprite-ok, sprite sheetek és animáció C++-ban – MacEngine">
+<p>PNG és JPG képek forgatással és nagyítással. Beépített betűtípus UTF-8-cal.</p></a><a class="feature" href="../hu/docs/sprites" title="Sprite-ok, sprite sheetek és animáció C++-ban – MacEngine">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
 <h3>Sprite-ok és animáció<span class="badge-new">Új</span></h3>
-<p>Sprite sheetek és animált sprite-ok elnevezett klipekkel, sebességgel, ismétléssel.</p></a><a class="feature" href="../hu/docs/input.html" title="Billentyűzet, egér és szövegbevitel C++-ban – MacEngine">
+<p>Sprite sheetek és animált sprite-ok elnevezett klipekkel, sebességgel, ismétléssel.</p></a><a class="feature" href="../hu/docs/input" title="Billentyűzet, egér és szövegbevitel C++-ban – MacEngine">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
 <h3>Bemenet</h3>
-<p>Billentyűk felirat vagy hely szerint, egér, görgetés és UTF-8 szövegbevitel.</p></a><a class="feature" href="../hu/docs/sound.html" title="Hangeffektek lejátszása C++-ban – MacEngine dokumentáció">
+<p>Billentyűk felirat vagy hely szerint, egér, görgetés és UTF-8 szövegbevitel.</p></a><a class="feature" href="../hu/docs/sound" title="Hangeffektek lejátszása C++-ban – MacEngine dokumentáció">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></div>
 <h3>Hang</h3>
-<p>WAV, MP3, AIFF és M4A hangeffektek hangerő-szabályzással.</p></a><a class="feature" href="../hu/docs/camera.html" title="2D kamera: követés, nagyítás, forgatás – MacEngine">
+<p>WAV, MP3, AIFF és M4A hangeffektek hangerő-szabályzással.</p></a><a class="feature" href="../hu/docs/camera" title="2D kamera: követés, nagyítás, forgatás – MacEngine">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/></svg></div>
 <h3>2D kamera</h3>
-<p>Kövesd a játékost, nagyíts és forgass egyetlen struktúrával.</p></a><a class="feature" href="../hu/docs/math.html" title="Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció">
+<p>Kövesd a játékost, nagyíts és forgass egyetlen struktúrával.</p></a><a class="feature" href="../hu/docs/math" title="Vector2 és Rect: vektorok és ütközés – MacEngine dokumentáció">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20L20 4M20 4h-6M20 4v6"/><path d="M4 4v16h16" opacity=".5"/></svg></div>
 <h3>Vector2 és Rect</h3>
-<p>Vektorműveletek, távolság, forgatás és téglalap-ütközés.</p></a><a class="feature" href="../hu/docs/window.html" title="Ablak, fő ciklus, menüsor és FPS – MacEngine dokumentáció">
+<p>Vektorműveletek, távolság, forgatás és téglalap-ütközés.</p></a><a class="feature" href="../hu/docs/window" title="Ablak, fő ciklus, menüsor és FPS – MacEngine dokumentáció">
 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
 <h3>Idő és FPS</h3>
 <p>Delta time, FPS-számláló és célzott képkockasebesség.</p></a></div>
@@ -136,7 +145,7 @@
           <p>Oszd rácsra a sprite sheetet, nevezd el a sorokat klipként, és hívd meg a <code>play()</code>-t. Színezd, tükrözd, forgasd, vagy fordítsd az egér felé a <code>lookAt()</code>-tal.</p>
         </div>
         <div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">AnimatedSprite</span> player = <span class="tok-ty">AnimatedSprite</span>(sheet);</span><span class="ln" style="--i:0">player.<span class="tok-fn">addClip</span>(<span class="tok-str">"idle"</span>, <span class="tok-num">0</span>, <span class="tok-num">5</span>, <span class="tok-num">5.0f</span>);</span><span class="ln" style="--i:0">player.<span class="tok-fn">addClip</span>(<span class="tok-str">"run"</span>, <span class="tok-num">2</span>, <span class="tok-num">5</span>, <span class="tok-num">10.0f</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">if</span> (<span class="tok-fn">IsPhysicalKeyDown</span>(<span class="tok-ty">Key</span>::D)) player.<span class="tok-fn">play</span>(<span class="tok-str">"run"</span>);</span><span class="ln" style="--i:0"><span class="tok-kw">else</span> player.<span class="tok-fn">play</span>(<span class="tok-str">"idle"</span>);</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0">player.<span class="tok-fn">update</span>();</span><span class="ln" style="--i:0">player.<span class="tok-fn">draw</span>({<span class="tok-num">400.0f</span>, <span class="tok-num">300.0f</span>});</span></code></pre></div>
-        <a href="../hu/docs/sprites.html" title="Sprite-ok, sprite sheetek és animáció C++-ban – MacEngine">Tovább a sprite dokumentációhoz →</a>
+        <a href="../hu/docs/sprites" title="Sprite-ok, sprite sheetek és animáció C++-ban – MacEngine">Tovább a sprite dokumentációhoz →</a>
       </div>
       <figure class="media">
         <video src="../assets/video/sprites.mp4" poster="../assets/video/sprites.webp" width="960" height="616" style="aspect-ratio: 960 / 616" muted loop playsinline preload="none" data-autoplay aria-label="Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban" title="Sprite-ok, sprite sheetek és animált sprite-ok a MacEngine 0.3-ban"><track kind="captions" src="../assets/video/sprites.hu.vtt" srclang="hu" label="Magyar"></video>
@@ -167,7 +176,7 @@
         <div class="code-block"><pre><code class="lang-sh"><span class="ln" style="--i:0"><span class="tok-shell">cmake</span> -S . -B build</span><span class="ln" style="--i:0"><span class="tok-shell">cmake</span> --build build</span><span class="ln" style="--i:0"><span class="tok-shell">./build/MyGame</span></span></code></pre></div>
       </div>
     </div>
-    <p style="margin-top:20px"><a href="../hu/docs/getting-started.html" title="MacEngine első lépések: telepítés és az első játékod">Részletes telepítési útmutató →</a></p>
+    <p style="margin-top:20px"><a href="../hu/docs/getting-started" title="MacEngine első lépések: telepítés és az első játékod">Részletes telepítési útmutató →</a></p>
   </div>
 </section>
 
@@ -182,7 +191,7 @@
       <li><span class="ver">0.1</span><p>Ablak, alakzatok, textúrák, szöveg, kamera, billentyűzet és egér</p></li>
       <li><span class="ver">0.2</span><p>Hangeffektek, szövegbevitel</p></li>
       <li class="current"><span class="ver">0.3</span><span class="tag now">jelenlegi</span><p>Sprite-ok, sprite sheetek és animált sprite-ok</p></li>
-      <li class="planned"><span class="ver">0.4</span><span class="tag">tervezett</span><p>Windows támogatás OpenGL rendererrel. A név marad MacEngine.</p></li>
+      <li class="started"><span class="ver">0.4</span><span class="tag started">elkezdve</span><p>Windows támogatás OpenGL rendererrel. A név marad MacEngine.</p></li>
       <li class="later"><span class="ver">Később</span><p>Kontroller támogatás, textúraszűrés választása (nearest / linear), tilemapek, hibakereső nézet a betöltött textúrákhoz, hangokhoz és sprite-okhoz, talán Linux támogatás és hangstreamelés</p></li>
     </ul>
   </div>
@@ -196,9 +205,9 @@
         <p>Hibát találtál, vagy van egy ötleted? <a href="https://github.com/xGetrey/MacEngine/issues" target="_blank" rel="noopener" title="Hibajelentés vagy ötlet beküldése a GitHubon (új lapon nyílik meg)">Nyiss egy issue-t</a>.</p>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="../hu/docs/getting-started.html" title="MacEngine első lépések: telepítés és az első játékod">Első lépések</a>
-        <a class="btn btn-secondary" href="../hu/examples.html" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
-        <a class="btn btn-secondary" href="../hu/docs/index.html" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
+        <a class="btn btn-primary" href="../hu/docs/getting-started" title="MacEngine első lépések: telepítés és az első játékod">Első lépések</a>
+        <a class="btn btn-secondary" href="../hu/examples" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
+        <a class="btn btn-secondary" href="../hu/docs/" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
       </div>
     </div>
   </div>
@@ -211,10 +220,10 @@
       <p>Beépített betűtípus: <a href="https://github.com/dhepper/font8x8" target="_blank" rel="noopener" title="font8x8, a közkincs betűtípus, amin a MacEngine szövege alapul (új lapon nyílik meg)">font8x8</a>, Daniel Hepper (közkincs)</p>
     </div>
     <nav aria-label="Lábléc">
-      <a href="../hu/docs/index.html" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
-      <a href="../hu/examples.html" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
-      <a href="../hu/changelog.html" title="MacEngine újdonságok és kiadási jegyzetek">Újdonságok</a>
-      <a href="../hu/docs/faq.html" title="MacEngine GYIK: telepítés, CMake és gyakori hibák">GYIK</a>
+      <a href="../hu/docs/" title="MacEngine dokumentáció – C++ 2D játékkeretrendszer macOS-re">Dokumentáció</a>
+      <a href="../hu/examples" title="MacEngine példák: Pong, sprite-ok és kamera C++-ban">Példák</a>
+      <a href="../hu/changelog" title="MacEngine újdonságok és kiadási jegyzetek">Újdonságok</a>
+      <a href="../hu/docs/faq" title="MacEngine GYIK: telepítés, CMake és gyakori hibák">GYIK</a>
       <a href="https://github.com/xGetrey/MacEngine/issues" target="_blank" rel="noopener" title="Hibajelentés vagy ötlet beküldése a GitHubon (új lapon nyílik meg)">Hibajelentés</a>
       <a href="https://github.com/xGetrey/MacEngine" target="_blank" rel="noopener" title="A MacEngine forráskódja a GitHubon (új lapon nyílik meg)">GitHub</a>
     </nav>
@@ -228,6 +237,7 @@
     <p class="search-hint">Írj be egy függvénynevet vagy témát, pl. <code>DrawText</code> vagy „hang”.</p>
   </div>
 </div>
-<script src="../assets/js/main.js?v=d4a30bb88e" defer></script>
+<script type="application/json" id="ui-strings">{"copy": "Másolás", "copied": "Másolva", "types": {"page": "Oldal", "section": "Téma", "api": "Függvény", "example": "Példa", "faq": "GYIK", "release": "Kiadás"}, "groups": ["Pontos találat", "Témák", "További találatok"], "try": "Próbáld ki: ", "suggestions": ["pozíció", "ütközés", "animáció", "kép betöltése", "hang", "szöveg", "egér", "billentyű", "kamera", "Vector2", "DrawText", "telepítés"], "themeDark": "Váltás sötét módra", "themeLight": "Váltás világos módra"}</script>
+<script src="../assets/js/main.js?v=df26e122e7" defer></script>
 </body>
 </html>

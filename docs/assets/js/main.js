@@ -1,6 +1,44 @@
 (function () {
     var html = document.documentElement;
-    var copyText = html.lang === "hu" ? { copy: "Másolás", done: "Másolva" } : { copy: "Copy", done: "Copied" };
+    // Texts in the page's language, written by build.py
+    var uiEl = document.getElementById("ui-strings");
+    var UI = uiEl ? JSON.parse(uiEl.textContent) : {};
+    var copyText = { copy: UI.copy || "Copy", done: UI.copied || "Copied" };
+
+    // Light / dark mode. Dark is the default, the choice is remembered.
+    var themeBtn = document.querySelector(".theme-btn");
+    if (themeBtn) {
+        var themeMeta = document.querySelector('meta[name="theme-color"]');
+        var showTheme = function () {
+            var light = html.getAttribute("data-theme") === "light";
+            var label = light ? (UI.themeDark || "Switch to dark mode") : (UI.themeLight || "Switch to light mode");
+            themeBtn.setAttribute("aria-label", label);
+            themeBtn.title = label;
+            if (themeMeta) themeMeta.content = light ? "#f6f7fb" : "#0a0d1b";
+        };
+        themeBtn.addEventListener("click", function () {
+            var light = html.getAttribute("data-theme") !== "light";
+            if (light) html.setAttribute("data-theme", "light");
+            else html.removeAttribute("data-theme");
+            try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
+            showTheme();
+        });
+        showTheme();
+    }
+
+    // Language menu: close it when clicking outside or pressing Escape
+    var langMenu = document.querySelector(".lang-menu");
+    if (langMenu) {
+        document.addEventListener("click", function (e) {
+            if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false;
+        });
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && langMenu.open) {
+                langMenu.open = false;
+                langMenu.querySelector("summary").focus();
+            }
+        });
+    }
 
     var toggle = document.querySelector(".nav-toggle");
     var nav = document.querySelector(".main-nav");
@@ -94,11 +132,18 @@
         var rows = document.querySelectorAll("#api-table tbody tr");
         var count = document.getElementById("api-count");
         var empty = document.getElementById("api-empty");
+        // Filter by name, kind and topic only, not by the parameter types in the signature
+        var texts = Array.prototype.map.call(rows, function (row) {
+            var text = row.textContent;
+            var sig = row.querySelector(".api-sig");
+            if (sig) text = text.replace(sig.textContent, " ");
+            return text.toLowerCase();
+        });
         var update = function () {
             var q = apiFilter.value.trim().toLowerCase();
             var shown = 0;
-            rows.forEach(function (row) {
-                var match = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+            rows.forEach(function (row, i) {
+                var match = !q || texts[i].indexOf(q) !== -1;
                 row.hidden = !match;
                 if (match) shown++;
             });
@@ -119,13 +164,9 @@
     var selected = -1;
     var lastFocus = null;
 
-    var isHu = html.lang === "hu";
-    var TYPE_LABELS = isHu
-        ? { page: "Oldal", section: "Téma", api: "Függvény", example: "Példa", faq: "GYIK", release: "Kiadás" }
-        : { page: "Page", section: "Topic", api: "API", example: "Example", faq: "FAQ", release: "Release" };
-    var SUGGESTIONS = isHu
-        ? ["pozíció", "ütközés", "animáció", "kép betöltése", "hang", "szöveg", "egér", "billentyű", "kamera", "Vector2", "DrawText", "telepítés"]
-        : ["position", "collision", "animation", "load image", "sound", "text", "mouse", "keyboard", "camera", "Vector2", "DrawText", "install"];
+    var TYPE_LABELS = UI.types || { page: "Page", section: "Topic", api: "API", example: "Example", faq: "FAQ", release: "Release" };
+    var SUGGESTIONS = UI.suggestions || ["position", "collision", "animation", "sound", "text", "mouse", "keyboard", "camera"];
+    var GROUPS = UI.groups || ["Exact match", "Topics", "More results"];
 
     function normalize(s) {
         return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -305,9 +346,9 @@
             return out;
         }
         return [
-            { label: isHu ? "Pontos találat" : "Exact match", items: take(exact) },
-            { label: isHu ? "Témák" : "Topics", items: take(topics) },
-            { label: isHu ? "További találatok" : "More results", items: take(all) }
+            { label: GROUPS[0], items: take(exact) },
+            { label: GROUPS[1], items: take(topics) },
+            { label: GROUPS[2], items: take(all) }
         ].filter(function (g) { return g.items.length; });
     }
 
@@ -337,7 +378,7 @@
     function renderSuggestions() {
         hint.innerHTML = "";
         var label = document.createElement("span");
-        label.textContent = isHu ? "Próbáld ki: " : "Try: ";
+        label.textContent = UI["try"] || "Try: ";
         hint.appendChild(label);
         SUGGESTIONS.forEach(function (word) {
             var b = document.createElement("button");

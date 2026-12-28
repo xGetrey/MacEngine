@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
-OUT_DIR = os.path.join(SITE, "examples", "character")
+OUT_DIR = os.path.join(SITE, "downloads", "character")
 IMG_DIR = os.path.join(SITE, "assets", "img")
 
 CELL = 32

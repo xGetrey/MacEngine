@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it" data-root="../../" data-lang-root="../../it/" data-search-index="../../assets/js/search-it.js?v=52235d027e">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telecamera 2D: seguire, ingrandire e ruotare – documentazione MacEngine</title>
+<meta name="description" content="Usa Camera2D per seguire il giocatore, ingrandire e ruotare il mondo e convertire tra coordinate dello schermo e del mondo in MacEngine.">
+<meta name="author" content="xGetrey">
+<meta name="theme-color" content="#0a0d1b">
+<meta name="color-scheme" content="dark light">
+<script>try{if(localStorage.getItem("theme")==="light"){document.documentElement.setAttribute("data-theme","light");document.querySelector('meta[name="theme-color"]').content="#f6f7fb"}}catch(e){}</script>
+<meta property="og:site_name" content="MacEngine">
+<meta property="og:title" content="Telecamera 2D: seguire, ingrandire e ruotare – documentazione MacEngine">
+<meta property="og:description" content="Usa Camera2D per seguire il giocatore, ingrandire e ruotare il mondo e convertire tra coordinate dello schermo e del mondo in MacEngine.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US"><meta property="og:locale:alternate" content="hu_HU"><meta property="og:locale:alternate" content="de_DE"><meta property="og:locale:alternate" content="fr_FR"><meta property="og:locale:alternate" content="pl_PL"><meta property="og:locale:alternate" content="es_ES">
+<meta property="og:image" content="https://macengine.dev/assets/img/og-it.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MacEngine – giochi 2D su macOS, in C++">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Telecamera 2D: seguire, ingrandire e ruotare – documentazione MacEngine">
+<meta name="twitter:description" content="Usa Camera2D per seguire il giocatore, ingrandire e ruotare il mondo e convertire tra coordinate dello schermo e del mondo in MacEngine.">
+<meta name="twitter:image" content="https://macengine.dev/assets/img/og-it.png">
+<link rel="canonical" href="https://macengine.dev/it/docs/camera">
+<link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera">
+<link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera">
+<link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera">
+<link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera">
+<link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera">
+<link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera">
+<link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera">
+<link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera">
+<meta property="og:url" content="https://macengine.dev/it/docs/camera">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://macengine.dev/#website", "name": "MacEngine", "url": "https://macengine.dev/", "inLanguage": ["en", "hu", "de", "fr", "it", "pl", "es"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://macengine.dev/it/docs/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}, {"@type": "TechArticle", "@id": "https://macengine.dev/it/docs/camera#page", "url": "https://macengine.dev/it/docs/camera", "name": "Telecamera 2D: seguire, ingrandire e ruotare – documentazione MacEngine", "headline": "Telecamera 2D: seguire, ingrandire e ruotare – documentazione MacEngine", "description": "Usa Camera2D per seguire il giocatore, ingrandire e ruotare il mondo e convertire tra coordinate dello schermo e del mondo in MacEngine.", "inLanguage": "it", "isPartOf": {"@id": "https://macengine.dev/#website"}, "about": {"@id": "https://macengine.dev/#software"}, "dateModified": "2026-12-28", "author": {"@type": "Person", "name": "xGetrey"}, "image": "https://macengine.dev/assets/img/og-it.png"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MacEngine", "item": "https://macengine.dev/it/"}, {"@type": "ListItem", "position": 2, "name": "Documentazione", "item": "https://macengine.dev/it/docs/"}, {"@type": "ListItem", "position": 3, "name": "Telecamera", "item": "https://macengine.dev/it/docs/camera"}]}]}</script>
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="../../assets/img/favicon-96.png" sizes="96x96">
+<link rel="icon" type="image/png" href="../../assets/img/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/css/style.css?v=dc489862f3">
+<link rel="stylesheet" href="../../assets/css/mobile.css?v=6e33b9a05f" media="(max-width: 1100px), (hover: none)">
+</head>
+<body>
+<a class="skip-link" href="#main" title="Vai al contenuto principale">Vai al contenuto</a>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../it/" title="Pagina principale di MacEngine"><img src="../../assets/img/logo-56.webp" width="28" height="28" alt="Logo di MacEngine">MacEngine <span class="version">v0.3.0</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">☰</button>
+    <nav class="main-nav" id="main-nav" aria-label="Principale">
+      <a href="../../it/docs/" aria-current="page" title="Documentazione di MacEngine – framework per giochi 2D in C++ per macOS">Documentazione</a>
+      <a href="../../it/examples" title="Esempi di MacEngine: Pong, sprite e telecamera in C++">Esempi</a>
+      <a href="../../it/changelog" title="Changelog e note di rilascio di MacEngine">Novità</a>
+      <a href="https://github.com/xGetrey/MacEngine/releases/latest" target="_blank" rel="noopener" title="Scarica MacEngine 0.3.0 da GitHub (si apre in una nuova scheda)">Scarica</a>
+      <a href="https://github.com/xGetrey/MacEngine" target="_blank" rel="noopener" title="Codice sorgente di MacEngine su GitHub (si apre in una nuova scheda)">GitHub</a>
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-label="Cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Cerca</span><kbd>⌘K</kbd></button>
+      <div class="header-tools">
+        <button class="theme-btn" type="button" aria-label="Passa alla modalità chiara" title="Passa alla modalità chiara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></button>
+        <details class="lang-menu"><summary aria-label="Lingua: Italiano" title="Lingua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg><span>IT</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang-list"><li><a href="../../docs/camera" hreflang="en" lang="en" title="English"><span class="lang-code">EN</span>English</a></li><li><a href="../../hu/docs/camera" hreflang="hu" lang="hu" title="Magyar"><span class="lang-code">HU</span>Magyar</a></li><li><a href="../../de/docs/camera" hreflang="de" lang="de" title="Deutsch"><span class="lang-code">DE</span>Deutsch</a></li><li><a href="../../fr/docs/camera" hreflang="fr" lang="fr" title="Français"><span class="lang-code">FR</span>Français</a></li><li><a href="../../it/docs/camera" hreflang="it" lang="it" title="Italiano" aria-current="true"><span class="lang-code">IT</span>Italiano</a></li><li><a href="../../pl/docs/camera" hreflang="pl" lang="pl" title="Polski"><span class="lang-code">PL</span>Polski</a></li><li><a href="../../es/docs/camera" hreflang="es" lang="es" title="Español"><span class="lang-code">ES</span>Español</a></li></ul></details>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="docs-layout">
+<aside class="docs-sidebar"><button class="docs-nav-toggle" type="button" aria-expanded="false" aria-controls="docs-nav-panel"><span>Documentazione:</span><strong>Telecamera</strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="docs-nav-panel" id="docs-nav-panel"><label class="version-select"><span>Versione</span><select aria-label="Versione della documentazione"><option value="" selected>0.3 (ultima)</option></select></label><nav aria-label="Documentazione"><p class="nav-title">Documentazione</p><ul><li><a href="../../it/docs/getting-started" title="Primi passi con MacEngine: installa e compila il tuo primo gioco">Primi passi</a></li><li><a href="../../it/docs/window" title="Finestra, ciclo principale, barra dei menu e FPS – documentazione MacEngine">Finestra & app</a></li><li><a href="../../it/docs/drawing" title="Disegnare forme, texture e testo in C++ – documentazione MacEngine">Disegno</a></li><li><a href="../../it/docs/sprites" title="Sprite, sprite sheet e animazione in C++ – documentazione MacEngine">Sprite<span class="badge-new">Novità</span></a></li><li><a href="../../it/docs/input" title="Tastiera, mouse e inserimento di testo in C++ – documentazione MacEngine">Input</a></li><li><a href="../../it/docs/sound" title="Riprodurre effetti sonori in C++ – documentazione MacEngine">Audio</a></li><li><a href="../../it/docs/camera" aria-current="page" title="Telecamera 2D: seguire, ingrandire e ruotare – documentazione MacEngine">Telecamera</a></li><li><a href="../../it/docs/math" title="Vector2 e Rect: vettori e collisioni – documentazione MacEngine">Vector2 & Rect</a></li><li><a href="../../it/docs/api" title="Riferimento API di MacEngine: tutte le funzioni e i tipi">Elenco API</a></li><li><a href="../../it/docs/faq" title="FAQ di MacEngine: installazione, CMake e problemi comuni">FAQ</a></li></ul></nav></div></aside>
+<main class="docs-content" id="main">
+<div class="breadcrumb"><a href="../../it/docs/" title="Documentazione di MacEngine – framework per giochi 2D in C++ per macOS">Documentazione</a> / Telecamera</div>
+<h1>Telecamera</h1>
+<p class="intro">Sposta, ingrandisci e ruota la vista del tuo mondo.</p>
+<h2 id="basics">Usare una telecamera<a class="heading-anchor" href="#basics" aria-hidden="true" title="Link a questa sezione: Usare una telecamera">#</a></h2><p>Una <code>Camera2D</code> ti permette di spostare, ingrandire e ruotare la vista del tuo mondo. Tutto ciò che viene disegnato tra <code>BeginCamera()</code> e <code>EndCamera()</code> passa attraverso la telecamera. Ciò che viene disegnato fuori, come il punteggio, resta fermo sullo schermo.</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Camera2D</span> camera;</span><span class="ln" style="--i:0">camera.zoom = <span class="tok-num">2.0f</span>;</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:0"><span class="tok-kw">while</span> (!window.<span class="tok-fn">ShouldClose</span>()) {</span><span class="ln" style="--i:4">    window.<span class="tok-fn">PollEvents</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    camera.offset = <span class="tok-ty">Vector2</span>(<span class="tok-fn">GetWidth</span>() / <span class="tok-num">2.0f</span>, <span class="tok-fn">GetHeight</span>() / <span class="tok-num">2.0f</span>);</span><span class="ln" style="--i:4">    camera.target = playerPos;</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-fn">BeginDraw</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-fn">BeginCamera</span>(camera);</span><span class="ln" style="--i:4">    <span class="tok-fn">DrawRect</span>(<span class="tok-ty">Rect</span>(<span class="tok-num">0.0f</span>, <span class="tok-num">0.0f</span>, <span class="tok-num">2000.0f</span>, <span class="tok-num">2000.0f</span>), <span class="tok-ty">Color</span>(<span class="tok-num">40</span>, <span class="tok-num">60</span>, <span class="tok-num">40</span>));</span><span class="ln" style="--i:4">    <span class="tok-fn">DrawCircle</span>(playerPos, <span class="tok-num">16.0f</span>, <span class="tok-ty">Color</span>(<span class="tok-num">255</span>, <span class="tok-num">200</span>, <span class="tok-num">0</span>));</span><span class="ln" style="--i:4">    <span class="tok-fn">EndCamera</span>();</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-fn">DrawText</span>(<span class="tok-str">"Score: 10"</span>, {<span class="tok-num">20.0f</span>, <span class="tok-num">20.0f</span>}, <span class="tok-num">24.0f</span>, <span class="tok-ty">Color</span>(<span class="tok-num">255</span>, <span class="tok-num">255</span>, <span class="tok-num">255</span>));</span><span class="ln" style="--i:0"> </span><span class="ln" style="--i:4">    <span class="tok-fn">EndDraw</span>();</span><span class="ln" style="--i:0">}</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>Membro</th><th>Significato</th></tr></thead><tbody><tr><td><code>target</code></td><td>Il punto del mondo che la telecamera guarda</td></tr><tr><td><code>offset</code></td><td>Dove appare <code>target</code> sullo schermo. Usa il centro della finestra per tenere il giocatore nel mezzo. Impostalo a ogni fotogramma, così resta corretto quando la finestra viene ridimensionata. Predefinito: <code>(0, 0)</code>, l’angolo in alto a sinistra.</td></tr><tr><td><code>zoom</code></td><td><code>1</code> è normale (predefinito), <code>2</code> è grande il doppio, <code>0.5</code> la metà. Tienilo sopra <code>0</code>.</td></tr><tr><td><code>rotation</code></td><td>Rotazione della vista in gradi, attorno a <code>offset</code>. I valori positivi ruotano il mondo in senso orario sullo schermo. Predefinito: <code>0</code>.</td></tr></tbody></table></div><h2 id="converting">Posizioni sullo schermo e nel mondo<a class="heading-anchor" href="#converting" aria-hidden="true" title="Link a questa sezione: Posizioni sullo schermo e nel mondo">#</a></h2><p>La posizione del mouse è riferita allo schermo. Per sapere dove si trova il mouse nel tuo mondo (ad esempio per cliccare su un oggetto), convertila:</p><div class="code-block"><pre><code class="lang-cpp"><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> mouseWorld = camera.<span class="tok-fn">ScreenToWorld</span>(<span class="tok-fn">GetMousePos</span>());</span><span class="ln" style="--i:0"><span class="tok-ty">Vector2</span> enemyOnScreen = camera.<span class="tok-fn">WorldToScreen</span>(enemyPos);</span></code></pre></div><p><code>BeginCamera</code> va chiamato dopo <code>BeginDraw</code>, e ogni <code>BeginCamera</code> ha bisogno di un <code>EndCamera</code>.</p>
+<nav class="pager" aria-label="Pagine"><a class="prev" href="../../it/docs/sound" title="Riprodurre effetti sonori in C++ – documentazione MacEngine"><span>← Precedente</span>Audio</a><a class="next" href="../../it/docs/math" title="Vector2 e Rect: vettori e collisioni – documentazione MacEngine"><span>Successivo →</span>Vector2 & Rect</a></nav>
+</main>
+<aside class="docs-toc"><nav aria-label="In questa pagina"><p class="nav-title">In questa pagina</p><ul><li class=""><a href="#basics" title="Vai a: Usare una telecamera">Usare una telecamera</a></li><li class=""><a href="#converting" title="Vai a: Posizioni sullo schermo e nel mondo">Posizioni sullo schermo e nel mondo</a></li></ul></nav></aside>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <p>MacEngine · licenza zlib</p>
+      <p>Font integrato: <a href="https://github.com/dhepper/font8x8" target="_blank" rel="noopener" title="font8x8, il font di pubblico dominio su cui si basa il testo di MacEngine (si apre in una nuova scheda)">font8x8</a> di Daniel Hepper (pubblico dominio)</p>
+    </div>
+    <nav aria-label="Piè di pagina">
+      <a href="../../it/docs/" title="Documentazione di MacEngine – framework per giochi 2D in C++ per macOS">Documentazione</a>
+      <a href="../../it/examples" title="Esempi di MacEngine: Pong, sprite e telecamera in C++">Esempi</a>
+      <a href="../../it/changelog" title="Changelog e note di rilascio di MacEngine">Novità</a>
+      <a href="../../it/docs/faq" title="FAQ di MacEngine: installazione, CMake e problemi comuni">FAQ</a>
+      <a href="https://github.com/xGetrey/MacEngine/issues" target="_blank" rel="noopener" title="Segnala un bug o proponi una funzionalità su GitHub (si apre in una nuova scheda)">Segnala un bug</a>
+      <a href="https://github.com/xGetrey/MacEngine" target="_blank" rel="noopener" title="Codice sorgente di MacEngine su GitHub (si apre in una nuova scheda)">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<div class="search-overlay" hidden>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Cerca">
+    <div class="search-input-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" class="search-input" placeholder="Cerca nella documentazione…" aria-label="Cerca" autocomplete="off" spellcheck="false"><kbd>Esc</kbd><button class="search-close" type="button">Chiudi</button></div>
+    <ul class="search-results" role="listbox"></ul>
+    <p class="search-empty" hidden>Nessun risultato.</p>
+    <p class="search-hint">Scrivi il nome di una funzione o un argomento, ad es. <code>DrawText</code> o “audio”.</p>
+  </div>
+</div>
+<script type="application/json" id="ui-strings">{"copy": "Copia", "copied": "Copiato", "types": {"page": "Pagina", "section": "Argomento", "api": "API", "example": "Esempio", "faq": "FAQ", "release": "Release"}, "groups": ["Corrispondenza esatta", "Argomenti", "Altri risultati"], "try": "Prova: ", "suggestions": ["posizione", "collisione", "animazione", "caricare immagine", "audio", "testo", "mouse", "tastiera", "telecamera", "Vector2", "DrawText", "installazione"], "themeDark": "Passa alla modalità scura", "themeLight": "Passa alla modalità chiara"}</script>
+<script src="../../assets/js/main.js?v=df26e122e7" defer></script>
+</body>
+</html>

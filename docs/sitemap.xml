@@ -2,226 +2,1276 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://macengine.dev/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/"/>
   </url>
   <url>
     <loc>https://macengine.dev/hu/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/"/>
   </url>
   <url>
     <loc>https://macengine.dev/docs/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/"/>
   </url>
   <url>
     <loc>https://macengine.dev/hu/docs/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/"/>
     <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/"/>
   </url>
   <url>
-    <loc>https://macengine.dev/docs/getting-started.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://macengine.dev/de/docs/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/"/>
   </url>
   <url>
-    <loc>https://macengine.dev/hu/docs/getting-started.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://macengine.dev/fr/docs/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/"/>
   </url>
   <url>
-    <loc>https://macengine.dev/docs/window.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/window.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/drawing.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/drawing.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/sprites.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/sprites.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/input.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/input.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/sound.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/sound.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/camera.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/camera.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/math.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/math.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/api.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/api.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/docs/faq.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/hu/docs/faq.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq.html"/>
-  </url>
-  <url>
-    <loc>https://macengine.dev/examples.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://macengine.dev/it/docs/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/"/>
   </url>
   <url>
-    <loc>https://macengine.dev/hu/examples.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://macengine.dev/pl/docs/</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/"/>
   </url>
   <url>
-    <loc>https://macengine.dev/changelog.html</loc>
-    <lastmod>2026-12-14</lastmod>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog.html"/>
+    <loc>https://macengine.dev/es/docs/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/"/>
   </url>
   <url>
-    <loc>https://macengine.dev/hu/changelog.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://macengine.dev/docs/getting-started</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/getting-started</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/getting-started</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/getting-started</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/getting-started</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/getting-started</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/getting-started</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/getting-started"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/getting-started"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/window</loc>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/window</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/window</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/window</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/window</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/window</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/window</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/window"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/window"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/drawing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/drawing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/drawing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/drawing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/drawing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/drawing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/drawing</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/drawing"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/drawing"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/sprites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/sprites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/sprites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/sprites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/sprites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/sprites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/sprites</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sprites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sprites"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/input</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/input</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/input</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/input</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/input</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/input</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/input</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/input"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/input"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/sound</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/sound</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/sound</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/sound</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/sound</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/sound</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/sound</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/sound"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/sound"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/camera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/camera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/camera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/camera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/camera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/camera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/camera</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/camera"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/camera"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/math</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/math</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/math</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/math</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/math</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/math</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/math</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/math"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/math"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/api</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/api</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/api</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/api</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/api</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/api</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/api</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/api"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/api"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/docs/faq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/docs/faq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/docs/faq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/docs/faq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/docs/faq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/docs/faq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/docs/faq</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/docs/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/docs/faq"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/examples</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/examples"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/examples"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/examples"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/examples</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/examples"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/examples"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/examples"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/examples</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/examples"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/examples"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/examples"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/examples</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/examples"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/examples"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/examples"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/examples</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/examples"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/examples"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/examples"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/examples</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/examples"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/examples"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/examples"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/examples</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/examples"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/examples"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/examples"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/examples"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/examples"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/examples"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/examples"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/examples"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/changelog"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/changelog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/hu/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/changelog"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/changelog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/de/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/changelog"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/changelog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/fr/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/changelog"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/changelog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/it/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/changelog"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/changelog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/pl/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/changelog"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/changelog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog"/>
+  </url>
+  <url>
+    <loc>https://macengine.dev/es/changelog</loc>
+    <lastmod>2026-12-28</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://macengine.dev/changelog"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://macengine.dev/hu/changelog"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://macengine.dev/de/changelog"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://macengine.dev/fr/changelog"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://macengine.dev/it/changelog"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://macengine.dev/pl/changelog"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://macengine.dev/es/changelog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://macengine.dev/changelog"/>
   </url>
 </urlset>

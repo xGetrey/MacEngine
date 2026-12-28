@@ -2,7 +2,7 @@
   "name": "MacEngine",
   "short_name": "MacEngine",
   "description": "Free, open-source 2D game framework for macOS. Make games in C++ with simple functions for drawing, sprites, input and sound, rendered with Metal.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "display": "browser",
   "background_color": "#0a0d1b",
   "theme_color": "#0a0d1b",

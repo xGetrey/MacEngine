@@ -7,6 +7,7 @@
  */
 
 :root {
+    color-scheme: dark;
     --bg: #0a0d1b;
     --bg-raised: #10142a;
     --bg-code: #0d1126;
@@ -206,7 +207,6 @@ kbd {
 /* Links that don't get underlined on hover */
 .brand:hover,
 .main-nav a:hover,
-.lang-switch a:hover,
 .docs-sidebar a:hover,
 .docs-toc a:hover,
 .hero-badge:hover,
@@ -219,7 +219,8 @@ a.feature:hover,
 
 /* Hover: lighter background, bright text */
 .main-nav a:hover,
-.lang-switch a:hover,
+.lang-menu summary:hover,
+.theme-btn:hover,
 .docs-sidebar a:hover,
 .search-btn:hover { color: var(--text); background: var(--bg-hover); }
 
@@ -283,20 +284,64 @@ a.feature:hover,
     border-radius: 8px;
 }
 
-.lang-switch {
+/* Language menu: a <details> that opens a list of all languages */
+.header-tools { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
+.lang-menu { position: relative; }
+.lang-menu summary, .theme-btn {
     display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 10px;
     border: 1px solid var(--border-strong);
     border-radius: 8px;
-    overflow: hidden;
-    margin-left: 8px;
-}
-.lang-switch a, .lang-switch span {
+    color: var(--text-muted);
+    background: none;
+    font: inherit;
     font-size: 13px;
     font-weight: 600;
-    padding: 4px 10px;
+    cursor: pointer;
+    list-style: none;
 }
-.lang-switch a { color: var(--text-muted); }
-.lang-switch span { background: var(--accent-soft); color: var(--text); }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary svg, .theme-btn svg { width: 16px; height: 16px; flex: none; }
+.lang-menu summary svg:last-child { width: 14px; height: 14px; transition: transform 0.15s; }
+.lang-menu[open] summary svg:last-child { transform: rotate(180deg); }
+.lang-menu[open] summary { color: var(--text); background: var(--bg-hover); }
+.lang-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 190px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--bg-raised);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    z-index: 60;
+}
+.main-nav .lang-list a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    font-size: 14.5px;
+    color: var(--text-muted);
+}
+.main-nav .lang-list a:hover { color: var(--text); background: var(--bg-hover); }
+.main-nav .lang-list a[aria-current="true"] { color: var(--text); background: var(--accent-soft); }
+.lang-code {
+    width: 24px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-faint);
+}
+.lang-list a[aria-current="true"] .lang-code { color: var(--text-muted); }
+
+.theme-btn { padding: 0; width: 32px; justify-content: center; }
 
 .nav-toggle {
     display: none;
@@ -553,6 +598,7 @@ a.feature:hover { border-color: var(--border-strong); background: var(--bg-hover
 }
 .roadmap li.current::before { background: var(--green); box-shadow: 0 0 0 5px rgba(147, 227, 166, 0.15); }
 .roadmap li.planned::before { border-color: var(--coral); }
+.roadmap li.started::before { border-color: var(--coral); background: linear-gradient(90deg, var(--coral) 50%, var(--bg) 50%); }
 .roadmap li.later::before { border-color: var(--border-strong); }
 
 .roadmap .ver { font-weight: 700; margin-right: 8px; }
@@ -565,6 +611,7 @@ a.feature:hover { border-color: var(--border-strong); background: var(--bg-hover
     border: 1px solid var(--border-strong);
     color: var(--text-muted);
 }
+.roadmap .tag.started { color: var(--coral); border-color: rgba(240, 110, 95, 0.45); }
 .roadmap p { margin: 4px 0 0; color: var(--text-muted); font-size: 15px; }
 
 /* ---------------------------------------------------------------- CTA */
@@ -661,7 +708,17 @@ table { width: 100%; border-collapse: collapse; font-size: 15px; }
 th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { font-size: 13px; font-weight: 650; color: var(--text-muted); background: rgba(255, 255, 255, 0.025); }
 tr:last-child td { border-bottom: 0; }
-td code { overflow-wrap: anywhere; }
+td code { overflow-wrap: break-word; }
+#api-table .api-sig {
+    display: block;
+    width: fit-content;
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    background: none;
+    border: 0;
+    padding: 0;
+}
 
 /* ---------------------------------------------------------------- Callouts */
 
@@ -1010,7 +1067,7 @@ h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus { opac
 }
 .not-found-main h1 { font-size: 34px; margin-bottom: 10px; }
 .not-found-main p { color: var(--text-muted); margin: 0 0 4px; }
-.not-found-hu { margin-bottom: 26px !important; }
+.not-found-langs { margin-top: 26px !important; font-size: 15px; }
 .not-found-main .hero-actions { justify-content: center; margin-top: 22px; }
 
 /* ---------------------------------------------------------------- Footer */
@@ -1033,3 +1090,68 @@ h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus { opac
     .btn, .feature, .copy-btn { transition: none; }
     .btn:hover { transform: none; }
 }
+
+/* ---------------------------------------------------------------- Light mode */
+/* Dark is the default. The theme button sets data-theme="light" on <html>
+   (remembered in localStorage). Text colors keep at least 4.5:1 contrast. */
+
+html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f6f7fb;
+    --bg-raised: #ffffff;
+    --bg-hover: #e9ecf8;
+    --border: rgba(20, 28, 70, 0.11);
+    --border-strong: rgba(20, 28, 70, 0.2);
+    --text: #141933;
+    --text-muted: #474e6d;
+    --text-faint: #5a617f;
+    --accent: #3a52dc;
+    --accent-hover: #2c42bd;
+    --accent-soft: rgba(58, 82, 220, 0.1);
+    --accent-strong: #3a52dc;
+    --accent-strong-hover: #2c42bd;
+    --green: #1b7a3c;
+    --coral: #c2412c;
+    --gradient: linear-gradient(90deg, #1b8a43, #a87217 55%, #cf452e);
+}
+
+/* Code blocks stay dark in light mode, so the colors of the code don't change */
+html[data-theme="light"] .code-block {
+    --bg-code: #10142a;
+    --text: #e7e9f3;
+    --text-muted: #9aa1bb;
+    --text-faint: #8a91ad;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --bg-hover: #1c2244;
+    --bg-raised: #161b36;
+    color: var(--text);
+}
+html[data-theme="light"] .code-block code { background: none; }
+
+html[data-theme="light"] code { background: rgba(20, 28, 70, 0.06); }
+html[data-theme="light"] .site-header { background: rgba(246, 247, 251, 0.86); }
+html[data-theme="light"] .hero-badge { background: rgba(20, 28, 70, 0.03); }
+html[data-theme="light"] th { background: rgba(20, 28, 70, 0.035); }
+html[data-theme="light"] .badge-new { background: rgba(27, 122, 60, 0.08); border-color: rgba(27, 122, 60, 0.35); }
+html[data-theme="light"] .badge-platform,
+html[data-theme="light"] .sr-type-api { color: var(--accent); border-color: rgba(58, 82, 220, 0.4); }
+html[data-theme="light"] .sr-type-faq { color: #9a5400; border-color: rgba(154, 84, 0, 0.4); }
+html[data-theme="light"] .sr-type-example,
+html[data-theme="light"] .roadmap .tag.now { border-color: rgba(27, 122, 60, 0.4); }
+html[data-theme="light"] .roadmap .tag.started { border-color: rgba(194, 65, 44, 0.45); }
+html[data-theme="light"] .roadmap li.current::before { box-shadow: 0 0 0 5px rgba(27, 122, 60, 0.15); }
+html[data-theme="light"] .roadmap::before { background: linear-gradient(var(--green), var(--coral) 60%, var(--border-strong)); }
+html[data-theme="light"] .sr-text mark { background: rgba(27, 122, 60, 0.15); }
+html[data-theme="light"] .search-overlay { background: rgba(20, 25, 50, 0.35); }
+html[data-theme="light"] .asset-preview {
+    background:
+        repeating-conic-gradient(rgba(20, 28, 70, 0.05) 0% 25%, transparent 0% 50%) 0 0 / 16px 16px,
+        var(--bg-raised);
+}
+html[data-theme="light"] .lang-list { box-shadow: 0 12px 32px rgba(20, 28, 70, 0.15); }
+
+/* Theme button: the sun is shown in dark mode (click for light), the moon in light mode */
+.theme-btn svg:last-child { display: none; }
+html[data-theme="light"] .theme-btn svg:first-child { display: none; }
+html[data-theme="light"] .theme-btn svg:last-child { display: block; }

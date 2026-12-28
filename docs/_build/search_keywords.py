@@ -23,6 +23,7 @@ SECTION_KEYWORDS = {
     "window#settings": "size width height resize resizable title icon dock background backgroundcolor minimize close button window size screen size méret szélesség magasság átméretezés átméretezhető cím ikon háttér háttérszín bezárás bezár gomb kis méret ablakméret képernyőméret",
     "window#menubar": "menu menubar menu bar shortcut hotkey command item separator macos menu menü menüsor menüpont gyorsbillentyű billentyűparancs parancs elválasztó",
     "window#time": "time delta deltatime dt fps frame rate framerate frames per second speed smooth timer clock limit vsync 60 120 idő delta képkocka képkockasebesség sebesség időzítő óra korlát gyorsaság lassú gyors",
+    "window#screen": "screen display monitor resolution retina scale factor hz refresh rate hdr dock menu bar visible displaymetrics képernyő kijelző monitor felbontás retina méretarány frissítés hdr látható terület",
     "window#antialiasing": "antialiasing anti aliasing msaa smooth edges jagged quality samples élsimítás simítás minőség recés szélek minta",
 
     # Drawing
@@ -30,6 +31,7 @@ SECTION_KEYWORDS = {
     "drawing#colors": "color colour colors rgb rgba red green blue alpha transparent transparency opacity see through tint szín színek piros zöld kék átlátszó átlátszóság áttetsző",
     "drawing#shapes": "shape shapes rectangle rect circle ball line polygon triangle hexagon square box dot point outline border thickness alakzat alakzatok téglalap kör labda vonal sokszög háromszög hatszög négyzet doboz pont körvonal keret vastagság",
     "drawing#textures": "texture textures image images picture png jpg jpeg photo bitmap load graphics asset file background unload textúra textúrák kép képek fénykép betöltés grafika fájl háttérkép felszabadítás",
+    "drawing#texture-pro": "texturepro drawtexturepro source dest destination origin pivot center rotate rotation part of image crop flip mirror stretch forrás cél középpont forgáspont forgatás képrész kivágás tükrözés nyújtás",
     "drawing#text": "text font write writing string label score letters print typography size measure center accent utf8 szöveg betű betűk betűtípus írás kiírás felirat pontszám méret középre ékezet",
 
     # Sprites
@@ -57,6 +59,8 @@ SECTION_KEYWORDS = {
 
     # Math
     "math#vector2": "vector vectors vector2 vec2 position pos coordinate coordinates point location place x y direction velocity speed move movement distance length magnitude normalize normal angle dot product cross product lerp interpolate math vektor vektorok pozíció pozíciók hely helyzet koordináta pont irány sebesség mozgás mozgatás mozog távolság hossz szög szorzat matek matematika",
+    "math#vector2-operators": "operator operators plus minus multiply divide add subtract negative opposite művelet műveleti jel összeadás kivonás szorzás osztás ellentett",
+    "math#vector2-methods": "length distance squared normalize normalized dot cross lerp rotate rotated angle degrees perpendicular negate equal compare copy tostring hossz távolság négyzet normalizálás skaláris vektoriális forgatás szög fok merőleges összehasonlítás másolás",
     "math#rect": "rect rectangle box collision collide collisions hit hitbox overlap overlapping intersect intersects bounds area contains inside aabb téglalap doboz ütközés ütközik ütközésvizsgálat találat átfedés terület határ benne belül",
 
     # API list and FAQ
