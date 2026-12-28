@@ -1,4 +1,4 @@
-# Extra words the search should understand, in English and Hungarian.
+# Extra words the search should understand, mostly in English and Hungarian.
 # A result is found when the user types one of these words, even if the
 # word itself does not appear on the page. Accents and case don't matter,
 # and the search also handles word endings ("pozícióját") and small typos.
@@ -61,7 +61,7 @@ SECTION_KEYWORDS = {
     "math#vector2": "vector vectors vector2 vec2 position pos coordinate coordinates point location place x y direction velocity speed move movement distance length magnitude normalize normal angle dot product cross product lerp interpolate math vektor vektorok pozíció pozíciók hely helyzet koordináta pont irány sebesség mozgás mozgatás mozog távolság hossz szög szorzat matek matematika",
     "math#vector2-operators": "operator operators plus minus multiply divide add subtract negative opposite művelet műveleti jel összeadás kivonás szorzás osztás ellentett",
     "math#vector2-methods": "length distance squared normalize normalized dot cross lerp rotate rotated angle degrees perpendicular negate equal compare copy tostring hossz távolság négyzet normalizálás skaláris vektoriális forgatás szög fok merőleges összehasonlítás másolás",
-    "math#rect": "rect rectangle box collision collide collisions hit hitbox overlap overlapping intersect intersects bounds area contains inside aabb téglalap doboz ütközés ütközik ütközésvizsgálat találat átfedés terület határ benne belül",
+    "math#rect": "rect rectangle box collision collide collisions hit hitbox overlap overlapping intersect intersects bounds area contains inside aabb téglalap doboz ütközés ütközik ütközésvizsgálat találat átfedés terület határ benne belül kollision überschneidung colisión collisione kolizja kolizje zderzenie",
 
     # API list and FAQ
     "api#all": "api reference list all functions types methods index cheat sheet lista összes függvény típus metódus referencia",
@@ -152,7 +152,7 @@ API_KEYWORDS = {
     "rotated": "rotate turn forgat",
     "angle": "angle direction szög irány",
     "Rect": "rectangle box hitbox téglalap doboz",
-    "intersects": "collision collide overlap hit ütközés ütközik átfedés",
+    "intersects": "collision collide overlap hit ütközés ütközik átfedés kollision überschneidung colisión collisione kolizja kolizje zderzenie",
     "contains": "inside point click hover benne pont",
     "center": "center middle közép",
 }
@@ -169,7 +169,7 @@ PAGE_KEYWORDS = {
     "input": "input keyboard key keys mouse controls bemenet billentyűzet billentyű egér irányítás",
     "sound": "sound sounds audio music sfx hang hangok zene hangeffekt",
     "camera": "camera 2d camera view zoom follow kamera nézet nagyítás követés",
-    "math": "math vector vector2 rect position collision matek vektor pozíció ütközés",
+    "math": "math vector vector2 rect position collision matek vektor pozíció ütközés kollision überschneidung colisión collisione kolizja kolizje zderzenie",
     "api": "api reference function functions list all függvény függvények lista referencia",
     "faq": "faq questions problems help errors gyik kérdések problémák segítség hibák",
     "examples": "examples example sample demo games példák példa minta demó játékok",

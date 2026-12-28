@@ -1725,6 +1725,7 @@ def layout(lang, slug, path, title, description, body, active):
 <meta name="author" content="{AUTHOR}">
 <meta name="theme-color" content="#0a0d1b">
 <meta name="color-scheme" content="dark light">
+<script>if(/\\.html$/.test(location.pathname)&&location.protocol!=="file:")history.replaceState(null,"",location.pathname.replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>
 <script>try{{if(localStorage.getItem("theme")==="light"){{document.documentElement.setAttribute("data-theme","light");document.querySelector('meta[name="theme-color"]').content="#f6f7fb"}}}}catch(e){{}}</script>
 <meta property="og:site_name" content="MacEngine">
 <meta property="og:title" content="{html.escape(title)}">
@@ -2378,6 +2379,8 @@ def write_search_index(lang, entries):
 # ---------------------------------------------------------------- 404
 
 def build_404():
+    # The script fixes two kinds of address before showing the error: /docs/window/ -> /docs/window,
+    # and the example files, which used to be under /examples/ and are now under /downloads/.
     base = SITE_URL
     return "404.html", f"""<!DOCTYPE html>
 <html lang="en">
@@ -2386,6 +2389,7 @@ def build_404():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · MacEngine</title>
 <meta name="robots" content="noindex">
+<script>(function(){{var p=location.pathname,m=p.match(/^\\/examples(\\/.+\\.(?:zip|cpp|png|txt))$/),q=m?"/downloads"+m[1]:/^\\/([a-z]{{2}}\\/)?(docs\\/[a-z-]+|examples|changelog)\\/$/.test(p)?p.slice(0,-1):p;if(q!==p)location.replace(location.origin+q+location.search+location.hash)}})()</script>
 <base href="{base}">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="assets/img/favicon-96.png" sizes="96x96">

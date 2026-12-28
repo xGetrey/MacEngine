@@ -1,8 +1,11 @@
+// Texts in the page's language, written by build.py
+var UI = (function () {
+    var el = document.getElementById("ui-strings");
+    return el ? JSON.parse(el.textContent) : {};
+})();
+
 (function () {
     var html = document.documentElement;
-    // Texts in the page's language, written by build.py
-    var uiEl = document.getElementById("ui-strings");
-    var UI = uiEl ? JSON.parse(uiEl.textContent) : {};
     var copyText = { copy: UI.copy || "Copy", done: UI.copied || "Copied" };
 
     // Light / dark mode. Dark is the default, the choice is remembered.
